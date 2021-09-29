@@ -45,3 +45,4 @@ In the `src` subdirectory, execute:
 and the objects and executables will be compiled. 
 Now, EVB-QMDFF is ready to use.
 
+\subpage Installation Test
