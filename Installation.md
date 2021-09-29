@@ -18,7 +18,7 @@ After downloading EVB-QMDFF, go into the `EVB-QMDFF` main folder and open
 the `Makefile` located there.
 In its header, the Fortran compilers (GNU or Intel) can be chosen:
 
-    \#  Fortran compiler for serial version:
+    #  Fortran compiler for serial version:
     FC = gfortran  \# GNU Fortran   
     \# FC = ifort   \# Intel Fortran compiler 
     \#  Fortran compiler for MPI version   
