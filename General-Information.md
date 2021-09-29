@@ -23,12 +23,15 @@ via NVT or NpT dynamics classically or with RPMD.
 
 EVB-QMDFF consists of a number of independent programs, serving to fulfill a number of
 
-* **qmdffgen**: Generates a QMDFF from given output of a QM calculation containing the bond orders, 
+* **qmdffgen**: Generates a QMDFF from given output of a QM calculation 
+containing the bond orders, 
    charges and frequencies of the reference structure.
-* **evbopt**: Optimizes the parameters of a chosen EVB coupling term (dE, dQ or DG coupling) for a chemical reaction based on two QMDFFs (reactand and product) and reference energies of the reaction path.
+* **evbopt**: Optimizes the parameters of a chosen EVB coupling term (dE, dQ or DG coupling) 
+for a chemical reaction based on two QMDFFs (reactand and product) and reference energies of the reaction path.
 * **egrad**: Calculates energies and gradients for a given trajectory of structures
      with one of the given PES descriptions.
-* **evb_qmdff**: Performs geometry optimizations, gradient and frequency calculations of chemical systems with one of the given PES descriptions.
+* **evb_qmdff**: Performs geometry optimizations, gradient and frequency calculations of 
+   chemical systems with one of the given PES descriptions.
 * **irc**: Optimizes the transition state and, starting from it, a reaction path with the
      IRC method.
 * **dynamic**: Molecular dynamics simulations, both classical and RPMD, on QMDFF
