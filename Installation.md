@@ -25,3 +25,23 @@ In its header, the Fortran compilers (GNU or Intel) can be chosen:
     \# FC = mpif90  \# GNU Fortran
     \# FC = mpifort \# Intel Fortran compiler
 
+The serial GNU compiler is chosen as default, please uncomment your preferred version.
+
+By default, the single program binaries are located both into the `bin` subdirectory 
+of the program folder and the bin directory in your home (`~/bin`).
+Please edit this part right below the compiler settings to your preferred location:
+
+    \#  Location of the compiled and linked executables
+    BINDIR = ~/bin
+
+Now save the Makefile and copy it to the `src` subdirectory.
+
+## Compilation
+
+In the `src` subdirectory, execute:
+
+    make
+
+and the objects and executables will be compiled. 
+Now, EVB-QMDFF is ready to use.
+
