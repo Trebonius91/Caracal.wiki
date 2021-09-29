@@ -19,11 +19,11 @@ the `Makefile` located there.
 In its header, the Fortran compilers (GNU or Intel) can be chosen:
 
     #  Fortran compiler for serial version:
-    FC = gfortran  \# GNU Fortran   
-    \# FC = ifort   \# Intel Fortran compiler 
-    \#  Fortran compiler for MPI version   
-    \# FC = mpif90  \# GNU Fortran
-    \# FC = mpifort \# Intel Fortran compiler
+    FC = gfortran  # GNU Fortran   
+    # FC = ifort   # Intel Fortran compiler 
+    #  Fortran compiler for MPI version   
+    # FC = mpif90  # GNU Fortran
+    # FC = mpifort # Intel Fortran compiler
 
 The serial GNU compiler is chosen as default, please uncomment your preferred version.
 
