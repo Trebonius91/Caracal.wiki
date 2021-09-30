@@ -11,4 +11,16 @@ For the RP-EVB and the related TREQ method, a reaction path is mandatory.
 
 ## dE-EVB
 
-Folder: 
+Folder: [evbopt/dE-EVB](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/evbopt/dE-EVB)
+
+The simplest EVB coupling version is the energy-gap (dE)-EVB coupling.
+Here, the off-diagonal coupling term depends only on the energetic distances of both
+QMDFFs at the current coordinates ($C(\Delta E$).
+A bunch of different functions depending on $\Delta E$ can be used, the easiest are
+the constant coupling $C=a$ with no $\Delta E$-dependence at all and the \texttt{1g} 
+coupling $C(\Delta E)=a \exp\left(-b (\Delta E)^2\right)$ with a Gaussian shape.
+$$
+\frac{1}{2}
+$$
+The main input file is the \texttt{evbopt\_de\_1g.key} file, where all essentially all
+control parameters are listed:
