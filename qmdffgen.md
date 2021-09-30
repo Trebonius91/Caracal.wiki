@@ -1,6 +1,5 @@
-## qmdffgen
 
-### Introduction
+## Introduction
 
 **qmdffgen** uses the output of an QM calculation for a molecule to generate a QMDFF for it.
 This QMDFF is able to simulate the full configurational landscape of this molecule and further 
@@ -22,7 +21,7 @@ The program is interative and asks you for the Software used for the reference c
 (one to three), and the prefix of the QM input files (name without file ending).
 Then, the QMDFF is generated in a black-box procedure and directly usable for other calculations!
 
-### Example 1: Octane with Orca
+## Example 1: Octane with Orca
 
 Folder: [qmdff/octane_orca](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/qmdffgen/octane_orca)
 
