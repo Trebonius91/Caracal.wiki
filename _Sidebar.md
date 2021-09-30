@@ -11,3 +11,4 @@
 **Program Tutorials**
 
 * [qmdffgen](https://github.com/Trebonius91/EVB-QMDFF/wiki/qmdffgen)
+* [evbopt](https://github.com/Trebonius91/EVB-QMDFF/wiki/evbopt)
