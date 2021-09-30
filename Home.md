@@ -18,4 +18,5 @@ For a short overview and the installation instructions, go to:
 
 For detailed tutorials for all included programs and calculation types, visit one of the following pages:
 
+* [Program Handling](https://github.com/Trebonius91/EVB-QMDFF/wiki/Program-Handling) for general information
 * [qmdffgen](https://github.com/Trebonius91/EVB-QMDFF/wiki/qmdffgen)
