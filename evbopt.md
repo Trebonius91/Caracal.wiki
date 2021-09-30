@@ -19,6 +19,7 @@ QMDFFs at the current coordinates ($C(\Delta E$).
 A bunch of different functions depending on $\Delta E$ can be used, the easiest are
 the constant coupling $C=a$ with no $\Delta E$-dependence at all and the `1g` 
 coupling $C(\Delta E)=a \exp\left(-b (\Delta E)^2\right)$ with a Gaussian shape.
+\begin{equation} frac{1}{2} \end{equation}
 
 The main input file is the \texttt{evbopt\_de\_1g.key} file, where all essentially all
 control parameters are listed:
