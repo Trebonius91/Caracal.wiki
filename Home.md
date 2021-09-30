@@ -20,3 +20,4 @@ For a short overview and the installation instructions, go to:
 For detailed tutorials for all included programs and calculation types, visit one of the following pages:
 
 * [qmdffgen](https://github.com/Trebonius91/EVB-QMDFF/wiki/qmdffgen)
+* [evbopt](https://github.com/Trebonius91/EVB-QMDFF/wiki/evbopt)
