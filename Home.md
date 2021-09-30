@@ -1,5 +1,6 @@
-Welcome to the EVB-QMDFF wiki!
 
-The program package is described in the following pages:
+![](https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/titlepic.png)
 
-[Test](General-Information)
+## EVB-QMDFF Wiki
+
+# RPMD and Rate Constant Calculations on Black-Box Potential Energy Surfaces
