@@ -1,0 +1,1 @@
+This program simply calculates energies and gradients of the desired PES description for an arbitrary collection of structures (e.g. 2D scans or MD trajectories, in order to compare them with QM reference, etc...)
