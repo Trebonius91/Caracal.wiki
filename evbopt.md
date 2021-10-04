@@ -29,4 +29,4 @@ control parameters are listed:
 
 <img src="https://render.githubusercontent.com/render/math?math=e^{i \pi} = -1">
 
-<img src="https://render.githubusercontent.com/render/math?math=\Huge\begin{align*}x&=1\\x+y&=2\\P&=\begin{bmatrix}p_1\\p_2\end{bmatrix}\end{align*}">
+<img src="https://render.githubusercontent.com/render/math?math=\Huge \begin{align*} x& = 1\\x+y&=2 \\ P&= \begin{bmatrix}p_1\\p_2 \end{bmatrix} \end{align*}">
