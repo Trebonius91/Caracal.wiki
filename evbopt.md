@@ -81,6 +81,31 @@ of the quality, one can look at the additional output, namely:
 * `single_qmdff.dat`: The energies of both QMDFFs of all reference structure
 
 Plotting the files together with the reference energies in \texttt{ref.dat} results in the 
-figure shown in fig. 1:
+figure shown in the figure:
 
 <img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/evbopt_de.png" alt="drawing" width="550"/>
+
+## DG-EVB
+
+Folder: [evbopt/DG-EVB](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/evbopt/DG-EVB)
+
+The distributed Gaussian (DG-EVB) coupling term enables the inclusion of QM-reference 
+gradients and frequencies into the formulation of the transition region, offering a much 
+better quality than dE-EVB or dQ-EVB.
+
+\textit{The following explanation and the example assumes that an optimized 1D reaction path
+of the reaction of interest is given. In principle, however, arbitrary collections of 
+reference data, e.g. from MD samplings, can be used as well.}
+
+Including gradients and frequencies to the used reference set needs somewhat more 
+preparational work than using only energies of all structures of the reaction path.
+The first question is: how many and which points along the reaction path shall 
+be chosen. In principle, we could simply choose all given structures and calculate 
+gradients and frequencies on it.
+Depending on the resolution of the path, dozens to hundreds of frequency calculations 
+might be needed, which almost always implies heavy computational demands. Further, the separate 
+optimization of coupling basis function widths needs an additional set of energies along 
+the path.
+In this example, the resulting input files are provided, such that this prepatational
+part might be skipped. It serves, however, as a template for how to prepare an
+DG-EVB-QMDFF surface for other reactions of interest,
