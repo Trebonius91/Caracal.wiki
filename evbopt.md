@@ -83,3 +83,4 @@ of the quality, one can look at the additional output, namely:
 Plotting the files together with the reference energies in \texttt{ref.dat} results in the 
 figure shown in fig. 1:
 
+![Reference energies plotted together with QMDFF energies and energies of the optimized dE-EVB-QMDFF.](https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/evbopt_de.pdf)
