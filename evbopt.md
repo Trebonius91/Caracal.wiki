@@ -15,7 +15,10 @@ Folder: [evbopt/dE-EVB](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examp
 
 The simplest EVB coupling version is the energy-gap (dE)-EVB coupling.
 Here, the off-diagonal coupling term depends only on the energetic distances of both
-QMDFFs at the current coordinates ($C(\Delta E$).
+QMDFFs at the current coordinates (
+
+<img src="https://render.githubusercontent.com/render/math?math=$C(\Delta E)">
+.
 A bunch of different functions depending on $\Delta E$ can be used, the easiest are
 the constant coupling $C=a$ with no $\Delta E$-dependence at all and the `1g` 
 coupling $C(\Delta E)=a \exp\left(-b (\Delta E)^2\right)$ with a Gaussian shape.
