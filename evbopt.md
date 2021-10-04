@@ -23,3 +23,4 @@ coupling $C(\Delta E)=a \exp\left(-b (\Delta E)^2\right)$ with a Gaussian shape.
 
 The main input file is the \texttt{evbopt\_de\_1g.key} file, where all essentially all
 control parameters are listed:
+$f(k) = {n \choose k} p^{k} (1-p)^{n-k}$
