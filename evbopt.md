@@ -56,6 +56,7 @@ The optimization is invoked by typing:
 A multi-start local-search Levenberg-Marquardt optimization is executed with the objective 
 to minimize the error sum between the EVB-QMDFF energies and the reference energies listed 
 in `ref.dat`, an usual output is:
+
     ...
     Used off-diagonal-Term:
     a*exp(-b*deltaE^2)+c*deltaE*exp(-d*deltaE^2)   (sp)
