@@ -26,12 +26,13 @@ with a Gaussian shape.
 The main input file is the \texttt{evbopt\_de\_1g.key} file, where all essentially all
 control parameters are listed:
 
-    PES de_evb
-    QMDFFNAMES  min1.qmdff  min2.qmdff
-    ESHIFT    -272.22659664700754     -272.16798367875066
+    pes de_evb
+    qmdffnames  min1.qmdff  min2.qmdff
+    eshift    -272.22659664700754     -272.16798367875066
     energies_ref ref.dat
     coords_ref struc.xyz
     shift_manual
+
     de_evb{
        coupling sp
     }
@@ -40,11 +41,11 @@ The first keyword is always needed and specifies the used class of PES functions
 want to use the dE-EVB coupling (`de_evb`). Other options (for **evbopt**) are
 dQ-EVB (`dq_evb`) and DG-EVB (`dg_evb`), see below.
 
-The keywords `QMDFFNAMES` and `ESHIFT` specifiy the properties of the 
+The keywords `qmdffnames` and `eshift` specifiy the properties of the 
 single QMDFFs, both their filenames and the energy shifts. These parameters are written 
 automatically if **qmdffgen** is executed first (see section [qmdffgen](https://github.com/Trebonius91/EVB-QMDFF/wiki/qmdffgen)).
 
-Both the `ENERGIES_REF` and `COORDS_REF` keywords are needed to provide the 
+Both the `energies_ref` and `coords_ref` keywords are needed to provide the 
 needed reference data for the reaction of interest that shall be described with EVB.
 Usually this would be a one-dimensional reaction path, but higher dimensional sampling 
 data could be used as well.
