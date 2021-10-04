@@ -18,9 +18,9 @@ Here, the off-diagonal coupling term depends only on the energetic distances of 
 QMDFFs at the current coordinates 
 <img src="https://render.githubusercontent.com/render/math?math=C(\Delta E)">
 .
-A bunch of different functions depending on $\Delta E$ can be used, the easiest are
-the constant coupling C=a with no $\Delta E$-dependence at all and the `1g` 
-coupling $C(\Delta E)=a \exp\left(-b (\Delta E)^2\right)$ with a Gaussian shape.
+A bunch of different functions depending on <img src="https://render.githubusercontent.com/render/math?math=Delta E"> can be used, the easiest are
+the constant coupling <img src="https://render.githubusercontent.com/render/math?math=C = a"> with no $\Delta E$-dependence at all and the `1g` 
+coupling <img src="https://render.githubusercontent.com/render/math?math=C(\Delta E)=a \exp\left(-b (\Delta E)^2\right)"> with a Gaussian shape.
 \begin{equation} frac{1}{2} \end{equation}
 ![\large x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}](https://latex.codecogs.com/svg.latex?\large&space;x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}) 
 
