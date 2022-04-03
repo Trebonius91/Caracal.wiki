@@ -6,7 +6,7 @@ The general handling is quite simple. Essentially the same keywords specifying t
 
 ## dE-EVB
 
-Folder: [evbopt/dE-EVB](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/egrad/nobornene_dE)
+Folder: [egrad/norbornene_dE](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/egrad/nobornene_dE)
 
 Here, the EVB-QMDFF to be generated in one of the **evbopt** examples ([evbopt/dE-EVB](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/evbopt/dE-EVB)) is taken and benchmarked in practice.
 The 
