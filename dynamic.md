@@ -9,10 +9,10 @@ NVE, NVT and NpT ensembles can be simulated, both periodic and nonperiodic calcu
 
 Folder: [dynamic/glutathione](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/dynamic/glutathione)
 
-In this calculation, a single glutathione molecule is sampled in vacuum and its dihedral angle is monitored, such that the rotation between the two stable configurations can be seen as a rare event.
+In this calculation, a single glutathione molecule is sampled in vacuum and its central peptide dihedral angle is monitored, such that the rotation between the two stable configurations can be seen as a rare event. The molecule is shown below, with the atoms along the monitored peptide angle marked by circles.
 
 
-<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/evbopt_de.png" alt="drawing" width="550"/>
+<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/glutathione.png" alt="drawing" width="550"/>
 
 The main input file is `glutatione.key`, where all needed commands for the calculation are listed:
 
@@ -53,22 +53,22 @@ This means that the bond between the atoms `8` and `15` and the peptide angle al
 
 The calculation can be invoked by calling:
 
-   dynamic.x glutathione.key 
+    dynamic.x glutathione.key 
 
 If everything works as it should, a long list of lines will be printed to the terminal (every 500 fs, i.e., 500 MD steps), at the end, the following lines will appear:
    
-   ...
-   Step:   998500  --  pot. energy:  -1403.02274 Hartree  --  temperature:   427.4313 K
-   Step:   999000  --  pot. energy:  -1403.04119 Hartree  --  temperature:   482.8053 K
-   Step:   999500  --  pot. energy:  -1403.01065 Hartree  --  temperature:   574.1100 K
-   Step:  1000000  --  pot. energy:  -1402.99316 Hartree  --  temperature:   475.2845 K
-   The averaged measured temperature was:   500.48480 K.
+    ...
+    Step:   998500  --  pot. energy:  -1403.02274 Hartree  --  temperature:   427.4313 K
+    Step:   999000  --  pot. energy:  -1403.04119 Hartree  --  temperature:   482.8053 K
+    Step:   999500  --  pot. energy:  -1403.01065 Hartree  --  temperature:   574.1100 K
+    Step:  1000000  --  pot. energy:  -1402.99316 Hartree  --  temperature:   475.2845 K
+    The averaged measured temperature was:   500.48480 K.
 
-   The calculation needed a time of      60.186 seconds.
-    Trajectory written to 'trajectory.xyz', temperatures to 'temperature.dat'.
+    The calculation needed a time of      60.186 seconds.
+     Trajectory written to 'trajectory.xyz', temperatures to 'temperature.dat'.
 
-   .. .----. -- -.. --- -. . 
-   Dynamic calculation successfully finished!
+    .. .----. -- -.. --- -. . 
+    Dynamic calculation successfully finished!
 
 Note that the exact values will differ for each run, since the initial velocities are set by a random number generator obeying the Maxwell-Boltzmann velocity distribution of the desired temperature. 
 In this case, the desired temperature was 500 K, which was archived quite will (average temperature: 500.48480 K).
