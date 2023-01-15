@@ -12,7 +12,7 @@ Folder: [dynamic/glutathione](https://github.com/Trebonius91/EVB-QMDFF/tree/main
 In this calculation, a single glutathione molecule is sampled in vacuum and its central peptide dihedral angle is monitored, such that the rotation between the two stable configurations can be seen as a rare event. The molecule is shown below, with the atoms along the monitored peptide angle marked by circles.
 
 
-<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/glutathione.png" alt="drawing" width="550"/>
+<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/glutathione.png" alt="glutathione" width="550"/>
 
 The main input file is `glutatione.key`, where all needed commands for the calculation are listed:
 
@@ -76,7 +76,10 @@ In this case, the desired temperature was 500 K, which was archived quite will (
 As can be seen, the trajectory of the system is stored in `trajectory.xyz` and might be openened with `vmd` or a similar program. 
 The actual temperature of the system is stored in `temperature.dat`, it fluctuates around the desired average of 500 K. The fluctuations are quite large, which is due to the small system. A large box of molecules would show much smaller fluctuations.
 
+The peptide dihedral angle was written to the file `coord_eval.dat`. Since it was defined in the second line of the `coord_eval.inp` file, it is printed here in the third column (first column: MD step).
+It is plotted in the figured below (in your case, the angle will probably switch on other times, or maybe not at all, depending on the Maxwell-Boltzmann initialization).
 
+<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/peptide.pdf" alt="peptide_angle" width="550"/>
  
  
 
