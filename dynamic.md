@@ -11,6 +11,9 @@ Folder: [dynamic/glutathione](https://github.com/Trebonius91/EVB-QMDFF/tree/main
 
 In this calculation, a single glutathione molecule is sampled in vacuum and its dihedral angle is monitored, such that the rotation between the two stable configurations can be seen as a rare event.
 
+
+<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/evbopt_de.png" alt="drawing" width="550"/>
+
 The main input file is `glutatione.key`, where all needed commands for the calculation are listed:
 
     pes qmdff
@@ -20,12 +23,61 @@ The main input file is `glutatione.key`, where all needed commands for the calcu
     bead_number 1
     ensemble nvt 
     steps 1000000
-    tdump 500
     deltat 1.0
+    tdump 500
 
     nvt {
        temp 500
        thermostat nose-hoover
-       eval_coord 500
     }
 
+    eval_coord 500
+
+The `pes qmdff` keyword states that a single QMDFF is used to describe the molecule. It was generated from a PBE calculation using orca (see section [qmdffgen](https://github.com/Trebonius91/EVB-QMDFF/wiki/qmdffgen)). During the QMDFF generation, the torsional force constant of the molecule are optimized using simple EHT scans of the coordinates. Therefore, the torsional landscape of glutathione can be sampled qualitatively.  `qmdffname` gives the name of the QMDFF file present in the folder, `eshift` has no direct influence on the results, since it only results in a global shift in total energy. With this, the total energy is one the same scale as for the PBE reference. 
+
+The start structure `start.xyz` invoked by `xyzstart` must be present as well and contains the inital structure of the sampled molecule, in the simple xyz format. 
+Here a classical calculation is ordered via `bead_number 1`, you can do the calculations also with larger number of RPMD beads.
+The `nvt` ensemble is used as standard case for nonperiodic calculations (assuming infinite volume).
+
+Since the torsional rotation barrier around the peptide bonds is quite large, roughly 1,000,000 MD steps are needed to see some of them, ordered with `steps 1000000`. The time step is 1 fs (`deltat 1.0`). Each 500 fs, a structure is written out (`tdump 500`). 
+
+In the section `nvt`, the settings for the NVT ensemble are defined: A temperature of 500 Kelvin (`temp 500`), and the deterministic Nose-Hoover chain thermostat for sampling of the system at the desired temperature (`thermostat nose-hoover`).
+
+Finally, the keyword `eval_coord 500` states that the values of certain coordinates shall be calculated and printed out every 500 fs. 
+Which coordinates are selected for this analysis can be listed in the file `coord_eval.inp`, which has the following entries in this example:
+
+    8 15
+    2 15 8 27
+
+This means that the bond between the atoms `8` and `15` and the peptide angle along the atoms `2`, `15`, `8` and `27` shall be calculated. If the position (x,y and z coordinates) of a single atom shall be printed, only one number (its index) should be given, three numbers indicate the bond between three atoms. 
+
+The calculation can be invoked by calling:
+
+   dynamic.x glutathione.key 
+
+If everything works as it should, a long list of lines will be printed to the terminal (every 500 fs, i.e., 500 MD steps), at the end, the following lines will appear:
+   
+   ...
+   Step:   998500  --  pot. energy:  -1403.02274 Hartree  --  temperature:   427.4313 K
+   Step:   999000  --  pot. energy:  -1403.04119 Hartree  --  temperature:   482.8053 K
+   Step:   999500  --  pot. energy:  -1403.01065 Hartree  --  temperature:   574.1100 K
+   Step:  1000000  --  pot. energy:  -1402.99316 Hartree  --  temperature:   475.2845 K
+   The averaged measured temperature was:   500.48480 K.
+
+   The calculation needed a time of      60.186 seconds.
+    Trajectory written to 'trajectory.xyz', temperatures to 'temperature.dat'.
+
+   .. .----. -- -.. --- -. . 
+   Dynamic calculation successfully finished!
+
+Note that the exact values will differ for each run, since the initial velocities are set by a random number generator obeying the Maxwell-Boltzmann velocity distribution of the desired temperature. 
+In this case, the desired temperature was 500 K, which was archived quite will (average temperature: 500.48480 K).
+
+As can be seen, the trajectory of the system is stored in `trajectory.xyz` and might be openened with `vmd` or a similar program. 
+The actual temperature of the system is stored in `temperature.dat`, it fluctuates around the desired average of 500 K. The fluctuations are quite large, which is due to the small system. A large box of molecules would show much smaller fluctuations.
+
+
+ 
+ 
+
+  
