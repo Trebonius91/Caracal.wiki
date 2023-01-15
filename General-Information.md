@@ -44,7 +44,5 @@ for a chemical reaction based on two QMDFFs (reactand and product) and reference
      reaction rate constants and Arrhenius parameters.
 * **mult_qmdff**: The QMDFF of a solvent box is built from given QMDFFs of single
      solvent molecules.
-* **qmdffopt**: After automatic builtup of a suited trainset, 
-     noncovalent QMDFF parameters can
-     be optimized for better solvent properties.
+
 
