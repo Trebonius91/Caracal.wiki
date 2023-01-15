@@ -13,3 +13,4 @@
 * [qmdffgen](https://github.com/Trebonius91/EVB-QMDFF/wiki/qmdffgen)
 * [evbopt](https://github.com/Trebonius91/EVB-QMDFF/wiki/evbopt)
 * [egrad](https://github.com/Trebonius91/EVB-QMDFF/wiki/egrad)
+* [dynamic](https://github.com/Trebonius91/EVB-QMDFF/wiki/dynamic)
