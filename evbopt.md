@@ -73,6 +73,10 @@ in `ref.dat`, an usual output is:
     Look into evbopt.log for further details.
     ...
 
+The optimized EVB parameters (which are needed for subsequent calculations with other programs 
+like [dynamic](https://github.com/Trebonius91/EVB-QMDFF/wiki/dynamic))), are written to file 
+`evb_pars.dat`.
+
 The total fitness is the central indicator of how good the reference reaction path is 
 reproduced with the EVB-QMDFF model, however, in order to gain more detailed knowledge 
 of the quality, one can look at the additional output, namely:
@@ -80,7 +84,7 @@ of the quality, one can look at the additional output, namely:
 * `energies.qmdff`: The EVB-QMDFF energies of all reference structures 
 * `single_qmdff.dat`: The energies of both QMDFFs of all reference structure
 
-Plotting the files together with the reference energies in \texttt{ref.dat} results in the 
+Plotting the files together with the reference energies in `ref.dat` results in the 
 figure shown in the figure:
 
 <img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/evbopt_de.png" alt="drawing" width="550"/>
