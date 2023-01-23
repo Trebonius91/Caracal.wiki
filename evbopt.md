@@ -74,7 +74,7 @@ in `ref.dat`, an usual output is:
     ...
 
 The optimized EVB parameters (which are needed for subsequent calculations with other programs 
-like [dynamic](https://github.com/Trebonius91/EVB-QMDFF/wiki/dynamic))), are written to file 
+like [dynamic](https://github.com/Trebonius91/EVB-QMDFF/wiki/dynamic)), are written to file 
 `evb_pars.dat`.
 
 The total fitness is the central indicator of how good the reference reaction path is 
