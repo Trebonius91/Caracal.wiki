@@ -156,4 +156,8 @@ If we look at a snapshot of the trajectory during the dynamics, it will be seen 
 
 <img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/hydrogen_cu_rpmd.png" alt="hydrogen_cu_rpmd" width="450"/>
 
+We can further inspect the position of the hydrogen centroid over the whole trajectory. This can be done by plotting the cartesian positions in `coord_eval.dat` in a 3D plot, with x and y as independent coordinates:
 
+<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/hydrogen_cu_xyz.png" alt="hydrogen_cu_xyz" width="450"/>
+
+The area in the top left has a slightly higher z coordinate, corresponding to the valley betweeen the hollow positions, where the hydrogen atom is located at the beginning (`ts.xyz`). Probably due to the smearing of its position into both valleys at a time, it remains some 100 fs in the TS region, until it finally falls into the minimum in the bottom right, described by QMDFF2.
