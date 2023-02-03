@@ -89,7 +89,7 @@ Folder: [dynamic/glutathione](https://github.com/Trebonius91/EVB-QMDFF/tree/main
 This example covers the calculation of a larger system: A cutout of a copper surface, on which a hydrogen atom is placed, containing 81 atoms in total. A simple dE-EVB-QMDFF was set up, where the two QMDFFs each describe the hydrogen being adsorbed on a hollow position on the surface. The EVB is parametrized to enable a correct description of the transition between those to (neighbored) hollow positions. 
 This subdivided description is shown in the figure below. (QMDFF1: left minimum, QMDFF2: right minimum, dE-EVB: transition region)
 
-<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/surface_cu_top.png" alt="hydrogen_shift_cu" width="550"/>
+<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/surface_cu_top.png" alt="hydrogen_shift_cu" width="450"/>
 
 As usual, the main input file is the .key file, `shift.key`in this example:
 
@@ -121,5 +121,31 @@ In the first section, the potential energy description is set up. A preoptimized
 
 More details concerning the dE-EVB coupling term are given in the `de_evb {` section, which here only contains the definition of the simple 1g coupling function (`function 1g`) (a Gaussian function, dependent on the local energy difference of both QMDFFs). The parameters defining the coupling term are stored in the file `evb_pars.dat`, which was generated from evbobt.
 
-The following keywords 
+The following keywords are the usual `dynamic` keywords, similar to the first example. 
+The main difference is that now 64 RPMD beads are used (`bead_number 64`). This allows for the description of dynamic quantum effects, since especially the hydrogen atom will be modeled not as a single point particle, but as a somewhat spatially smeared entity. A low temperature of just 50 K was chosen in order to make the quantum effects visible (more delocalization at low temperatures).
+
+Since we model a surface slab, which is thought to be attached to a metal bulk beneath it, it makes sense to somehow fix the lower metal atoms. This is done via the fix_atoms keyword, which freezes the copper atoms beneath the upmost layer. 
+For this, the numbers of all atoms to be fixed must be stored into a sseparate file: `fix_atoms.dat`.
+This file contains one atom index per line (no ascending order required):
+
+    1
+    2 
+    3
+    4
+    5
+    6
+    ... 
+    31
+    46
+    51
+    66
+    71
+
+For the purpose of subsequent analysis, the keyword `eval_coord` is added again. The respective `coord_eval.inp` file now contains only one single number:
+
+    81
+
+With this, the position of the hydrogen atom (being the last one) is monitored, x-, y- and z-coordinates are written to the file `coord_eval.dat` every 10 fs.
+ 
+
 
