@@ -120,6 +120,11 @@ As usual, the main input file is the .key file, `shift.key`in this example:
 In the first section, the potential energy description is set up. A preoptimized dE-EVB is the model (`pes de_evb`), with the QMDFFs `min1.qmdff` and `min2.qmdff` building the diabatic surfaces to be coupled. The absolute reference energies (resulting from a CP2K calculation) of both QMDFFs are given with the `2evb ` keyword, and are now of central importance (at least their relative values).
 
 More details concerning the dE-EVB coupling term are given in the `de_evb {` section, which here only contains the definition of the simple 1g coupling function (`function 1g`) (a Gaussian function, dependent on the local energy difference of both QMDFFs). The parameters defining the coupling term are stored in the file `evb_pars.dat`, which was generated from evbobt.
+It contains just two parameters: the prefactor of the Gaussian (a) and the exponential prefactor of the Gaussian (b).
+
+     ** This file contains parameters for a EVB-dE-calculation **
+       2.4754341517693738E-002
+       512.90654128480833  
 
 The following keywords are the usual `dynamic` keywords, similar to the first example. 
 The main difference is that now 64 RPMD beads are used (`bead_number 64`). This allows for the description of dynamic quantum effects, since especially the hydrogen atom will be modeled not as a single point particle, but as a somewhat spatially smeared entity. A low temperature of just 50 K was chosen in order to make the quantum effects visible (more delocalization at low temperatures).
