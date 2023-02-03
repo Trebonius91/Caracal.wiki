@@ -129,8 +129,8 @@ It contains just two parameters: the prefactor of the Gaussian (a) and the expon
 The following keywords are the usual `dynamic` keywords, similar to the first example. 
 The main difference is that now 64 RPMD beads are used (`bead_number 64`). This allows for the description of dynamic quantum effects, since especially the hydrogen atom will be modeled not as a single point particle, but as a somewhat spatially smeared entity. A low temperature of just 50 K was chosen in order to make the quantum effects visible (more delocalization at low temperatures).
 
-Since we model a surface slab, which is thought to be attached to a metal bulk beneath it, it makes sense to somehow fix the lower metal atoms. This is done via the fix_atoms keyword, which freezes the copper atoms beneath the upmost layer. 
-For this, the numbers of all atoms to be fixed must be stored into a sseparate file: `fix_atoms.dat`.
+Since we model a surface slab, which is thought to be attached to a metal bulk beneath it, it makes sense to somehow fix the lower metal atoms. This is done via the `fix_atoms` keyword, which freezes the copper atoms of the lower two layers. 
+For this, the numbers of all atoms to be fixed must be stored into a separate file: `fix_atoms.dat`.
 This file contains one atom index per line (no ascending order required):
 
     1
@@ -140,17 +140,20 @@ This file contains one atom index per line (no ascending order required):
     5
     6
     ... 
-    31
-    46
-    51
-    66
-    71
+    36
+    37
+    38
+    39
+    40
 
 For the purpose of subsequent analysis, the keyword `eval_coord` is added again. The respective `coord_eval.inp` file now contains only one single number:
 
     81
 
-With this, the position of the hydrogen atom (being the last one) is monitored, x-, y- and z-coordinates are written to the file `coord_eval.dat` every 10 fs.
- 
+With this, the position of the hydrogen atom (being the last one) is monitored, x-, y- and z-coordinates are written to the file `coord_eval.dat` every 10 fs. It should be noted, that only the position of the centroid, i.e., the average value of all RPMD beads is monitored by `eval_coord`, since only the centroid has a direct connection to experimental observables.
+
+If we look at a snapshot of the trajectory during the dynamics, it will be seen that the hydrogen atom is delocalized significantly, probably even over the barrier into both minima at once, whereas the 64 RPMD beads of the much heavier Cu atoms still cover almost the same positions:
+
+<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/hydrogen_cu_rpmd.png" alt="hydrogen_cu_rpmd" width="450"/>
 
 
