@@ -87,8 +87,39 @@ It is plotted in the figured below (in your case, the angle will probably switch
 Folder: [dynamic/glutathione](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/dynamic/hydrogen-shift)
   
 This example covers the calculation of a larger system: A cutout of a copper surface, on which a hydrogen atom is placed, containing 81 atoms in total. A simple dE-EVB-QMDFF was set up, where the two QMDFFs each describe the hydrogen being adsorbed on a hollow position on the surface. The EVB is parametrized to enable a correct description of the transition between those to (neighbored) hollow positions. 
-This subdivided description is shown in the figure below.
+This subdivided description is shown in the figure below. (QMDFF1: left minimum, QMDFF2: right minimum, dE-EVB: transition region)
 
 <img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/surface_cu_top.png" alt="hydrogen_shift_cu" width="550"/>
 
+As usual, the main input file is the .key file, `shift.key`in this example:
+
+
+    pes de_evb
+    qmdffnames min1.qmdff min2.qmdff
+    2evb  -3850.13597864118219    -3850.13586849674994
+
+    de_evb {
+       function 1g
+    }
+
+    xyzstart ts.xyz
+    bead_number 64
+    ensemble nvt
+    steps 2000
+    deltat 0.5
+    tdump 10.0
+
+    nvt {
+       temp 50
+       thermostat nose-hoover
+    }
+
+    fix_atoms fix_atoms.dat
+    eval_coord 10
+
+In the first section, the potential energy description is set up. A preoptimized dE-EVB is the model (`pes de_evb`), with the QMDFFs `min1.qmdff` and `min2.qmdff` building the diabatic surfaces to be coupled. The absolute reference energies (resulting from a CP2K calculation) of both QMDFFs are given with the `2evb ` keyword, and are now of central importance (at least their relative values).
+
+More details concerning the dE-EVB coupling term are given in the `de_evb {` section, which here only contains the definition of the simple 1g coupling function (`function 1g`) (a Gaussian function, dependent on the local energy difference of both QMDFFs). The parameters defining the coupling term are stored in the file `evb_pars.dat`, which was generated from evbobt.
+
+The following keywords 
 
