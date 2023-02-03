@@ -81,6 +81,14 @@ It is plotted in the figured below (in your case, the angle will probably switch
 
 <img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/peptide.png" alt="peptide_angle" width="550"/>
  
- 
 
+## Example 2: Hydrogen diffusion on Cu-surface 
+
+Folder: [dynamic/glutathione](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/dynamic/hydrogen-shift)
   
+This example covers the calculation of a larger system: A cutout of a copper surface, on which a hydrogen atom is placed, containing 81 atoms in total. A simple dE-EVB-QMDFF was set up, where the two QMDFFs each describe the hydrogen being adsorbed on a hollow position on the surface. The EVB is parametrized to enable a correct description of the transition between those to (neighbored) hollow positions. 
+This subdivided description is shown in the figure below.
+
+<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/surface_cu_top.png" alt="hydrogen_shift_cu" width="550"/>
+
+
