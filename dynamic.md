@@ -161,3 +161,47 @@ We can further inspect the position of the hydrogen centroid over the whole traj
 <img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/hydrogen_cu_xyz.png" alt="hydrogen_cu_xyz" width="600"/>
 
 The area in the top left has a slightly higher z coordinate, corresponding to the valley betweeen the hollow positions, where the hydrogen atom is located at the beginning (`ts.xyz`). Probably due to the smearing of its position into both valleys at a time, it remains some 100 fs in the TS region, until it finally falls into the minimum in the bottom right, described by QMDFF2.
+
+
+## Example 3: Disulfide Mechanochemistry 
+
+Folder: [dynamic/glutathione](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/dynamic/mechanochemistry)
+
+The `dynamic` program is able to apply forces on one or two atoms during MD simulations. One special mode covers the simulation of a atomic force microscope (AFM) experiment. In this, the molecule of interest is clamped between a carrier surface, which stays at constant height during the experiment and the AFM tip, which moves one part of the molecule away from the surface. At some time, the strain will be so strong that the molecule will rip apart.
+
+In our example, we have a disulfide molecule which has the special feature of ripping apart in two parts:
+
+<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/disulfide_start.png" alt="disulfide_start" width="500"/>
+
+By pulling on the red atom on the right, the strain will first be focused on the central disulfide bridge, which is weaker than the C-C bonds and will therefore rip apart first. Then, the remaining chain will be strained as well, and at some stage a C-C bond will break, resulting in complete destruction of the molecule.
+
+In order to carry out such a simulation, the following commands as listed in the `mechano.key` file are needed:
+
+     pes qmdff
+     QMDFFNAMES  freq.qmdff
+     eshift -2377.3292550041192
+
+     xyzstart min.xyz
+     bead_number 1
+     steps 500000
+     deltat 0.5
+     tdump 50
+     ensemble nvt
+
+     nvt {
+       temp 200
+       thermostat  nose-hoover
+     }
+
+     force {
+       afm_run
+       afm_fix 6
+       afm_move 70 35.0 25.2965 0.02 -1.171
+       afm_avg 20
+       afm_second 100000
+     }
+
+A single QMDFF is a sufficient PES description of the whole process, since it is semireactive and allows for the breaking of covalent bonds, such as the disulfide or one of the C-C bonds. Only if a further reaction involving bridging of new bonds should be described as well, an EVB coupling term would be needed.
+We will perform a classical MD (`bead_number 1`), within a NVT ensemble, taking 500000 time steps, in order to get a smooth description of the process.
+Besides the already known `nvt` section specifying the properties of the ensemble, a new section named `force` must be added in order to set up the AFM simulation.
+The keyword `afm_simulation` activates this special kind of force application. 
