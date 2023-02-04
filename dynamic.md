@@ -235,4 +235,7 @@ the following information (or similar) will be written to the screen:
     Dynamic calculation successfully finished!
 
 Therefore, it required a force of roughly 10 nN to break the disulfide bond (where the molecule had a length of 25 Angstroms). The second bond breaking, a C-C bond, required a larger force of roughly 14 nN, the molecule was elongated to 39 Angstroms at this point.
+If we plot the file `afm_averages.dat`, the time-dependent force can be seen explicitly:
+
+<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/afm_plot.png" alt="afm_plot" width="500"/>
 
