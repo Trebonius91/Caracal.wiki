@@ -203,5 +203,36 @@ In order to carry out such a simulation, the following commands as listed in the
 
 A single QMDFF is a sufficient PES description of the whole process, since it is semireactive and allows for the breaking of covalent bonds, such as the disulfide or one of the C-C bonds. Only if a further reaction involving bridging of new bonds should be described as well, an EVB coupling term would be needed.
 We will perform a classical MD (`bead_number 1`), within a NVT ensemble, taking 500000 time steps, in order to get a smooth description of the process.
+
 Besides the already known `nvt` section specifying the properties of the ensemble, a new section named `force` must be added in order to set up the AFM simulation.
-The keyword `afm_simulation` activates this special kind of force application. 
+The keyword `afm_run` activates this special kind of force application. 
+`afm_fix 6` specifies that the 6th atom (being the green marked in the figure above) shall be hold fixed. Atom 70 (the red marked) is moved with the keyword `afm_move 70 35.0 25.2965 0.02 -1.171`. Here, 70 specifies the index of the atom, 35.0 says that it will be moved 35 Angstroms in total along the vector 25.2965 0.02 -1.171. No force must be given, since the atom will be moved straightforward, with an "infinite force". In order to make the system able to react smoothly to this somewhat artificial modification, a long trajectory is recommended if a large molecule like this disulfide shall be simulated in the AFM mode.
+
+The remaining two keywords affect only the evaluation of the calculation. `afm_avg 20` orders the program to average the force imposed by the molecule on the moved atom (70) every 20 steps in order to reduce thermal noise. This averaged force (in nN) will be written to file `afm_averages.dat`, where also the averaged length of the molecule (distance between atoms 6 and 70 in this case) will be written every 20 time steps.
+After the simulation, the maximum applied force during the simulation will be written to the screen, together with the molecule length at this point. If one is interested into a two-step reaction (like in this case), the keyword `afm_second` which a number of time steps orders the program to do this analysis before and after the proposed number of time steps, such that two reactive events are monitored independently.
+This analysis can of course also be done manually by inspecting the file `afm_averages.dat`, such that this is only a matter of convenience.
+
+After running the simulation by invoking
+
+    dynamic.x mechano.key
+
+the following information (or similar) will be written to the screen:
+
+    ... 
+    Step:   499900  --  pot. energy:  -2377.00520 Hartree  --  temperature:   191.5480 K
+    Step:   500000  --  pot. energy:  -2377.01925 Hartree  --  temperature:   196.6160 K
+    Averaged values for AFM forces and distances were
+    written to file 'afm_averages.dat'.
+
+    The first reaction is located at     10.3283731 nN at     25.1564797 Angstrom.
+    The second reaction is located at     14.2123746 nN at     38.6247096 Angstrom.
+    The averaged measured temperature was:   199.86418 K.
+
+    The calculation needed a time of      77.917 seconds.
+     Trajectory written to 'trajectory.xyz', temperatures to 'temperature.dat'.
+
+    .. .----. -- -.. --- -. . 
+    Dynamic calculation successfully finished!
+
+Therefore, it required a force of roughly 10 nN to break the disulfide bond (where the molecule had a length of 25 Angstroms). The second bond breaking, a C-C bond, required a larger force of roughly 14 nN, the molecule was elongated to 39 Angstroms at this point.
+
