@@ -266,3 +266,34 @@ A input file for such a calculation is placed in the folder as well. It is named
     eval_coord 50
 
 Most keywords are left unchanged. The number of time steps was doubled and the temperature raised such that a rupture event can be seen. In the force section, both applied forces are specified separately. Their structure is as follows: Index of atom, on which force shall be applied; magnitude of the force (in Newton), and the direction of the force vector. Here, the atoms 6 and 70, serving as anchors in the AFM simulation, were chosen again, forces of 2.52 nN are applied in both directions, summing up to 5.04 nN. This is only half the maximum value measured in the AFM experiment, a smaller value is needed here since the force is applied during longer times and the the atoms are accelerated at the beginning, leading to a larger effective force acting on the bonds when the molecule is completely stretched first.
+The force vectors are the same as in the `afm_move` keyword, but now in opposite directions, avoiding a movement of the molecules center of mass. 
+After executing the `dynamic.x` program, the following output will be written:
+
+    ...
+    Step:   999800  --  pot. energy:  -2377.05097 Hartree  --  temperature:   319.7660 K
+    Step:  1000000  --  pot. energy:  -2377.06109 Hartree  --  temperature:   331.4498 K
+    Mechanochemistry results:
+     Length of the molecule at the beginning:                      23.090453 Angstrom.
+     Length of the molecule at the end:            33.865335 Angstrom.
+    The averaged measured temperature was:   335.24351 K.
+
+    The calculation needed a time of     157.234 seconds.
+     Trajectory written to 'trajectory.xyz', temperatures to 'temperature.dat'.
+
+    .. .----. -- -.. --- -. . 
+    Dynamic calculation successfully finished!
+
+If we look at the lengths of the molecule (defined again as the distances between both atoms on which the forces are applied), it can directly be seen that the disulfide bond was ripped apart, leading to an elongation of around 10 Angstroms. 
+Further insight can be gained by plotting the `coord_eval.dat` file, which was written here by the `eval_coord` keyword. The file `coord_eval.inp` contains just one line:
+
+    6 70
+
+It thus measures the distance between both active atoms. 
+The plot will look something like this:
+
+<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/force_dist_plot.png" alt="force_dist_plot" width="500"/>
+
+The rupture of the disulfide bond happens shortly after 0.4 ns. When (and if) the rupture happens during the 1 ns simulation time is different for each run, since the initial velocities of the atoms are initialized randomically. Raising the applied force will lead to almost direct rupture, since the effective force is especially large during the first fs, when the chain is somewhat elongated from its initial state and an additional velocity acts on the disufide bond. 
+Raising the temperature will also lead to faster rupture, since more kinetic energy is available within the degrees of freedom to be added to the external force. 
+
+Not that also much smaller applied forces will lead to ruptures, but those might happen after several 100s of ns or even later, since the activation barrier grows exponentially with declining force.
