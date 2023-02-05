@@ -239,3 +239,30 @@ If we plot the file `afm_averages.dat`, the time-dependent force can be seen exp
 
 <img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/afm_plot.png" alt="afm_plot" width="500"/>
 
+Besides the AFM mode, `dynamic` is also able to apply force vectors in two atoms in the system. In this case, no atom is moved with a constant speed, but they are torn apart with a certain strength, where it is not certain that it will result in the desired bond rupture.
+A input file for such a calculation is placed in the folder as well. It is named `forcevec.key` and has the following entries:
+
+    pes qmdff
+    QMDFFNAMES  freq.qmdff
+    eshift -2377.3292550041192
+
+    xyzstart min.xyz
+    bead_number 1
+    steps 1000000
+    deltat 0.5
+    tdump 100
+    ensemble nvt
+
+    nvt {
+      temp 335
+      thermostat  nose-hoover
+    }
+
+    force {
+      vec1 6 2.520E-9 35 25.2965 0.02 -1.171
+      vec2 70 2.520E-9   -25.2965 -0.02 1.171
+    }
+
+    eval_coord 50
+
+Most keywords are left unchanged. The number of time steps was doubled and the temperature raised such that a rupture event can be seen. In the force section, both applied forces are specified separately. Their structure is as follows: Index of atom, on which force shall be applied; magnitude of the force (in Newton), and the direction of the force vector. Here, the atoms 6 and 70, serving as anchors in the AFM simulation, were chosen again, forces of 2.52 nN are applied in both directions, summing up to 5.04 nN. This is only half the maximum value measured in the AFM experiment, a smaller value is needed here since the force is applied during longer times and the the atoms are accelerated at the beginning, leading to a larger effective force acting on the bonds when the molecule is completely stretched first.
