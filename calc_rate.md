@@ -7,3 +7,6 @@ Since this program is so far the most complex one within the EVB-QMDFF program p
 ## Example 1: H+H_2 on an analytical PES
 
 Folder: [calc_rate/h+h2](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/calc_rate/h+h2)
+
+The first example is the simplest one to think of: The bimolecular H+H2 exchange reaction. 
+Within EVB-QMDFF, a number of analytical potential energy surfaces were added as benchmark cases for general tests or comparisons. One of those is the H+H2 surface by Truhlar and Horowitz ([link](https://aip.scitation.org/doi/abs/10.1063/1.436019)). 
