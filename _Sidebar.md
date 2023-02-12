@@ -14,3 +14,4 @@
 * [evbopt](https://github.com/Trebonius91/EVB-QMDFF/wiki/evbopt)
 * [egrad](https://github.com/Trebonius91/EVB-QMDFF/wiki/egrad)
 * [dynamic](https://github.com/Trebonius91/EVB-QMDFF/wiki/dynamic)
+* [calc_rate](https://github.com/Trebonius91/EVB-QMDFF/wiki/calc_rate)
