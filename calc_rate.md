@@ -70,3 +70,8 @@ The `rate.key` file looks as follows:
       child_perpoint 100
       child_steps 500
     }
+
+This file contains some general keywords, which are similar to those of the [dynamic](https://github.com/Trebonius91/EVB-QMDFF/wiki/dynamic) program. 
+`pes ana_h3` defines the potential energy surface (PES) to use. In this case, it is the preimplemented analytical H3 surface. `ts_struc` reads in the name of the xyz file containing the transition state (TS) of the reaction. 
+The number of RPMD beads is defined with `bead_number`, in this case, 8 beads are used. The time step `deltat` is given as 0.1 fs, which is quite short (since only light hydrogen atoms are present) and might be set to slightly larger values in order to make the calculation cheaper.
+The keywords `print polymer 1.0` orders the program to print the xyz trajectory of one umbrella sampling trajectory at a certain value of the reaction coordinate &Xi to file. Trajectories are not printed by `calc_rate` by default since those are directly evaluated internally and would result in giant files, due to the huge amount of sampled structures. The &Xi=1 value is by default the TS dividing surface, therefore, structures resulting from the sampling trajectory with the bias potential located at the transition state (with respect to the reaction coordinate) are printed to the file. `tdump 1.0` results in one time frame written every 1 fs simulation time, e.g., every tenth structure in this case. 
