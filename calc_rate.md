@@ -11,9 +11,62 @@ A rate constant calculation with calc_rate consists of five steps:
 4. Determination of the recrossing factor. A constrained is placed on the &Xi value with the largest PMF and a trajectory is calculated from which child trajectories are started. The fraction of those reaching the product side determines the resulting recrossing coefficient.
 5. Calculation of the rate constant by plugging PMF difference and recrossing factor into the suitable formula.
 
+
 ## Example 1: H+H_2 on an analytical PES
 
 Folder: [calc_rate/h+h2](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/calc_rate/h+h2)
 
 The first example is the simplest one to think of: The bimolecular H+H2 exchange reaction. 
 Within EVB-QMDFF, a number of analytical potential energy surfaces were added as benchmark cases for general tests or comparisons. One of those is the H+H2 surface by Truhlar and Horowitz ([link](https://aip.scitation.org/doi/abs/10.1063/1.436019)). 
+
+Only two input files are needed to run this calculation: The `rate.key` file containing all keywords to control the calculation and `ts.xyz` containing the initial structure of the system, which usually should be the TS.
+
+The `rate.key` file looks as follows:
+
+    pes ana_h3 
+    ts_struc ts.xyz
+    bead_number 8
+    deltat 0.1
+
+    print_polymer 1.0
+    tdump 1.0
+
+    nvt {
+      temp 300
+      thermostat andersen
+      andersen_step 80
+    }
+
+    mecha {
+      type bimolec
+      educt1 1 2
+      educt2 3
+      r_inf 16
+      bond_form 2-3
+      bond_break 1-2
+      n_paths 2
+    }
+
+    umbrella {
+      bias 0.05 
+      bonds -0.05  1.05
+      dist  0.01
+      gen_steps 10000
+      equi_steps 10000
+      sample_steps 20000
+      sample_trajs 10
+    }
+
+    pmf {
+      xi_range -0.05 1.05
+      bins 5000
+      method integration
+    }
+
+    recross {
+      equi_steps 50000
+      child_total 2000
+      child_interval 1000
+      child_perpoint 100
+      child_steps 500
+    }
