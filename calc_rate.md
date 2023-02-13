@@ -74,9 +74,9 @@ The `rate.key` file looks as follows:
 This file contains some general keywords, which are similar to those of the [dynamic](https://github.com/Trebonius91/EVB-QMDFF/wiki/dynamic) program. 
 `pes ana_h3` defines the potential energy surface (PES) to use. In this case, it is the preimplemented analytical H3 surface. `ts_struc` reads in the name of the xyz file containing the transition state (TS) of the reaction. 
 The number of RPMD beads is defined with `bead_number`, in this case, 8 beads are used. The time step `deltat` is given as 0.1 fs, which is quite short (since only light hydrogen atoms are present) and might be set to slightly larger values in order to make the calculation cheaper.
-The keywords `print polymer 1.0` orders the program to print the xyz trajectory of one umbrella sampling trajectory at a certain value of the reaction coordinate &Xi to file. Trajectories are not printed by `calc_rate` by default since those are directly evaluated internally and would result in giant files, due to the huge amount of sampled structures. The &Xi=1 value is by default the TS dividing surface, therefore, structures resulting from the sampling trajectory with the bias potential located at the transition state (with respect to the reaction coordinate) are printed to the file. `tdump 1.0` results in one time frame written every 1 fs simulation time, e.g., every tenth structure in this case. 
+The keywords `print polymer 1.0` orders the program to print the xyz trajectory of one umbrella sampling trajectory at a certain value of the reaction coordinate &xi; to file. Trajectories are not printed by `calc_rate` by default since those are directly evaluated internally and would result in giant files, due to the huge amount of sampled structures. The &xi;=1 value is by default the TS dividing surface, therefore, structures resulting from the sampling trajectory with the bias potential located at the transition state (with respect to the reaction coordinate) are printed to the file. `tdump 1.0` results in one time frame written every 1 fs simulation time, e.g., every tenth structure in this case. 
 
-Next comes the **NVT section** (`nvt { ..`), where the thermodynamical ensemble is defined. 
+Next comes the **NVT section**, where the thermodynamical ensemble is defined. 
 
     nvt {
       temp 300
@@ -86,8 +86,7 @@ Next comes the **NVT section** (`nvt { ..`), where the thermodynamical ensemble 
 
 Currently, `calc_rate` can only do nonperiodic calculations with the NVT ensemble (assuming an infinite volume of vacuum around the reactive system). The desired temperature `temp 300` is given as well as the Andersen thermostat it apply it (`thermostat andersen`). The probabilistic Andersen thermostat is usually a realiable choice for rate constant calculations of small systems. 
 
-The **MECHA section** (`mecha { ..`) is of central importance, since the mechanism of the reaction to study is defined here. 
-
+The **MECHA section** is of central importance, since the mechanism of the reaction to study is defined here. 
 
     mecha {
       type bimolec
@@ -104,4 +103,18 @@ The asymptotic starting point of the reaction is defined as both reactants being
 The type `bimolec` requires one bond to form and one to break. Those are defined by the `bond_form` and `bond_break` keywords, after which each bond is described by the indices of the involved atoms, connected with a minus sign: `bond_form 2-3`.
 Finally, the symmetry of the reaction, i.e., the number of equivalent reaction paths, must be given with `n_paths`. In the case of H+H2, the hydrogen atom can attack both atoms of the hydrogen molecule, therefore leading to a twofold symmetry (`n_paths 2`). This number does not affect the cost of the overall rate constant calculation, since it is only a multiplicative constant in the final rate constant formula.
 
+The **UMBRELLA section** defines all settings of the first and second part in the `calc_rate` procedure, i.e., the generation of starting structures and the umbrella equilibrations/samplings. 
+
+    umbrella {
+      bias 0.05 
+      bonds -0.05  1.05
+      dist  0.01
+      gen_steps 10000
+      equi_steps 10000
+      sample_steps 20000
+      sample_trajs 10
+    }
+
+A sensitive parameter is the strength of the umbrella force constant (`bias 0.05`). Its value in atomic units is multiplied by the temperature of the current simulation. If the force constant is too weak, windows on regions of the PES with large slopes will be sampled insufficiently. The program will detect this and throw error messages: `ERROR! The actual xi value [number] of the structure is too much away from the ideal value [number]!` The calculation will not terminate at this point but try to start a new trajectory. Only if the maximum number of allowed errors during the current `calc_rate` calculation (1000 as default) is reached, the program is terminated. If the force constant is too strong, where will be gaps between the distributions resulting from single samplings and the PMF curve will look noisy (if the value is absurdly large, the whole system might break during the dynamics, resulting in errors as well).
+Values between `0.02` and `0.1` usually prooved to be reasonable.
 
