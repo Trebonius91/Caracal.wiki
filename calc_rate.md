@@ -149,7 +149,8 @@ Especially the umbrella sampling part can take quite some time (at least for lar
     mpirun -np [number of cores] [path to bin]/calc_rate.x rate.key 
 
 With 4 cores, the calculation roughly takes 5 minutes, after finishing, the following information is printed out:
- Type of reaction: BIMOLECULAR EXCHANGE
+
+    Type of reaction: BIMOLECULAR EXCHANGE
 
     - The rate formula is:
 
