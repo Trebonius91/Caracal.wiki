@@ -146,6 +146,43 @@ A recrossing calculation consists of two parts: First, a _parent trajectory_ is 
 
 Especially the umbrella sampling part can take quite some time (at least for larger systems than H+H2), therefore it is parallelized with MPI. At least two cores must be used, since one core acts as master that collects the results, where all other cores propagate one umbrella trajectory each. The calculation can be called like this:
 
-    mpirun -np [path to bin]/calc_rate.x rate.key 
+    mpirun -np [number of cores] [path to bin]/calc_rate.x rate.key 
+
+With 4 cores, the calculation roughly takes 5 minutes, after finishing, the following information is printed out:
+
+      * n_paths =   2
+      * kappa =   0.76101244
+      * R_inf =     30.23561799 bohr
+      * beta =   1052.58224824 1/hartree
+      * m1 =   3674.30529123 amu
+      * m2 =   1837.15264562 amu
+      * my_R =   1224.76843041 amu
+      * W(xi_TS) =      0.01885361 hartee at xi=   0.99993999
+      * w(0) =      0.00011469 hartree at xi=   0.00006001
+      * deltaW =     49.19903313kJ/mol
+
+    ----------------------------------------------
+     The final value of the rate coefficient is: 
+         6.15499660E+07  cm^3/(mol*s)
+         1.02206106E-16  cm^3/(molec*s)
+    ----------------------------------------------
+
+     Timings: 
+     ----------
+    Read in of settings and initialization:         0.001 s.
+    Initial structure generation:                   2.083 s.
+    Umbrella equilibration and samplings:         279.780 s.
+    Evaluation of sampling results:                 0.002 s.
+    Calculation of the free energy surface:         0.019 s.
+    Recrossing factor calculation:                 11.030 s.
+    Final rate constant calculation:                0.000 s.
+
+    The calculation needed a total time of        292.916 seconds.
+    These are:      0 days,  0 hours,  4 minutes and 52 seconds.
+
+    .. .----. -- -.. --- -. . 
+    Informations printed to rpmd.log!
+    Other results are stored into folder 300                                               
+    Rate constant calculation successfully finished!
 
 
