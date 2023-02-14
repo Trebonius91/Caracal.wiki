@@ -116,5 +116,36 @@ The **UMBRELLA section** defines all settings of the first and second part in th
     }
 
 A sensitive parameter is the strength of the umbrella force constant (`bias 0.05`). Its value in atomic units is multiplied by the temperature of the current simulation. If the force constant is too weak, windows on regions of the PES with large slopes will be sampled insufficiently. The program will detect this and throw error messages: `ERROR! The actual xi value [number] of the structure is too much away from the ideal value [number]!` The calculation will not terminate at this point but try to start a new trajectory. Only if the maximum number of allowed errors during the current `calc_rate` calculation (1000 as default) is reached, the program is terminated. If the force constant is too strong, where will be gaps between the distributions resulting from single samplings and the PMF curve will look noisy (if the value is absurdly large, the whole system might break during the dynamics, resulting in errors as well).
-Values between `0.02` and `0.1` usually prooved to be reasonable.
+Values between `0.02` and `0.1` usually proved to be reasonable.
+In general, the reaction path variable &xi; is defined such that the reactants are located at &xi; = 0 and the TS is located at &xi; = 1. Therefore, the reaction path should at least be sampled between those borders. It is, however, strongly recommended to somewhat extend the treated range somewhat beyond those values, for example by 0.05 in both directions. Then, the full range of the reaction path is defined by `bonds -0.05 1.05`. The related keyword 'dist 0.01' defines that umbrella samplings will be performed in increments of &Delta; &xi; = 0.01, resulting in  111 umbrella windows. 
+During the generation of initial structures (part **1**), 10000 MD steps are sampled for each window (`gen_steps 10000`). In part **2**, the umbrella sampling, 10 trajectories are sampled for each window, where for each trajectory, starting from the classical initial structure, 10000 MD steps are calculated for equilibration with 8 RPMD beads (`equi_steps 10000`), followed by 20000 MD steps of actual samplings, whose results are stored for the subsequent part (`sample_steps 20000`).
+
+The **PMF section** orders how the potential of mean force along the defined reaction coordinate shall be calculated. 
+
+    pmf {
+      xi_range -0.05 1.05
+      bins 5000
+      method integration
+    }
+
+Similar to the umbrella sampling part, a range of the reaction coordinate &xi; must be given, which should not larger than that within the umbrella sampling part (being the same range should work usually): `xi_range -0.05 1.05`.
+The PMF is calculated on 5000 bins along the coordinate range (`bins 5000`) with the umbrella integration method (`method integration`). This method is usually preferred for small systems, only for larger ones (with shorter samplings affordable), the more expensive WHAM method might be used, which needs less amounts of data to result in a somewhat reasonable curve. 
+
+Finally, the calculation of the recrossing coefficient &kappa; is defined in the **RECROSSING section**.
+
+    recross {
+      equi_steps 50000
+      child_total 2000
+      child_interval 1000
+      child_perpoint 100
+      child_steps 500
+    }
+
+A recrossing calculation consists of two parts: First, a _parent trajectory_ is calculated, constrained to the transition state dividing surface (located at the maximum of the PMF curve within &xi;). From that trajectory, short child trajectories are started in pairs of opposite randomly sampled initial momenta and evolved over short times without thermostatting. The recrossing (essentially the probability of a system arrived at the transition state dividing surface to react to the products) is proportional to the fraction of child trajectories ending on the product side. 
+`equi_steps` states the number of MD steps the parent trajectory shall be equilibrated at the beginning. The total number of child trajectories started along the whole calculation is given by `child_total 2000`. Between two crowds of spawned child trajectories, the parent trajectory shall be propagated another 1000 steps (`child_interval 1000`), and for each dump of children, 100 of them will be started (`child_perpoint 100`). The propagation of child trajectories can usually be quite short, here, only 50 fs/ 500 MD steps (`child_steps 500`).
+
+Especially the umbrella sampling part can take quite some time (at least for larger systems than H+H2), therefore it is parallelized with MPI. At least two cores must be used, since one core acts as master that collects the results, where all other cores propagate one umbrella trajectory each. The calculation can be called like this:
+
+    mpirun -np [path to bin]/calc_rate.x rate.key 
+
 
