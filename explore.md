@@ -13,5 +13,57 @@ Currently, the following functionalities are implemented:
 
 Folder: [evbopt/optfreq_norbornene](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/explore/optfreq_norbornene)
 
-A simple example for a geometry optimization with a subsequent frequency calculation can be performed on the EVB-QMDFF surface of norbornene (EVB optimization located here [evbopt/optfreq_norbornene](https://github.com/Trebonius91/EVB-QMDFF/wiki/evbopt)).
+A simple example for a geometry optimization with a subsequent frequency calculation can be performed on the EVB-QMDFF surface of norbornene (EVB optimization located [here](https://github.com/Trebonius91/EVB-QMDFF/wiki/evbopt)).
+Both QMDFF files (`min1.qmdff` and `min2.qmdff`) as well as the EVB coupling parameters (`evb_pars.dat`) are needed for the setup of the potential energy surface, the initial structure (`start.xyz`) as well as the keyfile (`optfreq.key`) are needed for the geometry optimization calculation. 
+Within `optfreq.key`, the following commands are listed:
+
+    pes de_evb
+    qmdffnames  min1.qmdff  min2.qmdff
+    eshift    -272.22659664700754     -272.16798367875066
+    shift_manual
+
+    de_evb{
+       coupling sp
+    }
+
+    xyzstart start.xyz
+    job optfreq
+
+Besides the definition of the PES in the first part, only two keywords are needed for the optimization and frequency calculation. `xyzstart start.xyz` defines the xyz coordinate file of the initial structure, `job optfreq` calls the combined geometry optimization and frequency calculation.
+
+The calculation is invoked by typing:
+
+    explore optfreq.key
+
+All is done in a fraction of a second. General information is printed to screen:
+
+    OPTFREQ: A local minimum optimization followed by a 
+        frequency calculation will be done.
+    Initializing geometry optimization...
+    Finished!
+    Calculate gradient and energy of optimized structure...
+    Calculate frequencies of the structure...
+    File explore.molden with normal mode spectrum written.
+    Finished!
+    .. .----. -- -.. --- -. . 
+    Calculation successfully finished!
+    Output was written to explore.log
+    The calculation needed a time of     0.071 seconds.
+
+As can be seen, two output files are written. In `explore.log`, the energy, gradient, hessian and normal mode frequencies of the optimized structure are listed. Further, the progress of the optimization is printed:
+
+    iteration :    1  E= -272.14700411  Gnorm= 0.39056  displacement= 1.00000  alpha=  0.00  angle=  0.00
+    iteration :   10  E= -272.16230296  Gnorm= 0.04072  displacement= 0.13378  alpha=  0.80  angle=  0.49
+    iteration :   20  E= -272.16981593  Gnorm= 0.03834  displacement= 0.29551  alpha=  1.00  angle=  0.29
+    iteration :   30  E= -272.17049378  Gnorm= 0.00505  displacement= 0.01179  alpha=  1.00  angle=  0.34
+    iteration :   40  E= -272.17053522  Gnorm= 0.00055  displacement= 0.00348  alpha=  0.70  angle=  0.25
+    iteration :   50  E= -272.17053525  Gnorm= 0.00000  displacement= 0.00005  alpha=  1.00  angle=  0.35
+    The geometry optimization seems to be stagnating!
+    Since no further progress can be made, the optimization
+    will be ended here...
+    The geometry optimization has converged!
+    iteration :   56  E= -272.17053525  Gnorm= 0.00000  displacement= 0.00000  alpha=  0.60
+
+In this case, the stagnating behavior of the optimization is 
+
 
