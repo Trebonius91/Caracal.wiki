@@ -41,6 +41,8 @@ All is done in a fraction of a second. General information is printed to screen:
         frequency calculation will be done.
     Initializing geometry optimization...
     Finished!
+    Succession of optimized structures written to geoopt.xyz
+    Final optimized structure written to opt_final.xyz
     Calculate gradient and energy of optimized structure...
     Calculate frequencies of the structure...
     File explore.molden with normal mode spectrum written.
@@ -64,6 +66,9 @@ As can be seen, two output files are written. In `explore.log`, the energy, grad
     The geometry optimization has converged!
     iteration :   56  E= -272.17053525  Gnorm= 0.00000  displacement= 0.00000  alpha=  0.60
 
-In this case, the stagnating behavior of the optimization is 
+In this case, the stagnating behavior of the optimization is no bad sign, the gradient norm (`Gnorm`) is already below the threshold, such that convergence is signaled.
+That indeed a minimum is reached can also be seen by looking at the normal mode frequencies at the bottom of `explore.log`, the largest frequency is roughly -4 cm-1.
+The progress of the optimization can be inspected by opening the file `geoopt.xyz` with a molecule viewer, the final optimized structure is also written to `opt_final.xyz`.
+
 
 
