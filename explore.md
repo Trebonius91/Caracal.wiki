@@ -82,5 +82,29 @@ to list all of them. Usually, however, the standard settings should be sufficien
 
 Folder: [evbopt/ts_irc_ch4oh](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/explore/ts_irc_ch4oh)
 
+In this example, a TS optimization and a IRC generation will be done for the CH4+H system. This is described by the included analytical PES by Espiosa-Garcia ([link](https://aip.scitation.org/doi/abs/10.1063/1.481148). 
+First, the TS optimization will be done. Its keyfile is `ts.key`:
 
+    pes ana_ch4oh
+    xyzstart ts.xyz
+
+    job opt_ts
+    read_coord
+
+The initial structure needs to be already a reasonable guess for the TS structure. This is `ts.xyz` in this case. The TS optimization is invoked by `job opt_ts`. Usually, the optimization performs better if a reasonable set of internal coordinates is submitted by the user (`read_coord`). In this case, the coordinates are stored in `coord_def.inp`:
+
+   1 2
+   2 3
+   2 5
+   2 4
+   4 6
+   6 7
+   1 2 5
+   3 2 4
+   4 6 7
+
+Essentially, all bonds present in the presumed TS structure are added, further, some of the angles.
+The TS optimization can be invokey by typing:
+
+   explore.x ts.key 
 
