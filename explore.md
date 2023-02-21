@@ -69,6 +69,18 @@ As can be seen, two output files are written. In `explore.log`, the energy, grad
 In this case, the stagnating behavior of the optimization is no bad sign, the gradient norm (`Gnorm`) is already below the threshold, such that convergence is signaled.
 That indeed a minimum is reached can also be seen by looking at the normal mode frequencies at the bottom of `explore.log`, the largest frequency is roughly -4 cm-1.
 The progress of the optimization can be inspected by opening the file `geoopt.xyz` with a molecule viewer, the final optimized structure is also written to `opt_final.xyz`.
+Normal mode freqencies and the IR spectrum can be inspected with `molden`, by opening the file `explore.molden`. Since no dipole moments are calculated, no IR intensities can be calculated likewise; instead, equalized intensities are written. 
+
+It should be noted that several additional keywords can be altered to influence the progress of the optimization procedure. Type 
+
+    explore.x -h
+
+to list all of them. Usually, however, the standard settings should be sufficient.
+
+
+## TS + IRC - Methanole + H
+
+Folder: [evbopt/ts_irc_ch4oh](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/explore/ts_irc_ch4oh)
 
 
 
