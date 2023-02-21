@@ -30,10 +30,7 @@ containing the bond orders,
 for a chemical reaction based on two QMDFFs (reactand and product) and reference energies of the reaction path.
 * **egrad**: Calculates energies and gradients for a given trajectory of structures
      with one of the given PES descriptions.
-* **evb_qmdff**: Performs geometry optimizations, gradient and frequency calculations of 
-   chemical systems with one of the given PES descriptions.
-* **irc**: Optimizes the transition state and, starting from it, a reaction path with the
-     IRC method.
+* **explore**: Performs geometry optimizations (minimum and TS), gradient and frequency calculations and reaction path optimizations (IRC) of chemical systems with one of the given PES descriptions.
 * **dynamic**: Molecular dynamics simulations, both classical and RPMD, on QMDFF
     and EVB-QMDFF potential energy surfaces. Forces can be applied on different collective
     variables, for sampling of certain chemical processes.
