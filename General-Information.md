@@ -34,7 +34,7 @@ for a chemical reaction based on two QMDFFs (reactand and product) and reference
 * **dynamic**: Molecular dynamics simulations, both classical and RPMD, on QMDFF
     and EVB-QMDFF potential energy surfaces. Forces can be applied on different collective
     variables, for sampling of certain chemical processes.
-* **rpmd**: Calculation of chemical reaction rate constants based on RPMD on EVB-QMDFF
+* **calc_rate**: Calculation of chemical reaction rate constants based on RPMD on EVB-QMDFF
      potential energy surfaces.
 * **evb_kt_driver**: With a reaction path as input, reference calculations, PES setup
      with TREQ and RPMD samplings are done in black-box fashion, resulting in temperature-dependent
