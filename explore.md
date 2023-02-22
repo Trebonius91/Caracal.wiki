@@ -78,15 +78,15 @@ It should be noted that several additional keywords can be altered to influence 
 to list all of them. Usually, however, the standard settings should be sufficient.
 
 
-## TS + IRC - Methanole + H
+## TS + IRC - CH3+H2O
 
 Folder: [evbopt/ts_irc_ch4oh](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/explore/ts_irc_ch4oh)
 
-In this example, a TS optimization and a IRC generation will be done for the CH4+H system. This is described by the included analytical PES by Espiosa-Garcia ([link](https://aip.scitation.org/doi/abs/10.1063/1.481148). 
+In this example, a TS optimization and a IRC generation will be done for the CH3+H2O system. This is described by the included analytical PES by Espiosa-Garcia ([link](https://aip.scitation.org/doi/abs/10.1063/1.481148). 
 First, the TS optimization will be done. Its keyfile is `ts.key`:
 
     pes ana_ch4oh
-    xyzstart ts.xyz
+    xyzstart ts_start.xyz
 
     job opt_ts
     opt {
@@ -94,7 +94,7 @@ First, the TS optimization will be done. Its keyfile is `ts.key`:
     }
 
 
-The initial structure needs to be already a reasonable guess for the TS structure. This is `ts.xyz` in this case. The TS optimization is invoked by `job opt_ts`. Usually, the optimization performs better if a reasonable set of internal coordinates is submitted by the user (`read_coord`). In this case, the coordinates are stored in `coord_def.inp`:
+The initial structure needs to be already a reasonable guess for the TS structure. This is `ts_start.xyz` in this case. The TS optimization is invoked by `job opt_ts`. Usually, the optimization performs better if a reasonable set of internal coordinates is submitted by the user (`read_coord`). In this case, the coordinates are stored in `coord_def.inp`:
 
     1 2
     2 3
