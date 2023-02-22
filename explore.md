@@ -89,7 +89,10 @@ First, the TS optimization will be done. Its keyfile is `ts.key`:
     xyzstart ts.xyz
 
     job opt_ts
-    read_coord
+    opt {
+      read_coord
+    }
+
 
 The initial structure needs to be already a reasonable guess for the TS structure. This is `ts.xyz` in this case. The TS optimization is invoked by `job opt_ts`. Usually, the optimization performs better if a reasonable set of internal coordinates is submitted by the user (`read_coord`). In this case, the coordinates are stored in `coord_def.inp`:
 
@@ -106,7 +109,7 @@ The initial structure needs to be already a reasonable guess for the TS structur
 Essentially, all bonds present in the presumed TS structure are added, further, some of the angles.
 The TS optimization can be invoked by typing:
 
-   explore.x ts.key 
+    explore.x ts.key 
 
 The calculation finishes within a fraction of a second. As can be seen from the output, a small collection of files is written, containing different aspect of the obtained calculation results:
 
@@ -114,3 +117,34 @@ The calculation finishes within a fraction of a second. As can be seen from the 
 * `ts_opt.xyz`: The optimized structure of the transition state (can be opened with a molecule viewer)
 * `ts_opt.molden`: Molden file containing structure and normal modes resulting from a final frequency calculation at the TS.
 * `explore.log`: As usual, several details of the calculation (energy, gradient, convergence behavior of the optimization) are written to this file.
+
+In the next part, a IRC reaction path will be calculated starting with the optimized TS structure.
+The main input file is `irc.key`:
+
+    pes ana_ch4oh
+    xyzstart ts_opt.xyz
+
+    job irc
+
+    irc {
+       read_coord
+       maxstep 200
+       steplen 0.05  
+    }
+
+The IRC calculation is ordered via `job irc`, starting directly from the optimized TS structure (`xyzstart ts_opt.xyz`), further details are defined within the `irc {` section. The same set of internal coordinates as for the TS optimization is read from `coord_def.inp` with the command `read_coord`. Although this is not strictly needed, the maximum number of IRC steps per direction and the length of a single step (in Angstroms) are given in the `irc` section as well.
+
+Start the calculation by again invoking:
+
+    explore.x irc.key
+
+After rapid completion of the calculation, three input files are written:
+
+* `irc.xyz`: Trajectory file with the structures of the optimized IRC (from left to right)
+* `irc_ens.dat`: Energies of the structures of the optimized IRC 
+* `explore.log`: Similar as for the TS optimization: details of the progress of the calculation
+
+The energies within `irc_ens` (given in Hartrees, vs the reaction coordinate) can be plotted (here with the structures of reactants, TS and products as picture inlets):
+
+<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/irc_ch4oh.png" alt="irc_ch4oh" width="550"/>
+
