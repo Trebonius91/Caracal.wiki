@@ -93,18 +93,24 @@ First, the TS optimization will be done. Its keyfile is `ts.key`:
 
 The initial structure needs to be already a reasonable guess for the TS structure. This is `ts.xyz` in this case. The TS optimization is invoked by `job opt_ts`. Usually, the optimization performs better if a reasonable set of internal coordinates is submitted by the user (`read_coord`). In this case, the coordinates are stored in `coord_def.inp`:
 
-   1 2
-   2 3
-   2 5
-   2 4
-   4 6
-   6 7
-   1 2 5
-   3 2 4
-   4 6 7
+    1 2
+    2 3
+    2 5
+    2 4
+    4 6
+    6 7
+    1 2 5
+    3 2 4
+    4 6 7
 
 Essentially, all bonds present in the presumed TS structure are added, further, some of the angles.
-The TS optimization can be invokey by typing:
+The TS optimization can be invoked by typing:
 
    explore.x ts.key 
 
+The calculation finishes within a fraction of a second. As can be seen from the output, a small collection of files is written, containing different aspect of the obtained calculation results:
+
+* `ts_traj.xyz`: Trajectory file with all structures obtained along the optimization algorithm (can be opened with a molecule viewer)
+* `ts_opt.xyz`: The optimized structure of the transition state (can be opened with a molecule viewer)
+* `ts_opt.molden`: Molden file containing structure and normal modes resulting from a final frequency calculation at the TS.
+* `explore.log`: As usual, several details of the calculation (energy, gradient, convergence behavior of the optimization) are written to this file.
