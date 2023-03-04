@@ -126,4 +126,4 @@ The other output files are the same as explained in the first example.
 Folder: [qmdff/copper_cp2k](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/qmdffgen/copper_cp2k)
 
 QMDFFs for periodic systems can be generated as well, if the reference calculations are done with the free open source program CP2K.
-This example covers a Cu(100) surface slab (3x5 atoms per layer, 4 layers deep) with a single hydrogen atom adsorbed on a hollow position. The same system is treated in one of the `dynamic` examples, where a second QMDFF is coupled via a dE-EVB coupling term (see here).
+This example covers a Cu(100) surface slab (3x5 atoms per layer, 4 layers deep) with a single hydrogen atom adsorbed on a hollow position. The same system is treated in one of the `dynamic` examples, where a second QMDFF is coupled via a dE-EVB coupling term ([example 2](https://github.com/Trebonius91/EVB-QMDFF/wiki/dynamic)).
