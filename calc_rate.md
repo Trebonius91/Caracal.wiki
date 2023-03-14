@@ -195,3 +195,8 @@ With 4 cores, the calculation roughly takes 5 minutes, after finishing, the foll
     Rate constant calculation successfully finished!
 
 
+## Example 2: CF3O+CH_4 with the TREQ method
+
+Folder: [calc_rate/h+h2](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/calc_rate/cf3o+ch4_treq)
+
+The potential energy surface of this reaction was created in a black box manner using the [black_box](https://github.com/Trebonius91/EVB-QMDFF/wiki/black_box) program. 
