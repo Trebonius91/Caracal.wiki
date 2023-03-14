@@ -199,4 +199,18 @@ With 4 cores, the calculation roughly takes 5 minutes, after finishing, the foll
 
 Folder: [calc_rate/h+h2](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/calc_rate/cf3o+ch4_treq)
 
-The potential energy surface of this reaction was created in a black box manner using the [black_box](https://github.com/Trebonius91/EVB-QMDFF/wiki/black_box) program. 
+The potential energy surface of this reaction was created in a black box manner using the [black_box](https://github.com/Trebonius91/EVB-QMDFF/wiki/black_box) program. In this program, the transition region corrected reaction path empirical valence bond quantum mechanically derived force field (TRC-RP-EVB-QMDFF) (TREQ) method ([link](https://aip.scitation.org/doi/10.1063/1.5092589)) is used to describe the potential energy surface. 
+Its parameters are specified in the second section of the `rate.key` file, after the TS structure and the number of beads:
+
+    pes treq
+    qmdffnames educts.qmdff products.qmdff
+    eshift -452.74250344759002       -452.76312160763899
+    treq {
+      points 28
+      irc_struc irc.xyz
+      irc_ens irc_ens.dat
+      rp_exp_coeff 35.0
+      rp_evb_mid 0.6  0.1
+      read_coord
+    }
+
