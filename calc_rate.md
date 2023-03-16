@@ -219,3 +219,26 @@ The energy shift of both QMDFFs is given as well: `eshift -452.74250344759002   
 
 In the `treq {` block itself, parameters describing the transition between the two QMDFFs are specified.
 `points 28` gives the number of gradient+Hessian reference points along the reaction path. The related data is stored within the `grad_hess.dat` file. 
+The structures and energies of the reaction path that serves as foundation of the TREQ PES are were stored in the files `irc.xyz` and `irc_ens.dat`; the file names can be defined with the keywords `irc_struc' and `irc_ens`.
+
+The keywords `rp_exp_coeff 35.0` and `rp_evb_mid 0.6 0.1` are somewhat more technical. The first one is the coefficient of a multiplied Gaussian function that damps the coupling orthogonal to the path. The larger that value, the faster the coupling goes to zero. The second one defines width of the direct interpolation region along the path (in units of the reaction coordinate s, which goes from 0 to 1. The direct interpolation interval is always centered on the transition state, in this case, it covers 60% of the reaction path, where the outer 10 % (5% in both directions) are smooth transition regions towards usual RP-EVB coupling.
+Fortunately, these parameters can usually be kept at values similar to those listed here, their ideal values seem to be quite independent of the actual reaction the TREQ term shall describe.
+
+Finally, the keyword `read_coord` again orders the program to read in a suitable set of internal coordinates for description of the TREQ PES from the file `coord_def.inp`.
+In this case, the `black_box` program generated the coordinates automatically by comparing the internal coordinates of both QMDFF's (essentially, all bonds or angles occurring in at least one of the QMDFFs is added to the set, a procedure that can of course be done manually as well).
+
+The remaining settings are mostly similar to those of the first example.
+Most relevant differences occur in the `mecha {` section. Here, both reactants and the formed and broken bonds must be defined depending on the indices of the atoms. Further, there are four equivalent hydrogen atoms that could be abstracted by the CF3O molecule, therefore, the symmetry of the reaction is 4.
+
+    mecha {
+      type bimolec
+      educt1    1   2   3   4   6
+      educt2    5   7   8   9  10
+      r_inf 20.0
+      bond_form  7-6
+      bond_break  6-1
+      n_paths 4
+    }
+
+
+
