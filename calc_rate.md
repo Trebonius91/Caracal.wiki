@@ -190,8 +190,8 @@ With 4 cores, the calculation roughly takes 5 minutes, after finishing, the foll
     These are:      0 days,  0 hours,  4 minutes and 52 seconds.
 
     .. .----. -- -.. --- -. . 
-    Informations printed to rpmd.log!
-    Other results are stored into folder 300                                               
+    Informations printed to calc_rate.log!
+    Other results are stored into folder 300K_8bead                                               
     Rate constant calculation successfully finished!
 
 
@@ -240,5 +240,54 @@ Most relevant differences occur in the `mecha {` section. Here, both reactants a
       n_paths 4
     }
 
+The calculation can again be invoked with MPI, where the umbrella samplings and the recrossing trajectories are parallelized, the number of cores could be raised up to the number of sampled umbrella windows.
+
+    mpirun -np [number of cores] [path to bin]/calc_rate.x rate.key 
+
+Depending on the PC and the number of cores, the calculation time might fluctuate considerably. If six cores on an usual homeoffice PC are used, it should take roughly 20 minutes.
+
+    Type of reaction: BIMOLECULAR EXCHANGE
+
+    - The rate formula is:
+
+    k(T)=n_paths*kappa*4*pi*R_inf**2*sqrt(1/(2*pi*beta*my_R))*exp(-beta*(W(xi_TS)-W(0)))
+     where my_R=m1*m2/(m1+m2)
+
+    - The parameters are defined as (in atomic units):
+
+      * n_paths =   4
+      * kappa =   0.56259734
+      * R_inf =     37.79452249 bohr
+      * beta =    789.43668618 1/hartree
+      * m1 =  29223.27239962 amu
+      * m2 = 154927.50125870 amu
+      * my_R =  24585.77002710 amu
+      * W(xi_TS) =      0.01358202 hartee at xi=   0.99056211
+      * w(0) =      0.00125814 hartree at xi=   0.00007602
+      * deltaW =     32.35636431kJ/mol
+
+    ----------------------------------------------
+     The final value of the rate coefficient is: 
+         8.03440364E+11  cm^3/(mol*s)
+         1.33414388E-12  cm^3/(molec*s)
+    ----------------------------------------------
+
+     Timings: 
+     ----------
+    Read in of settings and initialization:       221.518 s.
+    Initial structure generation:                  49.618 s.
+    Umbrella equilibration and samplings:         873.087 s.
+    Evaluation of sampling results:                 0.005 s.
+    Calculation of the free energy surface:         0.020 s.
+    Recrossing factor calculation:                251.988 s.
+    Final rate constant calculation:                0.000 s.
+
+    The calculation needed a total time of       1396.235 seconds.
+    These are:      0 days,  0 hours, 23 minutes and 16 seconds.
+  
+    .. .----. -- -.. --- -. . 
+    Informations printed to calc_rate.log!
+    Other results are stored into folder 400K_8bead                                               
+    Rate constant calculation successfully finished!
 
 
