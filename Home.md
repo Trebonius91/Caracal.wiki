@@ -22,5 +22,7 @@ For detailed tutorials for all included programs and calculation types, visit on
 * [qmdffgen](https://github.com/Trebonius91/EVB-QMDFF/wiki/qmdffgen)
 * [evbopt](https://github.com/Trebonius91/EVB-QMDFF/wiki/evbopt)
 * [egrad](https://github.com/Trebonius91/EVB-QMDFF/wiki/egrad)
+* [explore](https://github.com/Trebonius91/EVB-QMDFF/wiki/explore)
 * [dynamic](https://github.com/Trebonius91/EVB-QMDFF/wiki/dynamic)
 * [calc_rate](https://github.com/Trebonius91/EVB-QMDFF/wiki/calc_rate)
+* [black_box](https://github.com/Trebonius91/EVB-QMDFF/wiki/black_box)
