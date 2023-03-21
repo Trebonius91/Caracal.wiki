@@ -244,7 +244,7 @@ The calculation can again be invoked with MPI, where the umbrella samplings and 
 
     mpirun -np [number of cores] [path to bin]/calc_rate.x rate.key 
 
-Depending on the PC and the number of cores, the calculation time might fluctuate considerably. If six cores on an usual homeoffice PC are used, it should take roughly 20 minutes.
+Depending on the PC and the number of cores, the calculation time might fluctuate considerably. If six cores on an usual office PC are used, it should take roughly 20 minutes.
 After the live-output during the sampling trajectories, the following information should be printed out:
 
     Type of reaction: BIMOLECULAR EXCHANGE
@@ -292,10 +292,7 @@ After the live-output during the sampling trajectories, the following informatio
     Rate constant calculation successfully finished!
 
 
-If we compare the calculated rate constant to the experimental value at 400 K (8.01E-14, (source)[https://pubs.acs.org/doi/pdf/10.1021/j100041a028]), an almost perfect agreement was achieved with this calculation! Since the velocities are initialized by chance and the settings are still rather cheap, the actual value will fluctuate somewhat in each run. More rigorous samplings and rate constant calculations at different temperatures on this TREQ surface, however, revealed that the experimental rates and Arrhenius parameters can indeed be reproduced quite will.
-
-
-
+If we compare the calculated rate constant with the experimental value at 400 K (8.01E-14, [source](https://pubs.acs.org/doi/pdf/10.1021/j100041a028)), an almost perfect agreement was achieved with this calculation! Since the velocities are initialized by chance and the settings are still rather cheap, the actual value will fluctuate somewhat in each run. More rigorous samplings and rate constant calculations at different temperatures on this TREQ surface, however, revealed that the experimental rates and Arrhenius parameters can indeed be reproduced quite well.
 
 
 During the calculation, probably a number of error notifications will be dropped, e.g.: 
