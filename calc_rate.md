@@ -292,7 +292,7 @@ After the live-output during the sampling trajectories, the following informatio
     Rate constant calculation successfully finished!
 
 
-If we compare the calculated rate constant with the experimental value at 400 K (8.01E-14, [source](https://pubs.acs.org/doi/pdf/10.1021/j100041a028)), an almost perfect agreement was achieved with this calculation! Since the velocities are initialized by chance and the settings are still rather cheap, the actual value will fluctuate somewhat in each run. More rigorous samplings and rate constant calculations at different temperatures on this TREQ surface, however, revealed that the experimental rates and Arrhenius parameters can indeed be reproduced quite well.
+If we compare the calculated rate constant with the experimental value at 400 K (8.01E-14, [NIST-Database](https://kinetics.nist.gov/kinetics/Detail?id=1995BOU/FIT15102-15107:1), [paper](https://pubs.acs.org/doi/pdf/10.1021/j100041a028)), an almost perfect agreement was achieved with this calculation! Since the velocities are initialized by chance and the settings are still rather cheap, the actual value will fluctuate somewhat in each run. More rigorous samplings and rate constant calculations at different temperatures on this TREQ surface, however, revealed that the experimental rates and Arrhenius parameters can indeed be reproduced quite well.
 
 
 During the calculation, probably a number of error notifications will be dropped, e.g.: 
