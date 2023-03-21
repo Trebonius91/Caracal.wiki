@@ -245,6 +245,7 @@ The calculation can again be invoked with MPI, where the umbrella samplings and 
     mpirun -np [number of cores] [path to bin]/calc_rate.x rate.key 
 
 Depending on the PC and the number of cores, the calculation time might fluctuate considerably. If six cores on an usual homeoffice PC are used, it should take roughly 20 minutes.
+After the live-output during the sampling trajectories, the following information should be printed out:
 
     Type of reaction: BIMOLECULAR EXCHANGE
 
@@ -256,38 +257,53 @@ Depending on the PC and the number of cores, the calculation time might fluctuat
     - The parameters are defined as (in atomic units):
 
       * n_paths =   4
-      * kappa =   0.56259734
-      * R_inf =     37.79452249 bohr
+      * kappa =   0.77838284
+      * R_inf =     18.89726125 bohr
       * beta =    789.43668618 1/hartree
       * m1 =  29223.27239962 amu
       * m2 = 154927.50125870 amu
       * my_R =  24585.77002710 amu
-      * W(xi_TS) =      0.01358202 hartee at xi=   0.99056211
-      * w(0) =      0.00125814 hartree at xi=   0.00007602
-      * deltaW =     32.35636431kJ/mol
+      * W(xi_TS) =      0.01553261 hartee at xi=   0.99326665
+      * w(0) =      0.00101985 hartree at xi=   0.00007602
+      * deltaW =     38.10323776kJ/mol
 
     ----------------------------------------------
      The final value of the rate coefficient is: 
-         8.03440364E+11  cm^3/(mol*s)
-         1.33414388E-12  cm^3/(molec*s)
+         4.93673769E+10  cm^3/(mol*s)
+         8.19764440E-14  cm^3/(molec*s)
     ----------------------------------------------
 
      Timings: 
      ----------
-    Read in of settings and initialization:       221.518 s.
-    Initial structure generation:                  49.618 s.
-    Umbrella equilibration and samplings:         873.087 s.
-    Evaluation of sampling results:                 0.005 s.
-    Calculation of the free energy surface:         0.020 s.
-    Recrossing factor calculation:                251.988 s.
+    Read in of settings and initialization:         0.279 s.
+    Initial structure generation:                  30.727 s.
+    Umbrella equilibration and samplings:        1012.140 s.
+    Evaluation of sampling results:                 0.003 s.
+    Calculation of the free energy surface:         0.015 s.
+    Recrossing factor calculation:                236.884 s.
     Final rate constant calculation:                0.000 s.
 
-    The calculation needed a total time of       1396.235 seconds.
-    These are:      0 days,  0 hours, 23 minutes and 16 seconds.
-  
+    The calculation needed a total time of       1280.048 seconds.
+    These are:      0 days,  0 hours, 21 minutes and 20 seconds.
+
     .. .----. -- -.. --- -. . 
     Informations printed to calc_rate.log!
-    Other results are stored into folder 400K_8bead                                               
+    Other results are stored into folder 400K_8bead                                        
     Rate constant calculation successfully finished!
 
 
+If we compare the calculated rate constant to the experimental value at 400 K (8.01E-14, (source)[https://pubs.acs.org/doi/pdf/10.1021/j100041a028]), an almost perfect agreement was achieved with this calculation! Since the velocities are initialized by chance and the settings are still rather cheap, the actual value will fluctuate somewhat in each run. More rigorous samplings and rate constant calculations at different temperatures on this TREQ surface, however, revealed that the experimental rates and Arrhenius parameters can indeed be reproduced quite will.
+
+
+
+
+
+During the calculation, probably a number of error notifications will be dropped, e.g.: 
+
+    ERROR! The energy of the actual structure (  -3589.4973010392500       Eh) is much
+    higher than the maximum allowed energy! (  -3609.6678390537641      Eh!
+    Add the keyword RPMD_EN_TOL to change the tolerance energy per bead (kJ/mol)
+    Actual value:   4000.0000000000000      kJ/mol
+    The error occured after        2436 verlet steps
+
+Depending on the size of the set of internal coordinates in usage, some dozens of those errors might occur during the umbrella sampling part. Since, however, the trajectories are completely restarted from the presampled structures if an error occurs, it is highly unlikely that they influence the final rate constants. Their origin probably lies within the projection algorithm of the actual structure to the reaction path, which at some time introduces discontinuous steps in the 
