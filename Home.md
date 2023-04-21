@@ -13,16 +13,16 @@ Do you need a simple-to-handle program for the calculation of reaction rate cons
 
 For a short overview and the installation instructions, go to:
 
-* [General Information](https://github.com/Trebonius91/EVB-QMDFF/wiki/General-Information)
-* [Installation](https://github.com/Trebonius91/EVB-QMDFF/wiki/Installation)
-* [Program Handling](https://github.com/Trebonius91/EVB-QMDFF/wiki/Program-Handling) 
+* [General Information](https://github.com/Trebonius91/CARACAL/wiki/General-Information)
+* [Installation](https://github.com/Trebonius91/CARACAL/wiki/Installation)
+* [Program Handling](https://github.com/Trebonius91/CARACAL/wiki/Program-Handling) 
 
 For detailed tutorials for all included programs and calculation types, visit one of the following pages:
 
-* [qmdffgen](https://github.com/Trebonius91/EVB-QMDFF/wiki/qmdffgen)
-* [evbopt](https://github.com/Trebonius91/EVB-QMDFF/wiki/evbopt)
-* [egrad](https://github.com/Trebonius91/EVB-QMDFF/wiki/egrad)
-* [explore](https://github.com/Trebonius91/EVB-QMDFF/wiki/explore)
-* [dynamic](https://github.com/Trebonius91/EVB-QMDFF/wiki/dynamic)
-* [calc_rate](https://github.com/Trebonius91/EVB-QMDFF/wiki/calc_rate)
-* [black_box](https://github.com/Trebonius91/EVB-QMDFF/wiki/black_box)
+* [qmdffgen](https://github.com/Trebonius91/CARACAL/wiki/qmdffgen)
+* [evbopt](https://github.com/Trebonius91/CARACAL/wiki/evbopt)
+* [egrad](https://github.com/Trebonius91/CARACAL/wiki/egrad)
+* [explore](https://github.com/Trebonius91/CARACAL/wiki/explore)
+* [dynamic](https://github.com/Trebonius91/CARACAL/wiki/dynamic)
+* [calc_rate](https://github.com/Trebonius91/CARACAL/wiki/calc_rate)
+* [black_box](https://github.com/Trebonius91/CARACAL/wiki/black_box)
