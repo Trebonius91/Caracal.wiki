@@ -1,15 +1,15 @@
 
 
-<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/titlepic.png" alt="drawing" width="350"/>
+<img src="https://github.com/Trebonius91/CARACAL/blob/main/manual/figures/titlepic.png" alt="drawing" width="350"/>
 
 
 
-# EVB-QMDFF Wiki
+# CARACAL Wiki
 
-## RPMD and Rate Constant Calculations on Black-Box Potential Energy Surfaces
+## Ring Polymer Molecular Dynamics and Rate Constant Calculations on Black-Box Potential Energy Surfaces
 
-Welcome to the EVB-QMDFF Wiki! This pages (hopefully) explain everything you need to be come a real EVB-QMDFF professional!
-Do you need a simple-to-handle program for the calculation of reaction rate constants or several other molecular dynamics applications using RPMD? EVB-QMDFF might be the ideal place for you!
+Welcome to the Caracal Wiki! This pages (hopefully) explain everything you need to be come a real Caracal professional!
+Do you need a simple-to-handle program for the calculation of reaction rate constants or several other molecular dynamics applications using RPMD? Caracal might be the ideal place for you!
 
 For a short overview and the installation instructions, go to:
 
