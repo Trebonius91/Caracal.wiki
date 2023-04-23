@@ -13,9 +13,52 @@ Currently, the following functionalities are implemented:
 
 
 
+## Egrad - Norbornene
 
+Energy and gradient calculations with `explore.x` can be performed for an arbitrary number of structures at once. They must be given in a trajectory file (xyz format) and need to have the same atom ordering as in the used potential energy functions.
+A simple example is the reaction path of the norbornene cycloaddtion/reversion (EVB optimization located [here](https://github.com/Trebonius91/EVB-QMDFF/wiki/evbopt)).
 
+The dE-EVB-QMDFF has already been parametrized, it is defined by the following files:
 
+* `min1.qmdff`: QMDFF of the reactants
+* `min2.qmdff`: QMDFF of the products 
+* `evb_pars.dat`: Optimized dE-EVB coupling parameters
+
+Besides those files, the keyfile `scan.key` is the most important one, defining what is to do:
+
+    pes de_evb
+    qmdffnames  min1.qmdff  min2.qmdff
+    eshift    -272.22659664700754     -272.16798367875066
+
+    xyzstart path.xyz
+
+    de_evb{
+       coupling sp
+    }
+
+    job egrad
+
+Besides the PES specific keywords (`coupling sp` defining the exact coupling function for the dE coupling term, which parameters are listed in `evb_pars.dat`), only two keywords are needed for the calculation: `xyzstart path.xyz`, where the trajectory file containing the structures is defined and `job egrad` calling the calculation of energies and gradients.
+
+After executing
+
+    explore.x scan.key
+
+the energies and gradients are calculated in a fraction of a second:
+
+    ...
+    EGRAD: Energies and gradients for a number of structures
+     in the XYZSTART file will be calculated.
+     . ...- -... --.- -- -.. ..-. ..-.
+    Calculating energy and gradient ...
+    Energies written to 'energies.dat', gradients written to 'gradients.dat'.
+    Energies of QMDFFs written to 'single_qmdff.dat'.
+    .. .----. -- -.. --- -. . 
+    Calculation successfully finished!
+    Output was written to explore.log
+    The calculation needed a time of     0.008 seconds.
+
+As stated, energies and gradients can be found in `energies.dat` and `gradients.dat` (in Hartrees or Hartree/bohr). In this case, two QMDFFs are coupled to a EVB-QMDFF surface, therefore, the energies of the single QMDFFs are calculated as well and stored into `single_qmdff.dat`.
 
 
 ## Optfreq - Norbornene
