@@ -99,8 +99,28 @@ In this case, the `header_inp.txt` file contains the following lines:
 
 Four processors are used, the `PBE` functional with Grimme D4 empirical dispersion correction and the cc-pVDZ basis is chosen. **NOTE: It is important to add the `engrad` command, since the `egrad.engrad` file is needed to read in energy and gradient, which is only written by orca if this command is present!**
 
-After executing the `explore.x` program, the calculation will be finished after some minutes.
+
+After executing the `explore.x` program, the calculation will be finished after some minutes:
+
+    ...
+    Used PES: direct call to orca QM package
+    Each structure will be submitted to an external orca
+     calculation for each bead, separately!
+    ----------------------------------------------------------
+
+    EGRAD: Energies and gradients for a number of structures
+     in the XYZSTART file will be calculated.
+     . ...- -... --.- -- -.. ..-. ..-.
+    Calculating energy and gradient ...
+    Energies written to 'energies.dat', gradients written to 'gradients.dat'.
+    .. .----. -- -.. --- -. . 
+    Calculation successfully finished!
+    Output was written to explore.log
+    The calculation needed a time of   121.988 seconds.
+
+
 In the background, a new `egrad.inp` file is written for each structure, orca is called and after completing, energy and gradient are read from the `egrad.engrad` file.
+Energies and gradients can be read from the usual output files (see above).
 
 ## Example 2: Optfreq - Norbornene
 
