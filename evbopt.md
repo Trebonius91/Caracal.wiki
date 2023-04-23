@@ -10,12 +10,12 @@ Usually, a reaction path, generated from a NEB or IRC calculation, would be used
 For the RP-EVB and the related TREQ method, a reaction path is mandatory.
 
 List of examples:
-* **dE-EVB** (energy difference coupling term): [evbopt/dE-EVB](https://github.com/Trebonius91/CARACAL/wiki/evbopt#de-evb)
-* **dQ-EVB** (coordinate-dependent coupling term): [evbopt/dQ-EVB](https://github.com/Trebonius91/CARACAL/wiki/evbopt#dq-evb)
-* **DG-EVB** (distributed Gaussian coupling term), folder: [evbopt/DG-EVB](https://github.com/Trebonius91/CARACAL/wiki/evbopt#dg-evb)
+* **1: dE-EVB** (energy difference coupling term): [evbopt/dE-EVB](https://github.com/Trebonius91/CARACAL/wiki/evbopt#de-evb)
+* **2: dQ-EVB** (coordinate-dependent coupling term): [evbopt/dQ-EVB](https://github.com/Trebonius91/CARACAL/wiki/evbopt#dq-evb)
+* **3: DG-EVB** (distributed Gaussian coupling term), folder: [evbopt/DG-EVB](https://github.com/Trebonius91/CARACAL/wiki/evbopt#dg-evb)
 
 
-## dE-EVB
+## Example 1: dE-EVB
 
 Folder: [evbopt/dE-EVB](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/evbopt/dE-EVB)
 
@@ -105,7 +105,7 @@ run due to the randomized parameter search algorithm):
      -4.7760155261137269
 
 
-## dQ-EVB
+## Example 2: dQ-EVB
 
 Folder: [evbopt/dQ-EVB](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/evbopt/dQ-EVB)
 
@@ -174,7 +174,7 @@ The quality of the optimized coupling can again be accessed by plotting QMDFF an
 <img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/evbopt_dq.png" alt="drawing" width="550"/>
 
 
-## DG-EVB
+## Example 3: DG-EVB
 
 Folder: [evbopt/DG-EVB](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/evbopt/DG-EVB)
 
