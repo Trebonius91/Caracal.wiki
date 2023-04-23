@@ -21,6 +21,10 @@ The program is interative and asks you for the Software used for the reference c
 (one to three), and the prefix of the QM input files (name without file ending).
 Then, the QMDFF is generated in a black-box procedure and directly usable for other calculations!
 
+List of examples:
+
+* **Octane with Orca** (QMDFF for an octane molecule from Orca QM reference) [qmdffgen/octane_orca](https://github.com/Trebonius91/CARACAL/wiki/qmdffgen#example-1-octane-with-orca)
+
 ## Example 1: Octane with Orca
 
 Folder: [qmdff/octane_orca](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/qmdffgen/octane_orca)
