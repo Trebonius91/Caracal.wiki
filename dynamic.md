@@ -90,7 +90,7 @@ Note, however, that this method of external calling is quite inefficient. Especi
 **If, e.g., a publicly available analytical PES shall be used with Caracal that is not already implemented, please contact me! I might add this routine to the program package itself**.
 
 This example case simply calculates a short trajectory of the H+H2 reaction, starting at the TS. It uses the well known H+H2 function by Truhlar and Horowitz in an updated version ([DOI](https://doi.org/10.1063/1.461758)).  
-Since this surface is already implemented within Caracal (ANA_H3), this is rather pointless and shall mainly serve as a tutorial how to connect external function to Caracal.
+Since this surface is already implemented within Caracal (ANA_H3), this is rather pointless and shall mainly serve as a tutorial how to connect an external program/subroutine to Caracal.
 
 The `dynamic.key` file looks as follows:
 
