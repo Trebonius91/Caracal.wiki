@@ -78,7 +78,7 @@ The total fitness is the central indicator of how good the reference reaction pa
 reproduced with the EVB-QMDFF model, however, in order to gain more detailed knowledge 
 of the quality, one can look at the additional output, namely:
 
-* `energies.qmdff`: The EVB-QMDFF energies of all reference structures 
+* `energies_final.dat`: The EVB-QMDFF energies of all reference structures 
 * `single_qmdff.dat`: The energies of both QMDFFs of all reference structure
 
 Plotting the files together with the reference energies in `ref.dat` results in the 
@@ -105,7 +105,7 @@ Folder: [evbopt/dQ-EVB](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examp
 
 Within coordinate-dependent or dQ-EVB, the coupling strength depends on the distance to a chosen point within the configuation space of the system. Usually, the transition state (TS) of the reaction (or a structure nearby) should be chosen to be that point.
 In order to get a rotationally invariant description, the distance to the TS is measured in internal coordinates.
-It is not required to define a full set of 3N-6 internal cordinates for this, instead, a small subset being representative for the reaction is usually sufficient and more effective.
+It is not required to define a full set of 3N-6 internal coordinates for this, instead, a small subset being representative for the reaction is usually sufficient and more effective.
 
 The main input file is again the `evbopt.key` file, containing all general settings:
 
@@ -133,8 +133,39 @@ Besides `evbopt.key` and the other files speficied in it (`min1.qmdff`, `min2.qm
     1 7
 In this case, four bond lengths are the active set of internal coordinates, referring to the region most interesting for the reaction:
 
+<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/ts_dq.png" alt="drawing" width="550"/>
 
+The optimization can be invoked as usual by typing
 
+    evbopt.x evbopt.key
+
+The optimization will be finished after a fraction of a second, printing something like this:
+
+    ...
+    Used off-diagonal-Term:
+    a*exp(-b*deltaQ^2)+c*deltaQ^2*exp(-d*deltaQ^2)+
+                  e*deltaQ^2*exp(-f*deltaQ^2)   (sd2)
+     . ...- -... --.- -- -.. ..-. ..-.
+    After Multi-Start-Local-Search step:           1
+    Local optimization finished, new best fitness:   1.4688854696209078E-003
+    After Multi-Start-Local-Search step:           2   
+    Local optimization finished, new best fitness:   1.4679300705026375E-003
+    After Multi-Start-Local-Search step:           5
+    Local optimization finished, new best fitness:   1.4677972875365361E-003
+    After Multi-Start-Local-Search step:           7
+    Local optimization finished, new best fitness:   1.4675796326565325E-003
+    After Multi-Start-Local-Search step:          26
+    Local optimization finished, new best fitness:   1.4675447295631309E-003
+    .. .----. -- -.. --- -. . 
+    Multi start local optimization finished!
+    The best fitness-value is:   1.4675447295631309E-003
+    Look into evbopt.log for further details.
+    ...
+
+Besides the file `energies_final.dat` with the (optimized) EVB-QMDFF energies of the structures in `path.xyz` and `single_qmdff.dat` containing the energies of both QMDFFs for those structures, the optimized coupling parameters are again written to `evb_pars.dat`. 
+The quality of the optimized coupling can again be accessed by plotting QMDFF and EVB-QMDFF energies besides the reference energies:
+
+<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/evbopt_dq.png" alt="drawing" width="550"/>
 
 
 ## DG-EVB
