@@ -93,7 +93,7 @@ In the `orca` section, four keywords are needed to specify the external call:
 * `header_file`: gives the name of the file in which the general keyword lines for the `orca.inp` file above the charge+multiplicity section are listed.
 * `charge`: The total charge of the system
 * `multi`: The spin multiplicity of the system
-* `symlink`: The path to the orca executable (either absolute path or a command, if stored in the `$PATH` variables.
+* `symlink`: The path to the orca executable (either absolute path or a command, if stored in the `$PATH` variables. **Enter the Orca path in your system here!**
 
 In this case, the `header_inp.txt` file contains the following lines:
 
