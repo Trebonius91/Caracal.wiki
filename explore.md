@@ -63,6 +63,45 @@ the energies and gradients are calculated in a fraction of a second:
 As stated, energies and gradients can be found in `energies.dat` and `gradients.dat` (in Hartrees or Hartree/bohr). In this case, two QMDFFs are coupled to a EVB-QMDFF surface, therefore, the energies of the single QMDFFs are calculated as well and stored into `single_qmdff.dat`.
 
 
+## Example 2: Egrad with Orca
+
+In this example, it is shown how the orca QM program can be used to calculate energies and gradients when they are needed.
+This procedure can be used as well for MD trajectories with dynamic.x or rate constant calculations with calc_rate.x.
+Keep in mind, however, that QM calculations of thousands of time steps can become very expensive!
+The example here is quite cheap and should be completed within a few minutes.
+
+Main input is again the `egrad.key` file:
+
+    pes orca
+
+    xyzstart path.xyz
+    job egrad
+
+    orca {
+       header_file header_inp.txt
+       charge 0
+       multi 1
+       symlink orca.sh
+    }
+
+The `pes orca` keyword activates the call to the Orca program. 
+In the `orca` section, four keywords are needed to specify the external call:
+
+* `header_file`: gives the name of the file in which the general keyword lines for the `orca.inp` file above the charge+multiplicity section are listed.
+* `charge`: The total charge of the system
+* `multi`: The spin multiplicity of the system
+* `symlink`: The path to the orca executable (either absolute path or a command, if stored in the `$PATH` variables.
+
+In this case, the `header_inp.txt` file contains the following lines:
+
+    ! PAL4
+    ! PBE D3 cc-pVDZ engrad
+
+Four processors are used, the `PBE` functional with Grimme D4 empirical dispersion correction and the cc-pVDZ basis is chosen. **NOTE: It is important to add the `engrad` command, since the `egrad.engrad` file is needed to read in energy and gradient, which is only written by orca if this command is present!**
+
+After executing the `explore.x` program, the calculation will be finished after some minutes.
+In the background, a new `egrad.inp` file is written for each structure, orca is called and after completing, energy and gradient are read from the `egrad.engrad` file.
+
 ## Example 2: Optfreq - Norbornene
 
 Folder: [evbopt/optfreq_norbornene](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/explore/optfreq_norbornene)
