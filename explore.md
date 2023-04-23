@@ -11,7 +11,7 @@ Currently, the following functionalities are implemented:
 * Reaction path optimization (IRC), starting from a TS
 
 List of examples:
-* **1: Egrad - Norbornene ** (energy and gradient calculation): [explore/egrad_norbornene](https://github.com/Trebonius91/CARACAL/wiki/egrad#example-1-egrad-norbornene)
+* **1: Egrad - Norbornene** (energy and gradient calculation): [explore/egrad_norbornene](https://github.com/Trebonius91/CARACAL/wiki/egrad#example-1-egrad-norbornene)
 
 
 ## Example 1: Egrad - Norbornene
