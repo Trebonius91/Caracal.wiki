@@ -83,6 +83,8 @@ It is plotted in the figured below (in your case, the angle will probably switch
  
 ## Example 2: H+H2 with external program
 
+Folder: [dynamic/h3_external](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/dynamic/h3_external)
+
 This example mainly serves as a manual to connect an external PES calculation program to Caracal. With the presented interface it is possible to connect every available program that calculates the energy and the cartesian gradient of a structure.
 Note, however, that this method of external calling is quite inefficient. Especially if very fast programs or routines shall be connected, the needed time for file IO will be much longer than the actual external calculation time! 
 **If, e.g., a publicly available analytical PES shall be used with Caracal that is not already implemented, please contact me! I might add this routine to the program package itself**.
