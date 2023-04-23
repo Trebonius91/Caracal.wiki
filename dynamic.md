@@ -149,14 +149,28 @@ This program is a short Fortran90 program, serving as handler for the H+H2 PES, 
 
     end program call_external
 
+The procedure works as follows:
 
+1. Caracal (`dynamic.x`)  writes a `coords.xyz` file in the usual xyz format with the coordinates in Angstrom.
+2. Caracal calls the external program (`external.x` in this case).
+3. Caracal reads the results file `egrad_out.dat`, where the energy (Hartree) is printed in the first line and the gradient components are written: one atom per line, x-,y- and z- components in Hartree/bohr.
+4. Caracal uses the obtained energy/gradient for its purpose: in this case, 32 calls are performed for each MD step (one for each bead), then the next time step is calculated. 
 
+The external program can be written with every programming language (or simply be a shell script), as long as it reads in the `coords.xyz` file and writes the calculated energy and gradient to the `egrad_out.dat` file!
+
+In the current example, the external program (`call_external.f90` + `h3_external.f`) must be compiled first, e.g., with `gfortran`:
  
+    gfortran -o external.x call_external.f90 h3_external.f
+
+Then, the `dynamic.x` program can be executed as usual:
+
+    dynamic.x dynamic.key
+
+The calculation will take some seconds (which is some orders of magnitudes slower than the internal `ANA_H3` PES!) and print out the usual output (`trajectory.xyz` etc.).
 
 
 
-
-## Example 2: Hydrogen diffusion on Cu-surface 
+## Example 3: Hydrogen diffusion on Cu-surface 
 
 Folder: [dynamic/hydrogen-shift](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/dynamic/hydrogen-shift)
   
@@ -237,7 +251,7 @@ We can further inspect the position of the hydrogen centroid over the whole traj
 The area in the top left has a slightly higher z coordinate, corresponding to the valley betweeen the hollow positions, where the hydrogen atom is located at the beginning (`ts.xyz`). Probably due to the smearing of its position into both valleys at a time, it remains some 100 fs in the TS region, until it finally falls into the minimum in the bottom right, described by QMDFF2.
 
 
-## Example 3: Disulfide Mechanochemistry 
+## Example 4: Disulfide Mechanochemistry 
 
 Folder: [dynamic/glutathione](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/dynamic/mechanochemistry)
 
