@@ -10,7 +10,8 @@ Currently, the following functionalities are implemented:
 * Transition state (TS) optimization
 * Reaction path optimization (IRC), starting from a TS
 
-
+List of examples:
+* **1: Egrad - Norbornene ** (energy and gradient calculation): [explore/egrad_norbornene](https://github.com/Trebonius91/CARACAL/wiki/egrad#example-1-egrad-norbornene)
 
 
 ## Example 1: Egrad - Norbornene
@@ -122,7 +123,7 @@ After executing the `explore.x` program, the calculation will be finished after 
 In the background, a new `egrad.inp` file is written for each structure, orca is called and after completing, energy and gradient are read from the `egrad.engrad` file.
 Energies and gradients can be read from the usual output files (see above).
 
-## Example 2: Optfreq - Norbornene
+## Example 3: Optfreq - Norbornene
 
 Folder: [evbopt/optfreq_norbornene](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/explore/optfreq_norbornene)
 
@@ -191,7 +192,7 @@ It should be noted that several additional keywords can be altered to influence 
 to list all of them. Usually, however, the standard settings should be sufficient.
 
 
-## Example 3: TS + IRC - CH3+H2O
+## Example 4: TS + IRC - CH3+H2O
 
 Folder: [evbopt/ts_irc_ch4oh](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/explore/ts_irc_ch4oh)
 
