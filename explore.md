@@ -13,7 +13,9 @@ Currently, the following functionalities are implemented:
 
 
 
-## Egrad - Norbornene
+## Example 1: Egrad - Norbornene
+
+Folder: [evbopt/egrad_norbornene](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/explore/egrad_norbornene)
 
 Energy and gradient calculations with `explore.x` can be performed for an arbitrary number of structures at once. They must be given in a trajectory file (xyz format) and need to have the same atom ordering as in the used potential energy functions.
 A simple example is the reaction path of the norbornene cycloaddtion/reversion (EVB optimization located [here](https://github.com/Trebonius91/EVB-QMDFF/wiki/evbopt)).
@@ -61,7 +63,7 @@ the energies and gradients are calculated in a fraction of a second:
 As stated, energies and gradients can be found in `energies.dat` and `gradients.dat` (in Hartrees or Hartree/bohr). In this case, two QMDFFs are coupled to a EVB-QMDFF surface, therefore, the energies of the single QMDFFs are calculated as well and stored into `single_qmdff.dat`.
 
 
-## Optfreq - Norbornene
+## Example 2: Optfreq - Norbornene
 
 Folder: [evbopt/optfreq_norbornene](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/explore/optfreq_norbornene)
 
@@ -130,7 +132,7 @@ It should be noted that several additional keywords can be altered to influence 
 to list all of them. Usually, however, the standard settings should be sufficient.
 
 
-## TS + IRC - CH3+H2O
+## Example 3: TS + IRC - CH3+H2O
 
 Folder: [evbopt/ts_irc_ch4oh](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/explore/ts_irc_ch4oh)
 
