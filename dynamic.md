@@ -81,6 +81,15 @@ It is plotted in the figured below (in your case, the angle will probably switch
 
 <img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/peptide.png" alt="peptide_angle" width="550"/>
  
+## Example 2: H+H2 with external program
+
+This example mainly serves as a manual to connect an external PES calculation program to Caracal. With the presented interface it is possible to connect every available program that calculates the energy and the cartesian gradient of a structure.
+Note, however, that this method of external calling is quite inefficient. Especially if very fast programs or routines shall be connected, the needed time for file IO will be much longer than the actual external calculation time! 
+**If, e.g., a publicly available analytical PES shall be used with Caracal that is not already implemented, please contact me! I might add this routine to the program package itself**.
+
+This example case simply calculates a short trajectory of the H+H2 reaction, starting at the TS. It uses the well known H+H2 function by Truhlar and Horowitz in an updated version [DOI](https://doi.org/10.1063/1.461758).
+)
+
 
 ## Example 2: Hydrogen diffusion on Cu-surface 
 
