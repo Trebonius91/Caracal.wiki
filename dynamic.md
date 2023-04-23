@@ -4,6 +4,12 @@
 **dynamic** is able to perform molecular dynamics simulations using a number of different potential energy surfaces.
 NVE, NVT and NpT ensembles can be simulated, both periodic and nonperiodic calculations are possible.
 
+List of examples:
+* **1: Gluatathione Dihedral Angle** (MD with a single QMDFF, coordinate analysis): [dynamic/glutathione](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-1-glutathione-dihedral-angle)
+* **2: H+H2 with external program** (How to connect an external PES routine to Caracal): [dynamic/h3_external](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-2-hh2-with-external-prorgram)
+* **3: Hydrogen shift on Cu-surface** (Calculation of periodic systems (QMDFF)): [dynamic/hydrogen_shift](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-3-hydrogen-shift-on-cu-surface)
+* **4: Disulfide Mechanochemistry** (External force MD trajectory): [dynamic/mechanochemistry](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-4-disulfide-mechanochemistry)
+
 
 ## Example 1: Glutathione Dihedral Angle 
 
