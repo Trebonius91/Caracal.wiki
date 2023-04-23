@@ -126,7 +126,7 @@ potential energy surface of Guaicol with the generated QMDFF (which was written
 to `guaicol_freq.qmdff`. 
 The other output files are the same as explained in the first example. 
 
-## Example 3: Copper with with CP2K
+## Example 3: Copper with CP2K
 
 Folder: [qmdff/copper_cp2k](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/qmdffgen/copper_cp2k)
 
