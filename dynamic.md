@@ -178,7 +178,7 @@ The calculation will take some seconds (which is some orders of magnitudes slowe
 
 
 
-## Example 3: Hydrogen diffusion on Cu-surface 
+## Example 3: Hydrogen shift on Cu-surface 
 
 Folder: [dynamic/hydrogen-shift](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/dynamic/hydrogen-shift)
   
