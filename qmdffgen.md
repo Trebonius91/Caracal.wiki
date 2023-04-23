@@ -24,6 +24,7 @@ Then, the QMDFF is generated in a black-box procedure and directly usable for ot
 List of examples:
 
 * **Octane with Orca** (QMDFF for an octane molecule from Orca QM reference) [qmdffgen/octane_orca](https://github.com/Trebonius91/CARACAL/wiki/qmdffgen#example-1-octane-with-orca)
+* **Guaicol with Gaussian** (QMDFF for a guaicol molecule from Gaussian QM reference) [qmdffgen/guaicol_gaussian](https://github.com/Trebonius91/CARACAL/wiki/qmdffgen#example-2-guaicol-with-gaussian)
 
 ## Example 1: Octane with Orca
 
