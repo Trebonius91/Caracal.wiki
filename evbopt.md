@@ -99,6 +99,44 @@ run due to the randomized parameter search algorithm):
      -4.7760155261137269
 
 
+## dQ-EVB
+
+Folder: [evbopt/dQ-EVB](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/evbopt/dQ-EVB)
+
+Within coordinate-dependent or dQ-EVB, the coupling strength depends on the distance to a chosen point within the configuation space of the system. Usually, the transition state (TS) of the reaction (or a structure nearby) should be chosen to be that point.
+In order to get a rotationally invariant description, the distance to the TS is measured in internal coordinates.
+It is not required to define a full set of 3N-6 internal cordinates for this, instead, a small subset being representative for the reaction is usually sufficient and more effective.
+
+The main input file is again the `evbopt.key` file, containing all general settings:
+
+    pes dq_evb
+    qmdffnames  min1.qmdff  min2.qmdff
+    eshift   -195.19018649184099       -195.19422087959535
+    energies_ref energies_ref.dat
+    coords_ref path.xyz
+
+    dq_evb {
+       ts_file ts.xyz
+       coupling sd2
+    }
+
+Its structure is mostly identical to that for the dE optimization. The dQ coupling term is activated with the `pes dq_evb` keyword. 
+Names and energy shifts of QMDFFs are read in as well as the structures and the energies of the reaction path serving as reference for the parameter optimization (`energies_ref energies_ref.dat` and `coords_ref path.xyz`).
+
+The `dq_evb` section provides specific settings for the dQ coupling term: the coupling function (`sd2`) and the structure of the reference point, in this case also the TS: `ts_file ts.xyz`.
+
+Besides `evbopt.key` and the other files speficied in it (`min1.qmdff`, `min2.qmdff`, `energies_ref.dat`, `path.xyz` and `ts.xyz`), the set of internal coordinates to be used must be defined manually and written to the file `coord_def.inp`, where one internal coordinate is defined in each line:
+
+    3 7
+    7 10
+    3 10
+    1 7
+In this case, four bond lengths are the active set of internal coordinates, referring to the region most interesting for the reaction:
+
+
+
+
+
 ## DG-EVB
 
 Folder: [evbopt/DG-EVB](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/evbopt/DG-EVB)
