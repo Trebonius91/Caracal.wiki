@@ -9,6 +9,21 @@ Currently, the following functionalities are implemented:
 * Transition state (TS) optimization
 * Reaction path optimization (IRC), starting from a TS
 
+## Egrad - Norbornene
+
+Energy and gradient calculations with `explore.x` can be performed for an arbitrary number of structures at once. They must be given in a trajectory file (xyz format) and need to have the same atom ordering as in the used potential energy functions.
+A simple example is the reaction path of the norbornene cycloaddtion/reversion (EVB optimization located [here](https://github.com/Trebonius91/EVB-QMDFF/wiki/evbopt)).
+
+The dE-EVB-QMDFF has already been parametrized, it is defined by the following files:
+
+ghhhh
+
+
+
+
+
+
+
 ## Optfreq - Norbornene
 
 Folder: [evbopt/optfreq_norbornene](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/explore/optfreq_norbornene)
