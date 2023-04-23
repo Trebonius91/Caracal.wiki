@@ -12,7 +12,7 @@ For the RP-EVB and the related TREQ method, a reaction path is mandatory.
 List of examples:
 * **dE-EVB** (energy difference coupling term): [evbopt/dE-EVB](https://github.com/Trebonius91/CARACAL/wiki/evbopt#de-evb)
 * **dQ-EVB** (coordinate-dependent coupling term): [evbopt/dQ-EVB](https://github.com/Trebonius91/CARACAL/wiki/evbopt#dq-evb)
-* **DG-EVB** (distributed Gaussian coupling term), folder: [evbopt/dG-EVB](https://github.com/Trebonius91/CARACAL/wiki/evbopt#dg-evb)
+* **DG-EVB** (distributed Gaussian coupling term), folder: [evbopt/DG-EVB](https://github.com/Trebonius91/CARACAL/wiki/evbopt#dg-evb)
 
 
 ## dE-EVB
