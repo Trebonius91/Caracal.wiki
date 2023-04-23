@@ -9,7 +9,7 @@
 ## Ring Polymer Molecular Dynamics and Rate Constant Calculations on Black-Box Potential Energy Surfaces
 
 Welcome to the Caracal Wiki! This pages (hopefully) explain everything you need to be come a real Caracal professional!
-Do you need a simple-to-handle program for the calculation of reaction rate constants or several other molecular dynamics applications using RPMD? Caracal might be the ideal place for you!
+Do you need a easy-to-handle program for the calculation of reaction rate constants or several other molecular dynamics applications using RPMD? Caracal might be the ideal place for you!
 
 For a short overview and the installation instructions, go to:
 
