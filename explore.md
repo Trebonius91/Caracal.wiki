@@ -14,7 +14,7 @@ List of examples:
 * **1: Egrad - Norbornene** (energy and gradient calculation): [explore/egrad_norbornene](https://github.com/Trebonius91/CARACAL/wiki/explore#example-1-egrad---norbornene)
 * **2: Egrad with Orca** (external call to Orca QM program): [explore/egrad_orca](https://github.com/Trebonius91/CARACAL/wiki/explore#example-2-egrad-with-orca)
 * **3: Optfreq - Norbornene** (geometry optimization and frequency calculation): [explore/optfreq_norbornene](https://github.com/Trebonius91/CARACAL/wiki/explore#example-3-optfreq---norbornene)
-* **4: TS + IRC - CH3+H2O** (TS and IRC optimization): [explore/ts_irc_ch4oh](https://github.com/Trebonius91/CARACAL/wiki/explore#example-4-ts-+-irc---ch3+h2o)
+* **4: TS + IRC - CH3+H2O** (TS and IRC optimization): [explore/ts_irc_ch4oh](https://github.com/Trebonius91/CARACAL/wiki/explore#example-4-ts--irc---ch3h2o)
 
 ## Example 1: Egrad - Norbornene
 
