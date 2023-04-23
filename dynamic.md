@@ -87,8 +87,73 @@ This example mainly serves as a manual to connect an external PES calculation pr
 Note, however, that this method of external calling is quite inefficient. Especially if very fast programs or routines shall be connected, the needed time for file IO will be much longer than the actual external calculation time! 
 **If, e.g., a publicly available analytical PES shall be used with Caracal that is not already implemented, please contact me! I might add this routine to the program package itself**.
 
-This example case simply calculates a short trajectory of the H+H2 reaction, starting at the TS. It uses the well known H+H2 function by Truhlar and Horowitz in an updated version [DOI](https://doi.org/10.1063/1.461758).
-)
+This example case simply calculates a short trajectory of the H+H2 reaction, starting at the TS. It uses the well known H+H2 function by Truhlar and Horowitz in an updated version ([DOI](https://doi.org/10.1063/1.461758)).  
+Since this surface is already implemented within Caracal (ANA_H3), this is rather pointless and shall mainly serve as a tutorial how to connect external function to Caracal.
+
+The `dynamic.key` file looks as follows:
+
+    pes external
+
+    xyzstart start.xyz
+    bead_number 32
+
+    ensemble nvt
+    steps 1000
+
+    deltat 0.1
+    tdump 1.0
+   
+    nvt {
+       temp 200
+       thermostat andersen
+    }
+
+    external {
+       symlink ./external.x 
+    }
+
+The `pes external` keyword activates the external call. After the usual `dynamic` keywords for a short unbiased NVT trajectory, the `external` section with the `symlink` keyword needs to be added.
+In this case, the external program is called with the command `./external.x`.
+
+This program is a short Fortran90 program, serving as handler for the H+H2 PES, which is only a subroutine. The Fortran file (`call_external.f90`) has the following lines:
+
+    program call_external
+    implicit none
+    real(kind=8),allocatable::xyz(:,:),grad(:,:)
+    integer::i,j,natoms
+    real(kind=8)::energy
+    character(len=3)::adum
+    integer::info
+
+    open(unit=37,file="coords.xyz",status="old")  
+    read(37,*) natoms
+
+    allocate(xyz(3,natoms))
+    allocate(grad(3,natoms))
+
+    read(37,*)
+    do i=1,natoms
+       read(37,*) adum, xyz(:,i)
+    end do
+    close(37)
+    xyz=xyz/0.52917721092d0
+
+
+    call potential(xyz,natoms,energy,grad,info)
+
+    open(unit=38,file="egrad_out.dat",status="replace")
+    write(38,*) energy
+    do i=1,natoms
+       write(38,*) grad(:,i)
+    end do
+
+    end program call_external
+
+
+
+ 
+
+
 
 
 ## Example 2: Hydrogen diffusion on Cu-surface 
