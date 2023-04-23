@@ -16,7 +16,6 @@ A simple example is the reaction path of the norbornene cycloaddtion/reversion (
 
 The dE-EVB-QMDFF has already been parametrized, it is defined by the following files:
 
-ghhhh
 
 
 
