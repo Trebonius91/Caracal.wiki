@@ -436,6 +436,8 @@ The C-C bond between atoms 1 and 5 is broken; the external force is applied on t
 
 <img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/propane_force.png" alt="Force on propane" width="450"/>
 
+Since recrossing calculations are pointless with bond breakings, where no real barrier exist (asymptotic reaction), the recorossing settings were reduced to a minimum. The kappa coefficient will almost be zero in most cases and be replaced by a default value of 0.5.
+
 In order to study the influence of the external force on the calculated rates and PMF profiles, the script `start.sh` was prepared, which automatically starts `calc_rate` calculations of forces between 0 and 3 nN. Open the script and enter your path to `calc_rate` and MPI there!
 Then, start the script:
 
