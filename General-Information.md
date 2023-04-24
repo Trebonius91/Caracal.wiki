@@ -33,7 +33,7 @@ or static explorations of the PES (TS, IRC optimizations, frequency calculations
 
 Caracal currently consists of seven (partially) independent programs, each serving 
 a particular task.
-They can be divided into three different functionalities:
+They can be divided into three different functionality classes:
 
 **Setup of PES functions:**
 
