@@ -220,7 +220,7 @@ If the curve looks very noisy, the longer samplings are needed. If several kinks
 
 *  `recrossing_time.dat`: The time-dependent transmission coefficient kappa. It enters as a prefactor into the k(T) calculation and is determiend by the recrossing calculation. If this curve is very noisy, more child trajectories are needed, if it does not converge into the plotted area, longer child trajectories are needed.
 
-<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/pmf_h3.png" alt="kappa_h3" width="550"/>
+<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/kappa_h3.png" alt="kappa_h3" width="550"/>
 
 *  `statistics`: This folder basically contains the results of the umbrella sampling trajectories, when the umbrella integration method is used for evaluation. Averages and variances of the constructed reaction coordinate are printed here and are read in, if the calculation shall be restarted or continued after a premature canceling (continuation is possible, all completed windows are skipped in the new calculation).
 *  `xi_distributions`: This folder is empty and only filled, if the PMF profile shall be determined with the WHAM method.
