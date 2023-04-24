@@ -423,5 +423,5 @@ First, we can compare the calculated rate constants (your results will be slight
 The rate constants get significantly larger with stronger force attached, which is of course no surprise. As it is for a rope, the stronger the force attached to it, the faster it will be broken.
 We can compare the calculated PMF profiles as well, they were copied into the main folder by `start.sh` and are named `pmf_0.0nN.dat` to `pmf_3.0nN.dat`. The combined plot will look something like this:
 
-<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/force_PMF.png" alt="Force vs. PMF" width="550"/>
+<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/force_pmf.png" alt="Force vs. PMF" width="550"/>
 
