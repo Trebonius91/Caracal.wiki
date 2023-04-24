@@ -305,6 +305,70 @@ During the calculation, probably a number of error notifications will be dropped
 
 Depending on the size of the set of internal coordinates in usage, some dozens of those errors might occur during the umbrella sampling part. Since, however, the trajectories are completely restarted from the presampled structures if an error occurs, it is highly unlikely that they influence the final rate constants. Their origin probably lies within the projection algorithm of the actual structure to the reaction path, which at some time introduces discontinuous steps in the potential energy surface if the nearest point on the reaction path changes significantly between two MD steps. The resulting large gradient components might then lead to fast movements and explosions. These problems will (hopefully) be solved with patches in the near future.
 
+## Example 3: Ethane dehydrogenation
+
+Folder: [calc_rate/c2h6_elimination](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/calc_rate/c2h6_elimination)
+
+The PES of the next example is also described with the TREQ function. 
+The elimination of hydrogen from Ethane, forming ethylene, is of course one of the most important processes for industry. Usually it will be conduced with the assistance of a catalyst. Here, we look at the simple gas phase reaction. 
+It is a unimolecular reaction.  **Currently, no exact prefactor of unimolecular reaction rates (which depends on the actual mechanism!) is implemented, therefore, the simple TST formula will be used. This is an approximation and might lead to errors of factor 2 to 4 in the calculated rates!**
+
+The keyfile for this calculation is `elimination.key`. Its structure is mostly similar to the one of the last calculation (since TREQ is used here as well).
+
+
+* `bead_number 4`: We calculate the reaction at a rather high temperature (in order to have experimental values), therefore, tunneling effects will be almost negligible and a smaller number of RPMD beads is sufficient. 
+* `type elimination`: The elimination mechanism is activated, which expects two bonds to be broken (C-H) and one to be formed (H-H).
+* `reactant1 1 2 3 4 5 6 7 8`: All atoms of the system must be listed here, since all are part of the reactant
+* `bond_form 7-8`: The H-H bond will be formed 
+* `bond_break 7-1 8-4`: The indices of the two broken bonds
+* `n_paths 9`: The number of equivalent reaction paths. In this case, there are nine different combinations of hydrogen atoms that could be eliminated (three per carbon atom).
+* `reactants_struc reactants.xyz`: The structure of the reactants minimum. It is needed to setup the collective variables for the reaction path (interpolation between reactants and TS).
+* `bias 0.20`: The force constant is set to a larger value than usual since the barrier is quite high (ca. 200 kJ/mol).
+* `bonds -0.05 1.10`: The umbrella sampling coordinate range was slightly increased, since the overall reaction path is quite short and possible displacements of the PMF maximum will become larger in terms of the reaction coordinate.
+
+The keyword `read_coord` is missing, since the internal coordinates for the TREQ term are now not read in from file but determined automatically by Caracal when setting up the system.
+
+
+Invoke the calculation as usual by typing:
+ 
+    mpirun -np [number of cores] [path to bin]/calc_rate.x elimination.key 
+
+The calculation will take some minutes, the final output should look something like this:
+
+    ...
+    Type of reaction: Elimination (two bonds broken and one built).
+    This is an UNIMOLECULAR REACTION!
+
+    So far, no general rate constant formula has been implemented for this case.
+    For the different mechanisms, different prefactors will be developed in the 
+     in the next version of CARACAL.
+    Until then, the simple TST rate formula (with kappa) will be used:
+
+    k(T)=kappa*n_paths*k_B*T/h*exp(-(W(xi_TS)-W(xi_min))/(k_B*T)) 
+     where T=temperature, k_B=Boltzmann constant, h=Plancks constant
+      W(xi_TS), W(xi_min)=free energies at the TS and the reactants minimum.
+    - The parameters are defined as (in atomic units):
+
+      * kappa =   0.43495760
+      * n_paths =   9
+      * T =    873.00000000 K
+      * W(xi_TS) =    275.09748003 kJ/mol at xi=   0.98764153
+      * W(xi_min) =      0.00000000 kJ/mol at xi=   0.51490698
+
+    ----------------------------------------------
+     The final value of the rate coefficient is: 
+         2.47071734E-03  s^(-1)
+    ----------------------------------------------
+    ...
+
+If we compare this value with the experiments on the ([NIST database](https://kinetics.nist.gov/kinetics/ReactionSearch?r0=74840&r1=0&r2=0&r3=0&r4=0&p0=74851&p1=1333740&p2=0&p3=0&p4=0&expandResults=true&)), the calculated value is roughly an order of magnitude larger than the experimental one, which might be due to the QM reference, the rather short samplings or the non-exact prefactor in the rate constant equation.
+
+For further analysis, PMF profile and time-dependent recrossing factor can be plotted:
+
+<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/pmf_c2h6.png" alt="drawing" width="450"/>
+<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/recross_c2h6.png" alt="drawing" width="450"/>
+
+
 ## Example 3: Norbornene with dE-EVB
 
 The rate constant of the cycloreversion of norbornene shall be calculated here. The system is described with the simple dE-EVB coupling term (see [evbopt/example1](https://github.com/Trebonius91/CARACAL/wiki/evbopt#example-1-de-evb)). 
