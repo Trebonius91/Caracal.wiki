@@ -363,7 +363,8 @@ The calculation will take some minutes, the final output should look something l
 
 If we compare this value with the experiments on the ([NIST database](https://kinetics.nist.gov/kinetics/ReactionSearch?r0=74840&r1=0&r2=0&r3=0&r4=0&p0=74851&p1=1333740&p2=0&p3=0&p4=0&expandResults=true&)), the calculated value is roughly an order of magnitude larger than the experimental one, which might be due to the QM reference, the rather short samplings or the non-exact prefactor in the rate constant equation.
 
-For further analysis, PMF profile and time-dependent recrossing factor can be plotted:
+For further analysis, PMF profile and time-dependent recrossing factor can be plotted. The recrossing-time profile looks quite common (convergent behavior), the PMF profile, however, looks quite special if we compare it to the profile from example 1.
+Besides the broad maximum at the TS (due to the shorter reaction path), the minimum is not located at Xi=0 (reactants minimum) but somewhere in between! By looking at the `equilibrated_struc.xyz` file, the structures at xi=0.5 still look rather "unbiased", therefore, the left maximum might correspond to an arrangement of the hydrogen atoms (torsional landscape) not optimal for elimination.
 
 <img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/pmf_c2h6.png" alt="drawing" width="450"/>
 <img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/recross_c2h6.png" alt="drawing" width="450"/>
