@@ -1,4 +1,4 @@
-EVB-QMDFF consists of pure Fortran code and thus is quite easy to install.
+CARACAL consists of pure Fortran code and thus is quite easy to install.
 
 ## Prerequisites
 
@@ -14,7 +14,7 @@ All you need is:
 
 ## Settings
 
-After downloading EVB-QMDFF, go into the `EVB-QMDFF` main folder and open 
+After downloading Caracal, go into the `CARACAL` main folder and open 
 the `Makefile` located there.
 In its header, the Fortran compilers (GNU or Intel) can be chosen:
 
@@ -43,6 +43,6 @@ In the `src` subdirectory, execute:
     make
 
 and the objects and executables will be compiled. 
-Now, EVB-QMDFF is ready to use.
+Now, Caracal is ready to use.
 
 \subpage Installation Test
