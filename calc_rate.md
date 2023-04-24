@@ -13,7 +13,10 @@ A rate constant calculation with calc_rate consists of five steps:
 
 
 List of examples:
-* **1: H+H2 on analytical PES** (MD with a single QMDFF, coordinate analysis): [calc_rate/h+h2](https://github.com/Trebonius91/CARACAL/wiki/calc_rate#example-1-hh_2-on-an-analytical-pes)
+* **1: H+H2 on analytical PES** (simplest possible reaction on simplest PES): [calc_rate/h+h2](https://github.com/Trebonius91/CARACAL/wiki/calc_rate#example-1-hh_2-on-an-analytical-pes)
+* **2: CF_3O+CH_4 with the TREQ method** (Typical medium sized reaction with TREQ): [calc_rate/cf3o+ch4_treq](https://github.com/Trebonius91/CARACAL/wiki/calc_rate#example-2-cf_3och_4-with-the-treq-method)
+* **3: Ethylene dehydrogenation** (Elimination with TREQ, rather experimental): [calc_rate/c2h6_elimination](https://github.com/Trebonius91/CARACAL/wiki/calc_rate#example-3-ethylene-dehydrogenation)
+* **4: Mechanochemistry** (Rate of C-C bond breaking with different forces): [calc_rate/c-c_mechano](https://github.com/Trebonius91/CARACAL/wiki/calc_rate#example-4-mechanochemistry)
 
 
 ## Example 1: H+H_2 on an analytical PES
@@ -199,7 +202,7 @@ With 4 cores, the calculation roughly takes 5 minutes, after finishing, the foll
     Rate constant calculation successfully finished!
 
 
-## Example 2: CF3O+CH_4 with the TREQ method
+## Example 2: CF_3O+CH_4 with the TREQ method
 
 Folder: [calc_rate/h+h2](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/calc_rate/cf3o+ch4_treq)
 
