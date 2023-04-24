@@ -31,7 +31,7 @@ By default, the single program binaries are located both into the `bin` subdirec
 of the program folder and the bin directory in your home (`~/bin`).
 Please edit this part right below the compiler settings to your preferred location:
 
-    \#  Location of the compiled and linked executables
+    #  Location of the compiled and linked executables
     BINDIR = ~/bin
 
 Now save the Makefile and copy it to the `src` subdirectory.
@@ -45,4 +45,3 @@ In the `src` subdirectory, execute:
 and the objects and executables will be compiled. 
 Now, Caracal is ready to use.
 
-\subpage Installation Test
