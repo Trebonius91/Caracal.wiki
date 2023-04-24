@@ -32,7 +32,7 @@ The `rate.key` file looks as follows:
 
     pes ana_h3 
     ts_struc ts.xyz
-    bead_number 8
+    bead_number 16
     deltat 0.1
 
     print_polymer 1.0
@@ -46,8 +46,8 @@ The `rate.key` file looks as follows:
 
     mecha {
       type bimolec
-      educt1 1 2
-      educt2 3
+      reactant1 1 2
+      reactant2 3
       r_inf 16
       bond_form 2-3
       bond_break 1-2
@@ -76,6 +76,7 @@ The `rate.key` file looks as follows:
       child_interval 1000
       child_perpoint 100
       child_steps 500
+      mpi
     }
 
 This file contains some general keywords, which are similar to those of the [dynamic](https://github.com/Trebonius91/EVB-QMDFF/wiki/dynamic) program. 
@@ -146,18 +147,20 @@ Finally, the calculation of the recrossing coefficient &kappa; is defined in the
       child_interval 1000
       child_perpoint 100
       child_steps 500
+      mpi
     }
 
 A recrossing calculation consists of two parts: First, a _parent trajectory_ is calculated, constrained to the transition state dividing surface (located at the maximum of the PMF curve within &xi;). From that trajectory, short child trajectories are started in pairs of opposite randomly sampled initial momenta and evolved over short times without thermostatting. The recrossing (essentially the probability of a system arrived at the transition state dividing surface to react to the products) is proportional to the fraction of child trajectories ending on the product side. 
 `equi_steps` states the number of MD steps the parent trajectory shall be equilibrated at the beginning. The total number of child trajectories started along the whole calculation is given by `child_total 2000`. Between two crowds of spawned child trajectories, the parent trajectory shall be propagated another 1000 steps (`child_interval 1000`), and for each dump of children, 100 of them will be started (`child_perpoint 100`). The propagation of child trajectories can usually be quite short, here, only 50 fs/ 500 MD steps (`child_steps 500`).
+The recrossing calculation is parallelized with MPI (`mpi`).
 
-Especially the umbrella sampling part can take quite some time (at least for larger systems than H+H2), therefore it is parallelized with MPI. At least two cores must be used, since one core acts as master that collects the results, where all other cores propagate one umbrella trajectory each. The calculation can be called like this:
+Especially the umbrella sampling part can take quite some time (at least for larger systems than H+H2), therefore it is parallelized with MPI as well. At least two cores must be used, since one core acts as master that collects the results, where all other cores propagate one umbrella trajectory each. The calculation can be called like this:
 
     mpirun -np [number of cores] [path to bin]/calc_rate.x rate.key 
 
-With 4 cores, the calculation roughly takes 5 minutes, after finishing, the following information is printed out:
+With 6 cores, the calculation roughly takes 4 minutes. After finishing, the following information is printed out:
 
-    Type of reaction: BIMOLECULAR EXCHANGE
+     Type of reaction: BIMOLECULAR EXCHANGE
 
     - The rate formula is:
 
@@ -167,39 +170,61 @@ With 4 cores, the calculation roughly takes 5 minutes, after finishing, the foll
     - The parameters are defined as (in atomic units):
 
       * n_paths =   2
-      * kappa =   0.76101244
+      * kappa =   0.76669170
       * R_inf =     30.23561799 bohr
       * beta =   1052.58224824 1/hartree
       * m1 =   3674.30529123 amu
       * m2 =   1837.15264562 amu
       * my_R =   1224.76843041 amu
-      * W(xi_TS) =      0.01885361 hartee at xi=   0.99993999
-      * w(0) =      0.00011469 hartree at xi=   0.00006001
-      * deltaW =     49.19903313kJ/mol
+      * W(xi_TS) =      0.01847336 hartee at xi=   0.99905981
+      * w(0) =      0.00017084 hartree at xi=   0.00006001
+      * deltaW =     48.05326811kJ/mol
 
     ----------------------------------------------
-     The final value of the rate coefficient is: 
-         6.15499660E+07  cm^3/(mol*s)
-         1.02206106E-16  cm^3/(molec*s)
+     The value of the reaction rate constant is:
+         9.81630659E+07  cm^3/(mol*s)
+         1.63003578E-16  cm^3/(molec*s)
     ----------------------------------------------
 
      Timings: 
      ----------
-    Read in of settings and initialization:         0.001 s.
-    Initial structure generation:                   2.083 s.
-    Umbrella equilibration and samplings:         279.780 s.
-    Evaluation of sampling results:                 0.002 s.
+    Read in of settings and initialization:         0.002 s.
+    Initial structure generation:                   2.147 s.
+    Umbrella equilibration and samplings:         176.160 s.
+    Evaluation of sampling results:                 0.003 s.
     Calculation of the free energy surface:         0.019 s.
-    Recrossing factor calculation:                 11.030 s.
+    Recrossing factor calculation:                 35.828 s.
     Final rate constant calculation:                0.000 s.
 
-    The calculation needed a total time of        292.916 seconds.
-    These are:      0 days,  0 hours,  4 minutes and 52 seconds.
+    The calculation needed a total time of        214.160 seconds.
+    These are:      0 days,  0 hours,  3 minutes and 34 seconds.
 
-    .. .----. -- -.. --- -. . 
+     -.-. .- .-. .- -.-. .- .-.. 
     Informations printed to calc_rate.log!
-    Other results are stored into folder 300K_8bead                                               
-    Rate constant calculation successfully finished!
+    Other results are stored into folder 300K_16bead                                       
+    CARACAL rate constant calculation successfully finished!
+
+The calculated rate constant agrees well with the value reported in [Suleimanov et al.](http://dx.doi.org/10.1063/1.3127145).
+
+Further details about the calculation can be found by looking into the `300K_16bead` folder.
+The following files and folders can be found here:
+
+*  `calc_rate_traj.xyz`: only for visualization: an example trajectory, which was ordered to be printed with the `print_polymer` command. Here, one umbrella sampling trajectory at the TS region (xi=1.0) is printed. We can see the movement of the RPMD beads when opening it.
+*  `equilibrated_ens.dat`: The energies of the structures generated in the inital structure generation phase. This can serve as a debug for a newly built PES. If some energies are huge or strong fluctuations occur, something might be wrong.
+*  `equilibrated_struc.xyz`: The structures generated in the first part, their energies printed to `equilibrated_ens.dat`.
+*  `pmf_integration.dat`: One of the most interesting files, the calculated potential of mean field/free energy curve of the reaction, which is used for the rate constant calculation. It looks something like this:
+
+<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/pmf_h3.png" alt="pmf_h3" width="550"/>
+
+If the curve looks very noisy, the longer samplings are needed. If several kinks or local minima are present, the PES might be bad.
+
+*  `recrossing_time.dat`: The time-dependent transmission coefficient kappa. It enters as a prefactor into the k(T) calculation and is determiend by the recrossing calculation. If this curve is very noisy, more child trajectories are needed, if it does not converge into the plotted area, longer child trajectories are needed.
+
+<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/pmf_h3.png" alt="kappa_h3" width="550"/>
+
+*  `statistics`: This folder basically contains the results of the umbrella sampling trajectories, when the umbrella integration method is used for evaluation. Averages and variances of the constructed reaction coordinate are printed here and are read in, if the calculation shall be restarted or continued after a premature canceling (continuation is possible, all completed windows are skipped in the new calculation).
+*  `xi_distributions`: This folder is empty and only filled, if the PMF profile shall be determined with the WHAM method.
+
 
 
 ## Example 2: CF_3O+CH_4 with the TREQ method
