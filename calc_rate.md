@@ -402,7 +402,7 @@ The reaction mechanism is a decomposition, taking place along one bond (`decom_1
 As in the elimination example, all atoms belong to one reactant (propane).
 The C-C bond between atoms 1 and 5 is broken; the external force is applied on the atoms 1 and 8 (on the outer atoms)! See the next picture. 
 
-<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/propane_force.png" alt="Force on propane" width="550"/>
+<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/propane_force.png" alt="Force on propane" width="450"/>
 
 In order to study the influence of the external force on the calculated rates and PMF profiles, the script `start.sh` was prepared, which automatically starts `calc_rate` calculations of forces between 0 and 3 nN. Open the script and enter your path to `calc_rate` and MPI there!
 Then, start the script:
