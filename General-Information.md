@@ -48,10 +48,9 @@ for a chemical reaction based on two QMDFFs (reactand and product) and reference
 **Application:**
 
 * **explore**: Performs geometry optimizations (minimum and TS), energy, gradient and frequency calculations and reaction path optimizations (IRC) of chemical systems with one of the given PES descriptions.
-* **dynamic**: Molecular dynamics simulations, both classical and RPMD, on QMDFF
-    and EVB-QMDFF potential energy surfaces. Forces can be applied on different collective
+* **dynamic**: Molecular dynamics simulations, both classical and RPMD, on QMDFF, EVB-QMDFF, integrated analytical or user-provided potential energy surfaces. Forces can be applied on different collective
     variables, for sampling of certain chemical processes.
-* **calc_rate**: Calculation of chemical reaction rate constants based on RPMD on EVB-QMDFF
+* **calc_rate**: Calculation of chemical reaction rate constants based on RPMD umbrella samplings and recrossing calculations on one of the available or externally connected
      potential energy surfaces.
 
 **Automatization:**
