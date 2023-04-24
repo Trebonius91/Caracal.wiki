@@ -304,3 +304,86 @@ During the calculation, probably a number of error notifications will be dropped
     The error occured after        2436 verlet steps
 
 Depending on the size of the set of internal coordinates in usage, some dozens of those errors might occur during the umbrella sampling part. Since, however, the trajectories are completely restarted from the presampled structures if an error occurs, it is highly unlikely that they influence the final rate constants. Their origin probably lies within the projection algorithm of the actual structure to the reaction path, which at some time introduces discontinuous steps in the potential energy surface if the nearest point on the reaction path changes significantly between two MD steps. The resulting large gradient components might then lead to fast movements and explosions. These problems will (hopefully) be solved with patches in the near future.
+
+## Example 3: Norbornene with dE-EVB
+
+The rate constant of the cycloreversion of norbornene shall be calculated here. The system is described with the simple dE-EVB coupling term (see [evbopt/example1](https://github.com/Trebonius91/CARACAL/wiki/evbopt#example-1-de-evb)). 
+This is a unimolecular reaction. **Currently, no exact prefactor of unimolecular reaction (which depends on the actual mechanism!) is implemented, therefore, the simple TST formula will be used. This is an approximation and might lead to errors of factor 2 to 4 in the calculated rates!**
+
+The keyfile for the cycloreversion is `reversion.key`. Most keywords are similar to the cases before and will not repeated here. Only some are of interest for our case:
+
+* `bead_number 1`: This reaction involves breaking of C-C bonds at a high temperature of 550 K, therefore, tunneling effects can be neglected. It is advisable to do a classical calculation to save time.
+* `type cyclorever`: The cycloreversion mechanism is activated, which expects two bonds to be broken at once
+* `reactant1 1 2 3...`: All atoms of the system must be listed here, since all are part of the reactant
+* `bond_form `: No bond is formed, this keyword will be neglected
+* `bond_break 2-1 4-3`: The indices of the two broken bonds
+* `reactants_struc reactants.xyz`: The structure of the reactants minimum. It is needed to setup the collective variables for the reaction path (interpolation between reactants and TS).
+* `bias 0.35`: The force constant is set to a larger value than usual since the barrier is quite high (ca. 200 kJ/mol).
+* `bonds -0.05 1.20`: The umbrella sampling coordinate range was increased, since the overall reaction path is quite short and possible displacements of the PMF maximum will become larger in terms of the reaction coordinate.
+
+The optimized structure of the reactants is stored into the file `reactants.xyz`, alse, the usual EVB-dE input files are provided: `reactants.qmdff`, `products.qmdff` and `evb_pars.dat`. 
+
+Invoke the calculation as usual by typing:
+ 
+    mpirun -np [number of cores] [path to bin]/calc_rate.x reversion.key 
+
+The calculation should take some minutes, the final output will be something like this:
+
+    ...
+    Type of reaction: Cycloreversion (two bonds broken).
+    This is an UNIMOLECULAR REACTION!
+
+    So far, no general rate constant formula has been implemented for this case.
+    For the different mechanisms, different prefactors will be developed in the 
+     in the next version of CARACAL.
+    Until then, the simple TST rate formula (with kappa) will be used:
+
+    k(T)=kappa*k_B*T/h*exp(-(W(xi_TS)-W(xi_min))/(k_B*T)) 
+     where T=temperature, k_B=Boltzmann constant, h=Plancks constant
+      W(xi_TS), W(xi_min)=free energies at the TS and the reactants minimum.
+    - The parameters are defined as (in atomic units):
+
+      * kappa =   0.40709533
+      * T =    550.00000000 K
+      * W(xi_TS) =    131.88162969 kJ/mol at xi=   0.54988898
+      * W(xi_min) =      0.00000000 kJ/mol at xi=  -0.01539808
+
+    ----------------------------------------------
+     The final value of the rate coefficient is: 
+         1.39337997E+00  s^(-1)
+    ----------------------------------------------
+If we compare this value to the experiment ([NIST database](https://kinetics.nist.gov/kinetics/Detail?id=1976WAL/WEL52:2)) we see, that the agreement is quite bad, the deviation is almost four orders of magnitude!
+Several reasons are possible: The QM reference method could be bad (although DLPNO-CCSD(T) should be quite good, maybe multireference character?), the dE-EVB coupling method could be deficient in the description of the whole relevant configuration space or the experimental conditions are hard to reproduce with theory.
+
+
+
+The other direction of the reaction can be calculated as well. This is done with the `addition.key` input file.
+Most settings are the same as for the addition, only a slight modification of the `mecha` section is needed:
+
+* `type cycloadd`: The cycloadditon mechanism is activated, which expects two binds to be formed at once
+* `reactant1 1 3 14 15 16 17`: The ethylene reactant
+* `reactant2 2 4 5 6 7 8 9 10 11 12 13`: The cyclopentadiene reactant
+* `bond_form 2-1 4-3`: Reversion of the mechanism from above: now, two bonds are formed 
+* `bond_break `: No bonds will be broken
+* `r_inf 10`: The reactants, 10 Angstroms away will be seen as asymptotic reactants region
+* `n_paths 2`: There are two possible ways the reactants can come together (symmetric system), therefore, the calculated rate must be multiplied by two.
+
+Rename the folder `550K_1bead` and start the addition calculation by typing:
+
+    mpirun -np [number of cores] [path to bin]/calc_rate.x addition.key 
+
+The calculated rate constant can again be compared to experiment ([NIST database](https://kinetics.nist.gov/kinetics/Detail?id=1976WAL/WEL52:2)), now, the agreement is even worse, with the calculated value being about 7 orders of magnitude too large!
+
+
+
+## Example 4: Norbornene with TREQ
+
+This example is basically a copy of the last one. The PES of the system is now, however, described with the TREQ methodology. 
+We saw that the calculated rate constants were in rather bad agreement with the experiment for the dE coupling term, therefore, the hope might be that the TREQ method which is located higher on the Jacobs ladder of EVB methods, delivers better results.
+
+
+
+
+
+
+
