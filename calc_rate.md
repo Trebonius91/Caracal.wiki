@@ -11,6 +11,8 @@ A rate constant calculation with calc_rate consists of five steps:
 4. Determination of the recrossing factor. A constrained is placed on the &Xi value with the largest PMF and a trajectory is calculated from which child trajectories are started. The fraction of those reaching the product side determines the resulting recrossing coefficient.
 5. Calculation of the rate constant by plugging PMF difference and recrossing factor into the suitable formula.
 
+List of examples:
+* **1: H+H2 on analytical PES** (MD with a single QMDFF, coordinate analysis): [calc_rate/h+h2](https://github.com/Trebonius91/CARACAL/wiki/calc_rate#example-1-hh_2-on-an-analytical-pes)
 
 ## Example 1: H+H_2 on an analytical PES
 
