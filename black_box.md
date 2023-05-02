@@ -22,4 +22,41 @@ A black _box calculation consists of the following steps:
 List of examples:
 * **1: H+H2 with Orca reference** (simplest possible reaction with high-quality reference): [black_box/h+h2](https://github.com/Trebonius91/CARACAL/wiki/black_box#example-1-hh_2-with-orca-reference)
 
+Here again the simplest possible H+H2 reaction. With this small system, it is possible to do the full black-box calculation process in less than one hour.
+The reaction path was optimized with Orca (RI-MP2/aug-cc-pVQZ/C).
+As for all black-box calculations based on Orca-generated reference, only two input files are needed: The main input keyfile (`black_box.key`) and the IRC output file (`irc_trj.xyz`), where the energies were written by Orca in the xyz file command lines.
+
+The `black_box.key` file begins with a general section:
+
+    irc_software O
+    irc_prefix irc_trj
+    irc_direction left2right
+    separate_energy
+
+    min_rp_points 25
+
+    rate_temps 400 450 500 550 600
+    kt_average 5
+    deltat 0.1
+    bead_number 16
+
+    nprocs_total 6
+    min_nprocs 1
+    rp_ref_nprocs  1
+    ref_memory 2
+    ens_nprocs 3
+
+
+The software package used for the given IRC is Orca in this case (`irc_software O`), the prefix of the file is apparently `irc_trj`. 
+Usually, the keyword `irc_direction` is important. With its choice, the whole rate calculation process is either done for the direction first to last frame (`left2right`, related to a plot of the IRC energies), or last to the first frame (`right2left`).
+Since the H+H2 reaction is symmetric, this choice does not matter here.
+
+The keyword `separate_energy` activates the recalculation of the energies of all IRC structures with a higher level of theory, which is too expansive to do the whole energy+gradient calculation with it. This is possible due to the separation of the reaction coordinate (which is treated by the high level) from all others, interpolated by Taylor expansions orthogonal to the path.
+
+For small reactive systems it is of no large overhead to add many gradient+Hessian reference points along the path, here 25 as offset, given by `min_rp_points 25`.
+
+Concerning the rate calculation, the list of temperatures at which k(T) values shall be calculated is important: `rate_temps 400 450 500 550 600`, as well as the number of independent k(T) calculations at each temperature (`kt_average 5`).
+
+
+
 
