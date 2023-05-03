@@ -1,4 +1,4 @@
-**max_step [number]** _(optional)_
+**maxstep [number]** _(optional)_
 
 _default: 100 (evbopt), 200 (explore)_
 
