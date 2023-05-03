@@ -24,7 +24,7 @@ Here, the off-diagonal coupling term depends only on the energetic distances of 
 QMDFFs at the current coordinates (delta E or short dE).
 A bunch of different functions depending on dE can be used, the easiest are
 the constant coupling a with no dE-dependence at all and the `1g` 
-coupling C= a *exp(-b*deltaE^2) 
+coupling C= a exp(-b deltaE^2) 
 with a Gaussian shape.
 
 The main input file is the \texttt{evbopt\_de\_1g.key} file, where all essentially all
