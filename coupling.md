@@ -4,6 +4,6 @@ For a given EVB coupling method (dE-EVB or dQ-EVB, see keyword [pes](https://git
 
 For dE-EVB, the following terms are available:
 
-* `1g`, functional expression: a*exp(-b*deltaE^2)
+* `1g`, functional expression: a\*exp(-b\*deltaE^2)
 
 
