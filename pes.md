@@ -11,4 +11,4 @@ Possible options are:
 * `water_spc`: The simple point charge (SPC) water model is used.
 * `orca`: A call to the orca QM package is used.
 * `external`: Your own PES routine can be coupled to Caracal, it must be callable as a script or program.
-* `ana_h3`: H+H2 PES by Truhlar and Horowitz is used.
+* `ana_h3`: H+H2 PES by Truhlar and Horowitz is used [https://doi.org/10.1063/1.436019](https://doi.org/10.1063/1.436019).
