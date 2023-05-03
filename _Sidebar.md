@@ -16,3 +16,6 @@
 * [dynamic](https://github.com/Trebonius91/CARACAL/wiki/dynamic)
 * [calc_rate](https://github.com/Trebonius91/CARACAL/wiki/calc_rate)
 * [black_box](https://github.com/Trebonius91/CARACAL/wiki/black_box)
+
+**Miscellaneous** 
+* [keywords_list](https://github.com/Trebonius91/CARACAL/wiki/keywords_list)
