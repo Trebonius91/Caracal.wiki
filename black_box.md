@@ -6,6 +6,9 @@ The program is able to determine the class of reaction mechanism from the given 
 
 In order to get a reasonable accessment of the expectable accuracy and error of the results, several independent rate constant calculations are usually being done and their results are averaged (calculating their variance as well). Further, if rate constant calculations are ordered to be made at different temperatures, Arrhenius parameters can be fitted and the degree of Arrhenius behavior can be determined (linear correlation).
 
+Concerning the input, most settings defining the PES and the rate constant calculations have default values that are used if no explicit keywords for them are given in the keyfile. Therefore, a much smaller number of keywords is needed compared to the usual calculations.
+Nevertheless, since many tasks will be done by the program, the keyfile will be of non-neglectable extend. 
+
 The whole automated procedure might require a significant amount of calculation time for medium size systems (more than 6-8 atoms): Due to the exponential dependence of k(T) values on barrier heights, QM methods of high quality should be used (hybrid functionals or MP2 with TZ basis, ideally also energy corrections with, e.g., DPLNO-CCSD(T)). With them, the reference calculations are tedious, further, many rate constant calculations are needed if Arrhenius parameters shall be calculated from averaged k(T) values at different temperatures.
 
 Therefore, only small systems are presented as examples, where the calculations can be completed after 2-3 hours on a usual desktop PC.
@@ -21,6 +24,8 @@ A black _box calculation consists of the following steps:
 
 List of examples:
 * **1: H+H2 with Orca reference** (simplest possible reaction with high-quality reference): [black_box/h+h2](https://github.com/Trebonius91/CARACAL/wiki/black_box#example-1-hh_2-with-orca-reference)
+
+## Example 1: H+H_2 with Orca reference
 
 Here again the simplest possible H+H2 reaction. With this small system, it is possible to do the full black-box calculation process in less than one hour.
 The reaction path was optimized with Orca (RI-MP2/aug-cc-pVQZ/C).
@@ -38,13 +43,13 @@ The `black_box.key` file begins with a general section:
     rate_temps 400 450 500 550 600
     kt_average 5
     deltat 0.1
-    bead_number 16
+    rpmd_beads 16
 
     nprocs_total 6
-    min_nprocs 1
-    rp_ref_nprocs  1
-    ref_memory 2
+    min_nprocs 3
+    treq_ref_nprocs  1
     ens_nprocs 3
+    ref_memory 2
 
 
 The software package used for the given IRC is Orca in this case (`irc_software O`), the prefix of the file is apparently `irc_trj`. 
@@ -56,6 +61,13 @@ The keyword `separate_energy` activates the recalculation of the energies of all
 For small reactive systems it is of no large overhead to add many gradient+Hessian reference points along the path, here 25 as offset, given by `min_rp_points 25`.
 
 Concerning the rate calculation, the list of temperatures at which k(T) values shall be calculated is important: `rate_temps 400 450 500 550 600`, as well as the number of independent k(T) calculations at each temperature (`kt_average 5`).
+If only one temperature is given, no Arrhenius behavior will be evaluated and no Arrhenius parameters will be calculated.
+
+Both the MD time step used for all samplings (in fs) `deltat 0.1` and the number of RPMD beads (`rpmd_beads`) must be given explicitly.
+
+The following section is rather technical: The total number of available processors (`nprocs_total 6`) must be given as well as the number of processors for each geometry optimization and QMDFF reference generation (`min_nprocs 3`) and the number of processors for each gradient+Hessian reference calculation for the TREQ term (`treq_ref_nprocs`). Since additional energies along the reaction paths shall be calculated, the number of processors for them must be given as well (`ens_nprocs 3`). The total number of energy calculations is divided according to the number of batches that can be calculated with the total number of processors. If a large machine with many processors is available, many of those reference calculations can be done in parallel, if an appropriate number of processors is given.
+Finally, the available memory for each reference calculation (in GB, `ref_memory 2`) is given as well.
+
 
 
 
