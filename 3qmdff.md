@@ -1,4 +1,4 @@
-**3QMDFF [prefix1] [prefix2] **
+**3QMDFF [prefix1] [prefix2]**
 
 If `qmdffgen` is called with a keyfile, the prefix of the QM reference for three QMDFFs is given.
 
