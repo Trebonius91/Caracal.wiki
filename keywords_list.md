@@ -2,5 +2,7 @@ Here, all keywords used currently within Caracal are listed in alphabetical orde
 
 By clicking on them, links to articles describing all relevant information associated with them can be found.
 
+Since Caracal is case-insensitive, all keywords can be written with upper or lower case.
+
 
 * [deltat](https://github.com/Trebonius91/CARACAL/wiki/deltat)
