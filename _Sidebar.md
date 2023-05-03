@@ -18,4 +18,4 @@
 * [black_box](https://github.com/Trebonius91/CARACAL/wiki/black_box)
 
 **Miscellaneous** 
-* [keywords_list](https://github.com/Trebonius91/CARACAL/wiki/keywords_list)
+* [List-of-keywords](https://github.com/Trebonius91/CARACAL/wiki/List-of-keywords)
