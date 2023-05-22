@@ -1,7 +1,7 @@
 
-
-<img src="https://github.com/Trebonius91/CARACAL/blob/main/manual/figures/logo.png" alt="drawing" width="350"/>
-
+<p align="center">
+   <img src="https://github.com/Trebonius91/CARACAL/blob/main/manual/figures/logo.png" alt="drawing" width="350"/>
+</p>
 
 
 # CARACAL Wiki
