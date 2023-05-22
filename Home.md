@@ -1,6 +1,6 @@
 
 
-<img src="https://github.com/Trebonius91/CARACAL/blob/main/manual/figures/titlepic.png" alt="drawing" width="350"/>
+<img src="https://github.com/Trebonius91/CARACAL/blob/main/manual/figures/logo.png" alt="drawing" width="350"/>
 
 
 
