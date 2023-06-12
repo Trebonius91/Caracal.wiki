@@ -31,7 +31,7 @@ Here again the simplest possible H+H2 reaction. With this small system, it is po
 The reaction path was optimized with Orca (RI-MP2/aug-cc-pVQZ/C).
 As for all black-box calculations based on Orca-generated reference, only two input files are needed: The main input keyfile (`black_box.key`) and the IRC output file (`irc_trj.xyz`), where the energies were written by Orca in the xyz file command lines.
 
-The `black_box.key` file begins with a general section:
+The `black_box.key` file begins with a **general section**:
 
     irc_software O
     irc_prefix irc_trj
@@ -67,6 +67,64 @@ Both the MD time step used for all samplings (in fs) `deltat 0.1` and the number
 
 The following section is rather technical: The total number of available processors (`nprocs_total 6`) must be given as well as the number of processors for each geometry optimization and QMDFF reference generation (`min_nprocs 3`) and the number of processors for each gradient+Hessian reference calculation for the TREQ term (`treq_ref_nprocs`). Since additional energies along the reaction paths shall be calculated, the number of processors for them must be given as well (`ens_nprocs 3`). The total number of energy calculations is divided according to the number of batches that can be calculated with the total number of processors. If a large machine with many processors is available, many of those reference calculations can be done in parallel, if an appropriate number of processors is given.
 Finally, the available memory for each reference calculation (in GB, `ref_memory 2`) is given as well.
+
+After the general settings, the **gradient+frequency section** follows:
+
+    grad_freq {
+       software O
+       method RI-MP2
+       basis NoFrozenCore  aug-cc-pVQZ/C
+       charge 0
+       multi 2
+    }
+
+Here, all settings for the quantum chemical reference calculations of QMDFF minima and the gradient+frequency points along the path for the setup of the TREQ PES are listed.
+First, the QM software package (Orca) is specified, similar to the IRC settings in the general section: `software O`. 
+Further, the method and the basis set (and further settings) are noted: `method RI-MP2` and `basis NoFrozenCore  aug-cc-pVQZ/C`.
+Finally, charge and multiplicity of the full system must be given (which are of course the same for all reference calculations): `charge 0` and `multi 2`. 
+
+The next section must only be given if energies along the path are calculated with a higher level of theory: the **extra energy section**:
+
+    energy_extra {
+       software O
+       method dlpno-ccsd(t)
+       basis aug-cc-pVQZ/C
+    }
+
+Here, software, method and basis set are given analogously to the gradient+frequency section. Since charge and multiplicity will be the same, they must not be given again.
+
+A rather technical section follows, the **symlinks** section:
+
+    symlinks {
+       qmdffgen    ~/bin/qmdffgen.x
+       calc_rate    ~/bin/calc_rate.x
+       orca    ~/Software/orca_5_0_3_linux_x86-64_shared_openmpi411/orca
+       mpi   mpirun -np
+    }
+
+Since `black_box` needs to know how it can call the several programs during its execution, their paths as being available on the target machine must be given here (absolute or as available in $PATH variables).
+Here, `qmdffgen` is needed for the setup of reactants/products QMDFFs, `calc_rate` for the rate constant calculations, `orca` for the QM reference calculations and `mpi` for the parallelization of the `calc_rate` calls.
+
+The final keywords concern details in the `calc_rate` calculations and are fully optional: For all settings, `black_box` gives default values if not set explicitly by the user. The only setting which usually should be taken under consideration explicitly, is the number of equivalent reaction paths:
+
+    mecha {
+       n_paths 2
+    }
+
+Currently, the symmetry is not determined automatically. Therefore, all rate constants would be 50% too small if the twofold symmetry is not given.
+Umbrella sampling and recrossing settings can be altered, e.g., to make the calculation cheaper or more accurate.
+
+    umbrella {
+       bias 0.20
+       equi_steps 5000
+       sample_steps 5000
+    }
+
+    recross {
+       no_check
+       mpi
+    }
+
 
 
 
