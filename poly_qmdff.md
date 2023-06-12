@@ -1,7 +1,7 @@
 
 ## Introduction
 
-**poly_qmdff** can be used to set up force field descriptions of liquid or gaseous mixtures of one or several different molecular species.
+This program can be used to set up force field descriptions of liquid or gaseous mixtures of one or several different molecular species.
 The user must provide the QMDFF files of the different molecules (monomers). 
 No keyfile is needed, the program works fully interactive.
 
