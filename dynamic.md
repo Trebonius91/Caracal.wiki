@@ -26,7 +26,7 @@ The main input file is `glutatione.key`, where all needed commands for the calcu
     qmdffname glutathione.qmdff
     eshift -1403.0282384116763
     xyzstart start.xyz
-    bead_number 1
+    rpmd_beads 1
     ensemble nvt 
     steps 1000000
     deltat 1.0
@@ -42,7 +42,7 @@ The main input file is `glutatione.key`, where all needed commands for the calcu
 The `pes qmdff` keyword states that a single QMDFF is used to describe the molecule. It was generated from a PBE calculation using orca (see section [qmdffgen](https://github.com/Trebonius91/EVB-QMDFF/wiki/qmdffgen)). During the QMDFF generation, the torsional force constant of the molecule are optimized using simple EHT scans of the coordinates. Therefore, the torsional landscape of glutathione can be sampled qualitatively.  `qmdffname` gives the name of the QMDFF file present in the folder, `eshift` has no direct influence on the results, since it only results in a global shift in total energy. With this, the total energy is one the same scale as for the PBE reference. 
 
 The start structure `start.xyz` invoked by `xyzstart` must be present as well and contains the inital structure of the sampled molecule, in the simple xyz format. 
-Here a classical calculation is ordered via `bead_number 1`, you can do the calculations also with larger number of RPMD beads.
+Here a classical calculation is ordered via `rpmd_beads 1`, you can do the calculations also with larger number of RPMD beads.
 The `nvt` ensemble is used as standard case for nonperiodic calculations (assuming infinite volume).
 
 Since the torsional rotation barrier around the peptide bonds is quite large, roughly 1,000,000 MD steps are needed to see some of them, ordered with `steps 1000000`. The time step is 1 fs (`deltat 1.0`). Each 500 fs, a structure is written out (`tdump 500`). 
@@ -103,7 +103,7 @@ The `dynamic.key` file looks as follows:
     pes external
 
     xyzstart start.xyz
-    bead_number 32
+    rpmd_beads 32
 
     ensemble nvt
     steps 1000
@@ -199,7 +199,7 @@ As usual, the main input file is the .key file, `shift.key`in this example:
     }
 
     xyzstart ts.xyz
-    bead_number 64
+    rpmd_beads 64
     ensemble nvt
     steps 2000
     deltat 0.5
@@ -278,7 +278,7 @@ In order to carry out such a simulation, the following commands as listed in the
      eshift -2377.3292550041192
 
      xyzstart min.xyz
-     bead_number 1
+     rpmd_beads 1
      steps 500000
      deltat 0.5
      tdump 50
@@ -343,7 +343,7 @@ A input file for such a calculation is placed in the folder as well. It is named
     eshift -2377.3292550041192
 
     xyzstart min.xyz
-    bead_number 1
+    rpmd_beads 1
     steps 1000000
     deltat 0.5
     tdump 100
