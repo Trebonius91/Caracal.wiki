@@ -21,6 +21,7 @@ For detailed tutorials for all included programs and calculation types, visit on
 
 * [qmdffgen](https://github.com/Trebonius91/CARACAL/wiki/qmdffgen)
 * [evbopt](https://github.com/Trebonius91/CARACAL/wiki/evbopt)
+* [poly_qmdff](https://github.com/Trebonius91/CARACAL/wiki/poly_qmdff)
 * [explore](https://github.com/Trebonius91/CARACAL/wiki/explore)
 * [dynamic](https://github.com/Trebonius91/CARACAL/wiki/dynamic)
 * [calc_rate](https://github.com/Trebonius91/CARACAL/wiki/calc_rate)
