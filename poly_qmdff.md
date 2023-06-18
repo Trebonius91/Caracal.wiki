@@ -49,6 +49,12 @@ The minimum distance between the units is `2 Angstroms` (considering the maximum
 
 Two output files are generated: `box.qmdff` and `box.xyz`.
  
+In the following, a single ethanol molecule (the QMDFF reference local minimum) and the generated `box.xyz` structure are shown:
+
+
+<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/ethanol_mol.png" alt="drawing" width="350"/>
+
+<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/box_ethanol.png" alt="drawing" width="550"/>
 
 
 ## Example 2: [EMIM][OTf]
