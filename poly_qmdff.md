@@ -53,6 +53,7 @@ In the following, a single ethanol molecule (the QMDFF reference local minimum) 
 
 <img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/ethanol_mol.png" alt="drawing" width="250"/>
 
+
 <img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/box_ethanol.png" alt="drawing" width="550"/>
 
 The QMDFF file `box.qmdff` can be used in the other programs like `dynamic` as an usual QMDFF file.
