@@ -400,4 +400,52 @@ Not that also much smaller applied forces will lead to ruptures, but those might
 
 Folder: [dynamic/ethanol_box](https://github.com/Trebonius91/Caracal/tree/main/examples/dynamic/ethanol_box)
 
-In this example, an ethanol box built by `poly_qmdff` in advance (see [tutorial](https://github.com/Trebonius91/Caracal/wiki/poly_qmdff))
+In this example, an ethanol box built by `poly_qmdff` in advance (see [tutorial](https://github.com/Trebonius91/Caracal/wiki/poly_qmdff)) is equilibrated by an NpT trajectory in a classical calculation (one RPMD bead) and subsequently sampled with NVT and 16 RPMD beads.
+
+Both QMDFF file `box.qmdff` and initial structure `box.xyz` are taken directly from the `poly_qmdff` calculation.
+For both the equilibration and the sampling, keyfiles are located in the folder as well.
+
+In the `equilibration.key` has the following content:
+
+     pes qmdff
+
+     xyzstart box.xyz
+     rpmd_beads 1
+     steps 10000
+
+     qmdffnames box.qmdff
+     eshift 0.0
+     deltat 0.5
+     tdump 10.0
+
+     ensemble npt
+
+     npt {
+        temp 200
+        pres 1.0
+        thermostat nose-hoover
+        barostat nose-hoover
+        baro_damp 10000
+        periodic 27.0 27.0 27.0  
+     }
+
+The equilibration takes 10000 time steps (`steps 10000`) which is rather short and might be raised if enough time is available (e.g., to 40000).
+All other settings are similar to that shown above.
+
+Now, however, the NpT ensemble is used (`ensemble npt`). The respective settings for this ensemble are located in the `npt` section.
+Besides the temperature control, additional keywords concerning the pressure are present: `pres 1.0` sets the pressure to one atmosphere, `barostat nose-hoover` sets the Nose-Hoover chain barostat, `baro_damp` sets the barostat damping parameter (how fast the reaction of a difference between actual and desired pressure will be). Too small values might lead to explosions of the system, wheras too large values raise the needed number of time steps.
+The keyword `periodic 27.0 27.0 27.0` activates a periodic calculation, which is always needed for a NpT calculation but is optional for NVT calculations (assuming an infinite volume if not given). The dimensions are also taken from `poly_qmdff` which prints the dimensions of the generated `box.xyz` file to the command line.
+
+Invoke the calculation by typing:
+
+    dynamic.x 
+
+Since `tdump 10` is set, an information line will be printed every 10 time steps to the command line, containing the potential energy, actual temperature, volume, pressure and density:
+
+     Performing MD ....
+       Step    Epot(Hartree)    T(K)      Volume(A^3)     Press.(atm)   density(g/cm^3)
+          20    -0.16509       128.9973    19685.3932      32.54611        0.485476
+          40    -0.00554       103.3309    19670.0749     102.48462        0.485855
+     ....
+
+
