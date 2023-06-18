@@ -398,5 +398,6 @@ Not that also much smaller applied forces will lead to ruptures, but those might
 
 ## Example 5: Ethanol Box 
 
-Folder: [dynamic/ethanol_box](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/dynamic/ethanol_box)
+Folder: [dynamic/ethanol_box](https://github.com/Trebonius91/Caracal/tree/main/examples/dynamic/ethanol_box)
 
+In this example, an ethanol box built by `poly_qmdff` in advance (see [tutorial](https://github.com/Trebonius91/Caracal/wiki/poly_qmdff))
