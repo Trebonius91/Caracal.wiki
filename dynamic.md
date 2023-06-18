@@ -9,6 +9,7 @@ List of examples:
 * **2: H+H2 with external program** (How to connect an external PES routine to Caracal): [dynamic/h3_external](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-2-hh2-with-external-program)
 * **3: Hydrogen shift on Cu-surface** (Calculation of periodic systems (QMDFF)): [dynamic/hydrogen_shift](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-3-hydrogen-shift-on-cu-surface)
 * **4: Disulfide Mechanochemistry** (External force MD trajectory): [dynamic/mechanochemistry](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-4-disulfide-mechanochemistry)
+* **5: Ethanol Box** (Periodic system with polymerized QMDFF): [dynamic/ethanol_box](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-4-disulfide-mechanochemistry)
 
 
 ## Example 1: Glutathione Dihedral Angle 
@@ -393,3 +394,9 @@ The rupture of the disulfide bond happens shortly after 0.4 ns. When (and if) th
 Raising the temperature will also lead to faster rupture, since more kinetic energy is available within the degrees of freedom to be added to the external force. 
 
 Not that also much smaller applied forces will lead to ruptures, but those might happen after several 100s of ns or even later, since the activation barrier grows exponentially with declining force.
+
+
+## Example 5: Ethanol Box 
+
+Folder: [dynamic/ethanol_box](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/dynamic/ethanol_box)
+
