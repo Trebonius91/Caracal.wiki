@@ -51,7 +51,7 @@ Two output files are generated: `box.qmdff` and `box.xyz`.
  
 In the following, a single ethanol molecule (the QMDFF reference local minimum) and the generated `box.xyz` structure are shown:
 
-<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/ethanol_mol.png" alt="drawing" width="350"/>
+<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/ethanol_mol.png" alt="drawing" width="250"/>
 
 <img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/box_ethanol.png" alt="drawing" width="550"/>
 
@@ -115,8 +115,8 @@ With the following dialogue:
 You could of course also build larger boxes with 6x6x6 or 8x8x8 molecules.
 The monomers and the initial box look like this:
 
-<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/emim_mol.png" alt="drawing" width="300"/>
-<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/otf_mol.png" alt="drawing" width="300"/>
+<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/emim_mol.png" alt="drawing" width="220"/>
+<img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/otf_mol.png" alt="drawing" width="220"/>
 
 <img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/box_il.png" alt="drawing" width="550"/>
 
