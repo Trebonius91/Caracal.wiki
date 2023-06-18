@@ -119,3 +119,5 @@ The monomers and the initial box look like this:
 <img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/otf_mol.png" alt="drawing" width="300"/>
 
 <img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/box_il.png" alt="drawing" width="550"/>
+
+Note that the actual placement of the species in the box grid is done by chance, therefore, the arragement of EMIM and OTf will usually be different for each calculation! Further, the `box.qmdff` file is different, since the ordering of the molecules in it is important (in contrast to their relative spacial position).
