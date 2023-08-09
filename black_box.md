@@ -167,8 +167,17 @@ The actual status of the calculation is printed to the command line. Usually, th
 
 Here, the averaged rate constants for the chosen temperatures are listed as well as the Arrhenius parameters obtained from the fit of the data. Further, the timings of the different calculation stages are shown. Here, the rate constant calculation part is by far the most time-consuming, using more than 95 % of the total walltime. The QM reference calculations are much cheaper, of course mainly due to the rather trivial system, containing only three electrons.
 
+During the calculation, a number of folders is written, containing different pieces of output which are helpful to control the overall quality of the calculation and, if needed, to debug possible strange results.
 
-
-
+1. `reactants`: The QMDFF reference calculation for the reactants minimum, geometry optimization and frequency calculation. In this case, the single point energy is calculated with a separate level of theory, therefore, the subfolder `add_ens` is present.
+2. `products`: Same as `reactants`, but for the products minimum.
+3. `evb_qmdff`: Here, the QMDFFs are generated with the `qmdffgen` program. Currently, only TREQ is supported by `black_box`, therefore, the name `evb_qmdff` might be slightly misleading, the name `qmdff` would be enough. The quality of the QMDFFs (see page [qmdffgen](https://github.com/Trebonius91/Caracal/wiki/qmdffgen)) can be judged by looking into the `qmdffgen.log` file and, more detailed, into the `reactants_qmdff.log` and `products_qmdff.log` files.
+4. `mep_irc`: Here, the given input concerning the IRC of the reaction is analyzed, the structures are printed to `irc.xyz`, the energies (in Hartrees) to `irc_ens.dat`. Further, the path progress parameter xi and the slope of the path are calculated and plotted, into the files `irc_xi_ens.dat` and `irc_slopes.dat`.
+5. `add_ens`: If, as it is here the case, the energies are calculated with a separate level of theory, the energies for all structures along the given reaction path are calculated in this folder. If the total number of processors is more than twice the scheduled number of processors for the energy calculations, the path is divided into a number of slices, calculated in parallel. In this case, there are two parts, calculated in folders `round1` and `round2`.
+6. `rp_ref`: For the setup of the TREQ coupling term, a number of gradient and Hessian calculations is performed along the given reaction path. How the points are selected in detail can be seen in the [Caracal publication](https://pubs.acs.org/doi/10.1021/acs.jctc.3c00568).
+Each point is calculated separately in one folder, in this case 26 in total, located in folders `1` to `26`.
+7. `calc_rate`: The most important part of the process, the rate constant calculations, are located here. For each temperature  in the list after `rate_temps`, a subfolder is generated, here, `400K` to `600K`. For each temperature, five independent rate calculations were done, such that folders `run1` to `run5` are located in each temperature folder. In each run folder, the full output of the particular `calc_rate` calculation is contained, see page [calc_rate](https://github.com/Trebonius91/Caracal/wiki/calc_rate) for details. 
+In the `calc_rate` main folder, all individual rate constants are listed in the file `all_kt.dat`. If, e.g., a single rate deviates strongly from all others at its temperature, the reason for that can be searched in the `run` folder of the particular calculation.
+ 
 
 
