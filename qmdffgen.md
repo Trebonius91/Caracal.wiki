@@ -1,7 +1,7 @@
 
 ## Introduction
 
-**qmdffgen** uses the output of an QM calculation for a molecule to generate a QMDFF for it.
+**qmdffgen** uses the output of an QM calculation for a molecule to generate a QMDFF for it. (see [Grimme lab homepage](https://www.chemiebn.uni-bonn.de/pctc/mulliken-center/software/qmdff/qmdff) for original QMDFF release)
 This QMDFF is able to simulate the full configurational landscape of this molecule and further 
 to describe bond breakings correctly.
 A QMDFF needs a predefine set of information provided by the QM program:
