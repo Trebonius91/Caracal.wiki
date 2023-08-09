@@ -24,7 +24,7 @@ A black _box calculation consists of the following steps:
 
 List of examples:
 * **1: H+H2 with Orca reference** (simplest possible reaction with high-quality reference): [black_box/h+h2](https://github.com/Trebonius91/CARACAL/wiki/black_box#example-1-hh_2-with-orca-reference)
-* **1: PH3+H with Gaussian reference** (Slightly larger reaction): [black_box/ph3+h](https://github.com/Trebonius91/CARACAL/wiki/black_box#example-2-ph3h-with-gaussian-reference)
+* **2: PH3+H with Gaussian reference** (Slightly larger reaction): [black_box/ph3+h](https://github.com/Trebonius91/CARACAL/wiki/black_box#example-2-ph3h-with-gaussian-reference)
 
 ## Example 1: H+H_2 with Orca reference
 
