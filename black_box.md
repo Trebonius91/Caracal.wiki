@@ -24,6 +24,7 @@ A black _box calculation consists of the following steps:
 
 List of examples:
 * **1: H+H2 with Orca reference** (simplest possible reaction with high-quality reference): [black_box/h+h2](https://github.com/Trebonius91/CARACAL/wiki/black_box#example-1-hh_2-with-orca-reference)
+* **1: PH3+H with Gaussian reference** (Slightly larger reaction): [black_box/ph3+h](https://github.com/Trebonius91/CARACAL/wiki/black_box#example-2-ph3h-with-gaussian-reference)
 
 ## Example 1: H+H_2 with Orca reference
 
@@ -179,5 +180,19 @@ Each point is calculated separately in one folder, in this case 26 in total, loc
 7. `calc_rate`: The most important part of the process, the rate constant calculations, are located here. For each temperature  in the list after `rate_temps`, a subfolder is generated, here, `400K` to `600K`. For each temperature, five independent rate calculations were done, such that folders `run1` to `run5` are located in each temperature folder. In each run folder, the full output of the particular `calc_rate` calculation is contained, see page [calc_rate](https://github.com/Trebonius91/Caracal/wiki/calc_rate) for details. 
 In the `calc_rate` main folder, all individual rate constants are listed in the file `all_kt.dat`. If, e.g., a single rate deviates strongly from all others at its temperature, the reason for that can be searched in the `run` folder of the particular calculation.
  
+## Example 2: PH_3+H with Gaussian reference
 
+For this example, large parts of the proceedings work very similar to the first example, therefore, it is described rather shortly.
+Here, the reaction path has been calculated with Gaussian16. Since the output files of Gaussian are much larger, they are compressed in the archive `irc_reference.tar.gz`. 
+It can be extracted with:
 
+    tar -xvf irc_reference.tar.gz
+
+The files `irc.chk` (checkpoint file) and `irc.log` (logfile) were extracted.
+With this, Caracal can do its job:
+
+    black_box.x back_box.key
+
+The overall computation should take 2-3 hours, on a usual workstation with 8 CPUs (6 used).
+
+Evaluation and debugging of results can be made in the same way as described in example 1.
