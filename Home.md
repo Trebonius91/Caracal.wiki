@@ -23,3 +23,5 @@ For detailed tutorials for all included programs and calculation types, visit on
 * [dynamic](https://github.com/Trebonius91/CARACAL/wiki/dynamic)
 * [calc_rate](https://github.com/Trebonius91/CARACAL/wiki/calc_rate)
 * [black_box](https://github.com/Trebonius91/CARACAL/wiki/black_box)
+
+More details concerning theory and implemented algorithms can be found in the [Caracal paper](https://pubs.acs.org/doi/10.1021/acs.jctc.3c00568).
