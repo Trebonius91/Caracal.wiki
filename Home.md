@@ -6,7 +6,7 @@
 <sub><sup>(Logo reprinted with permission from https://doi.org/10.1021/acs.jctc.3c00568. Copyright 2023 American Chemical Society.)</sup></sub>
 </p>
 
-# CARACAL Wiki
+# Caracal Wiki
 
 ## Ring Polymer Molecular Dynamics and Rate Constant Calculations on Black-Box Potential Energy Surfaces
 
