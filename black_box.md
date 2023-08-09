@@ -125,6 +125,48 @@ Umbrella sampling and recrossing settings can be altered, e.g., to make the calc
        mpi
     }
 
+The calculation can be start as usual by invoking the `black_box` program on a single CPU (parallelization realized by the calls within the program, so make sure that enough processors are available!)
+
+    black_box.x black_box.key
+
+Now, as the program name states, everything is done in a black-box fashion. On a usual workstation with 8 CPUs, the total calculation should roughly take one hour.
+
+The actual status of the calculation is printed to the command line. Usually, the most interesting parts are written at the end:
+
+     Averaged k(T) values for all temperatures:
+     400K:    1.72396019E+09 cm^3/(mol*s) ,   2.86270275E-15 cm^3/(molec*s)
+     450K:    5.62474406E+09 cm^3/(mol*s) ,   9.34010566E-15 cm^3/(molec*s)
+     500K:    1.70822079E+10 cm^3/(mol*s) ,   2.83656687E-14 cm^3/(molec*s)
+     550K:    3.46224040E+10 cm^3/(mol*s) ,   5.74918445E-14 cm^3/(molec*s)
+     600K:    7.97762034E+10 cm^3/(mol*s) ,   1.32471480E-13 cm^3/(molec*s)
+
+     Do Arrhenius fit for calculated rates:
+      --> Done! The results are:
+
+     slope:     4562.0930135 K, y_intercept:    2.3592958E-10 cm^3/(mol*s)
+
+     or in other units (NIST):
+
+     Ea (slope):       37.9313868 kJ/mol, A(y_intercept):    2.3592958E-10 cm^3/(mol*s)
+
+     The correlation coefficient:   -0.99844816
+
+     In order to visualize the Arrhenius plot, open: calc_rate/arrhen_plot.gnu
+
+      Timings:
+      ----------
+     Read in of settings and initialization:         0.012 s.
+     QMDFF reference calculation :                  18.630 s.
+     QMDFF generation                                0.315 s.
+     TREQ reference data calculation                47.883 s.
+     Additional energy calculations                 62.033 s.
+     Rate constant calculations + Arrhenius       2734.815 s.
+
+     The calculation needed a total time of       2863.688 seconds.
+     These are:      0 days,  0 hours, 47 minutes and 43 seconds.
+
+Here, the averaged rate constants for the chosen temperatures are listed as well as the Arrhenius parameters obtained from the fit of the data. Further, the timings of the different calculation stages are shown. Here, the rate constant calculation part is by far the most time-consuming, using more than 95 % of the total walltime. The QM reference calculations are much cheaper, of course mainly due to the rather trivial system, containing only three electrons.
+
 
 
 
