@@ -167,7 +167,7 @@ The program needs to be called with the keyfile as command line argument:
 
     qmdffgen.x coordinates.key
 
-Then, the user is called for the used software, the number and QMDFFs and the prefix of the input, as for an usual QMDFF generation. (_Note: the coordinate analysis mode can only be done for one QMDFF input at a time!_)
+Then, the user is asked for the used software, the number and QMDFFs and the prefix of the input, as for an usual QMDFF generation. (_Note: the coordinate analysis mode can only be done for one QMDFF input at a time!_)
 
 After executing, three output files are written:
 
