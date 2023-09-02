@@ -17,7 +17,7 @@ List of examples:
 * **2: CF_3O+CH_4 with the TREQ method** (Typical medium sized reaction with TREQ): [calc_rate/cf3o+ch4_treq](https://github.com/Trebonius91/CARACAL/wiki/calc_rate#example-2-cf_3och_4-with-the-treq-method)
 * **3: Ethane dehydrogenation** (Elimination with TREQ, rather experimental): [calc_rate/c2h6_elimination](https://github.com/Trebonius91/CARACAL/wiki/calc_rate#example-3-ethane-dehydrogenation)
 * **4: Mechanochemistry** (Rate of C-C bond breaking with different forces): [calc_rate/c-c_mechano](https://github.com/Trebonius91/CARACAL/wiki/calc_rate#example-4-mechanochemistry)
-
+* **5: H+H2 with external call** (The simple H+H2 calculation investigated again, now with an external program call): [calc_rate/h+h2_external](https://github.com/Trebonius91/CARACAL/wiki/calc_rate#example-5-hh_2-with-external-program)
 
 ## Example 1: H+H_2 on an analytical PES
 
@@ -459,9 +459,9 @@ We can compare the calculated PMF profiles as well, they were copied into the ma
 
 <img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/force_pmf.png" alt="Force vs. PMF" width="550"/>
 
-## Example 5: H+H2 with external program
+## Example 5: H+H_2 with external program
 
-Folder: [calc_rate/h3_external](https://github.com/Trebonius91/Caracal/tree/main/examples/calc_rate/h3_external)
+Folder: [calc_rate/h+h2_external](https://github.com/Trebonius91/Caracal/tree/main/examples/calc_rate/h+h2_external)
 
 This example uses the same methodology (and the same PES) as the related example in the `dynamic` program: [dynamic/h3_external](https://github.com/Trebonius91/Caracal/wiki/dynamic#example-2-hh2-with-external-program)
 Each time a gradient is needed for a structure (during equilibration, one bead of one of the umbrella trajectories or during the recrossing calculation), the external program is called and the resulting gradient is read in again.
