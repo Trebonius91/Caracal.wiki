@@ -2,7 +2,7 @@
 
 **calc_rate** calculates the rate constant (k(T)) of an elementary reaction via combined umbrella sampling and recrossing trajectory calculations. This can be done for a variety of different reaction types, which are represented via collective variables during the biased samplings. Different number of RPMD beads can be used.
 All calculations can be done with all potential energy surfaces available in the program package.
-Since this program is so far the most complex one within the EVB-QMDFF program package, several examples treating numerous different reactions and situations will be covered with a large amount of detail.
+Since this program is so far the most complex one within the Caracal program package, several examples treating numerous different reactions and situations will be covered with a large amount of detail.
 
 A rate constant calculation with calc_rate consists of five steps:
 1. Generation of initial structures for the umbrella sampling. The system is sampled successively along the predefined reaction path and structures with the &xi; of the current segment are stored. All this is done classically, i.e., with one RPMD bead.
@@ -21,7 +21,7 @@ List of examples:
 
 ## Example 1: H+H_2 on an analytical PES
 
-Folder: [calc_rate/h+h2](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/calc_rate/h+h2)
+Folder: [calc_rate/h+h2](https://github.com/Trebonius91/Caracal/tree/main/examples/calc_rate/h+h2)
 
 The first example is the simplest one to think of: The bimolecular H+H2 exchange reaction. 
 Within EVB-QMDFF, a number of analytical potential energy surfaces were added as benchmark cases for general tests or comparisons. One of those is the H+H2 surface by Truhlar and Horowitz ([link](https://aip.scitation.org/doi/abs/10.1063/1.436019)). 
@@ -79,7 +79,7 @@ The `rate.key` file looks as follows:
       mpi
     }
 
-This file contains some general keywords, which are similar to those of the [dynamic](https://github.com/Trebonius91/EVB-QMDFF/wiki/dynamic) program. 
+This file contains some general keywords, which are similar to those of the [dynamic](https://github.com/Trebonius91/Caracal/wiki/dynamic) program. 
 `pes ana_h3` defines the potential energy surface (PES) to use. In this case, it is the preimplemented analytical H3 surface. `ts_struc` reads in the name of the xyz file containing the transition state (TS) of the reaction. 
 The number of RPMD beads is defined with `bead_number`, in this case, 8 beads are used. The time step `deltat` is given as 0.1 fs, which is quite short (since only light hydrogen atoms are present) and might be set to slightly larger values in order to make the calculation cheaper.
 The keywords `print polymer 1.0` orders the program to print the xyz trajectory of one umbrella sampling trajectory at a certain value of the reaction coordinate &xi; to file. Trajectories are not printed by `calc_rate` by default since those are directly evaluated internally and would result in giant files, due to the huge amount of sampled structures. The &xi;=1 value is by default the TS dividing surface, therefore, structures resulting from the sampling trajectory with the bias potential located at the transition state (with respect to the reaction coordinate) are printed to the file. `tdump 1.0` results in one time frame written every 1 fs simulation time, e.g., every tenth structure in this case. 
@@ -458,4 +458,89 @@ The rate constants get significantly larger with stronger force attached, which 
 We can compare the calculated PMF profiles as well, they were copied into the main folder by `start.sh` and are named `pmf_0.0nN.dat` to `pmf_3.0nN.dat`. The combined plot will look something like this:
 
 <img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/force_pmf.png" alt="Force vs. PMF" width="550"/>
+
+## Example 5: H+H2 with external program
+
+Folder: [calc_rate/h3_external](https://github.com/Trebonius91/Caracal/tree/main/examples/calc_rate/h3_external)
+
+This example uses the same methodology (and the same PES) as the related example in the `dynamic` program: [dynamic/h3_external](https://github.com/Trebonius91/Caracal/wiki/dynamic#example-2-hh2-with-external-program)
+Each time a gradient is needed for a structure (during equilibration, one bead of one of the umbrella trajectories or during the recrossing calculation), the external program is called and the resulting gradient is read in again.
+Note, however, that this method of external calling is quite inefficient. Especially if very fast programs or routines shall be connected, the needed time for file IO will be much longer than the actual external calculation time! 
+**If, e.g., a publicly available analytical PES shall be used with Caracal that is not already implemented, please contact me! I might add this routine to the program package itself**.
+
+Here, the H+H2 system already presented in [example 1](https://github.com/Trebonius91/CARACAL/wiki/calc_rate#example-1-hh_2-on-an-analytical-pes) is calculated again. It uses the well known H+H2 function by Truhlar and Horowitz in an updated version ([DOI](https://doi.org/10.1063/1.461758)).  
+Since this surface is already implemented within Caracal (`ANA_H3`), this is rather pointless and shall mainly serve as a tutorial how to connect an external program/subroutine to Caracal.
+
+The `rate.key` file looks essentially as in example 1:
+
+    pes external
+
+    ts_struc ts.xyz
+    rpmd_beads 8
+    deltat 0.1
+
+    print_polymer 1.0
+    tdump 1.0
+ 
+    nvt {
+      temp 300
+      thermostat andersen
+      andersen_step 80   
+    }
+
+    mecha {
+      type bimolec
+      reactant1 1 2
+      reactant2 3
+      r_inf 16
+      bond_form 2-3
+      bond_break 1-2
+      n_paths 2  
+    }
+
+    umbrella {
+      bias 0.05
+      bonds -0.05  1.05
+      dist  0.01
+      gen_steps 10000
+      equi_steps 10000
+      sample_steps 20000
+      sample_trajs 10  
+    }
+
+    pmf {
+      xi_range -0.05 1.05
+      bins 5000
+      method integration
+    }
+
+    recross {
+      equi_steps 50000
+      child_total 10000
+      child_interval 1000
+      child_perpoint 100
+      child_steps 500
+      mpi
+    }
+
+    external {
+       symlink /home/trebonius91/caracal/calc_rate/h3_external/external.x
+    }
+
+Only two changes were made: First, the `pes external` keyword activates the external call.  
+Second, the `external` section with the `symlink` keyword was added.
+In this case, the external program is called with the command `/home/trebonius91/caracal/calc_rate/h3_external/external.x` (change this to your own path!)
+**Note: in contrast to the dynamic.x program, where a relative path is valid as well, an absolute path must given here, since the program will also be called in several subfolders for the equilibration and umbrella trajectories!**
+
+Details concerning the Fortran90 program can be found in the `dynamic` section: [dynamic/h3_external](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-2-hh2-with-external-program)
+
+In the current example, the external program (`call_external.f90` + `h3_external.f`) must be compiled first, e.g., with `gfortran`:
+ 
+    gfortran -o external.x call_external.f90 h3_external.f
+
+Then, the `calc_rate.x` program can be executed as usual:
+
+    mpirun -np [number of cores] [path to bin]/calc_rate.x  rate.key
+
+This calculation will take orders of magnitude longer than that in example 1! Therefore, this external call method should only be used for large systems or expensive neural network potentials, where the overhead for interaction with the external program is small compared with the actual external energy/gradient calculation.
 
