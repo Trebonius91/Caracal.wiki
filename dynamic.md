@@ -577,7 +577,7 @@ Therefore, the connection is quite straightforward: Simply submit/receive the x-
 
 _Optionally, it might be wise to rename the subroutine, since `pot` is not quite a unique name... Especially in the case that you want to add several subroutine at once._
 
-_Some subroutine require a separate initalization routine (e.g., for read in of external files with parameters), which is executed only once after calling the program. Open the file `custom_init.f90` to add the routine to Caracal (in the section of the same `cust_number`!)_
+_Some subroutine require a separate initialization routine (e.g., for read in of external files with parameters), which is executed only once after calling the program. Open the file `custom_init.f90` to add the routine to Caracal (in the section of the same `cust_number`!)_
 
 **3: Recompile Caracal**
 
