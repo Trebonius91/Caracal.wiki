@@ -488,7 +488,7 @@ to
 **2: Implement an energy/gradient call to the routine**
 
 For this, stay in the Caracal `src` folder and open the file `custom_grad.f90`. 
-As you can see, it is possible to add several (in principle infinitely many) external subroutines to the Caracal code! Which one is used for a calculation, is then defined by the `cust_number` variable (see below).
+As you can see, it is possible to add several (in principle infinitely many) external subroutines to the Caracal code! Which one is used for a calculation is then defined by the `cust_number` variable (see below).
 
 Since our routine calculates analytical gradients directly, we can ignore the `num_grad` section. 
 Instead, you need to remove the comment before the gradient call line in the `cust_number .eq. 1` section:
@@ -615,5 +615,5 @@ Start the dynamics trajectory with
 
     dynamic.x bechmark.key
 
-and the calulation should run through in less than a minute, emitting the usual output files (see previous sections).
+and the calculation should run through in less than a minute, emitting the usual output files (see previous sections).
 
