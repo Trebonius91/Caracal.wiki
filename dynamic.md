@@ -10,6 +10,7 @@ List of examples:
 * **3: Hydrogen shift on Cu-surface** (Calculation of periodic systems (QMDFF)): [dynamic/hydrogen_shift](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-3-hydrogen-shift-on-cu-surface)
 * **4: Disulfide Mechanochemistry** (External force MD trajectory): [dynamic/mechanochemistry](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-4-disulfide-mechanochemistry)
 * **5: Ethanol Box** (Periodic system with polymerized QMDFF): [dynamic/ethanol_box](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-4-disulfide-mechanochemistry)
+* **6: O4 on custom PES** (How to couple an analytical PES with gradients to the code): [dynamic/o4_custom](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-6-o4-on-custom-pes-with-gradients)
 
 
 ## Example 1: Glutathione Dihedral Angle 
@@ -451,6 +452,37 @@ Since `tdump 10` is set, an information line will be printed every 10 time steps
        10000    -0.98194       201.3728    10911.1905    -190.58679        0.875871
      The averaged measured temperature was:   199.09688 K.
 
+## Example 6: O_4 on custom PES with gradients
 
+Folder: [dynamic/o4_custom](https://github.com/Trebonius91/Caracal/tree/main/examples/dynamic/o4_custom)
+
+In this example, it will be shown how you can manually integrate your own (Fortran) potential energy surface subroutine to Caracal. I tried to make this whole process as simple and straightforward as possible. Nevertheless, this example is much more involved than all others shown here, and of course each routine might have its own features that must be considered (units of input/output variables, initialization needed or not, etc.)
+
+Here, a PES by Paukku et al. ([see paper](https://pubs.aip.org/aip/jcp/article/147/3/034301/595203/Potential-energy-surfaces-of-quintet-and-singlet)), obtained from the [POTLIB page](https://comp.chem.umn.edu/potlib/form.cgi) describing the adiabatic ground state of the O2+O4 quintet state shall be coupled to Caracal and a simple unbiased dynamical trajectory shall be calculated as a benchmark.
+
+The following steps need to be taken:
+
+**1: Add the PES source code file to the Caracal code**
+
+The file `o4_quintet.f` need to be copied into the Caracal `src` folder.
+Then, it must be added to the `Makefile`.
+Open it and modify the OBJS section by adding the entry `o4_quintet.o`, for example like this:
+
+       ...
+       lm_qmdff.o water_init.o egrad_water.o ev_coord_init.o \
+       external_grad.o custom_init.o custom_grad.o \
+       \
+       egrad_ch4oh.o util_ch4oh.o egrad_h3.o \
+       ...
+
+to
+
+       ...
+       lm_qmdff.o water_init.o egrad_water.o ev_coord_init.o \
+       external_grad.o custom_init.o custom_grad.o \
+       o4_quintet.o \
+       \
+       egrad_ch4oh.o util_ch4oh.o egrad_h3.o \
+       ...
 
 
