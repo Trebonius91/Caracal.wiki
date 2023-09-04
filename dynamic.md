@@ -491,24 +491,24 @@ For this, stay in the Caracal `src` folder and open the file `custom_grad.f90`.
 As you can see, it is possible to add several (in principle infinitely many) external subroutines to the Caracal code! Which one is used for a calculation, is then defined by the `cust_number` variable (see below).
 
 Since our routine calculates analytical gradients directly, we can ignore the `num_grad` section. 
-Instead, the must remove the comment before the gradient call line in the `cust_number .eq. 1` section:
+Instead, you need to remove the comment before the gradient call line in the `cust_number .eq. 1` section:
 
-!
-!     If the external routine is able to calculate the energy and analytical 
-!     (or numerical gradients), activate this call here and adapt it to your 
-!     routine!
-!
-!    call your_routine(xyz2,e_evb,g_evb)
+    !
+    !     If the external routine is able to calculate the energy and analytical 
+    !     (or numerical gradients), activate this call here and adapt it to your 
+    !     routine!
+    !
+    !    call your_routine(xyz2,e_evb,g_evb)
 
 to
 
 
-!
-!     If the external routine is able to calculate the energy and analytical 
-!     (or numerical gradients), activate this call here and adapt it to your 
-!     routine!
-!
-call your_routine(xyz2,e_evb,g_evb)
+    !
+    !     If the external routine is able to calculate the energy and analytical 
+    !     (or numerical gradients), activate this call here and adapt it to your 
+    !     routine!
+    !
+    call your_routine(xyz2,e_evb,g_evb)
 
 Next, open the subroutine file. Here, the sole relevant part is the first subroutine:
 
@@ -568,16 +568,16 @@ Next, open the subroutine file. Here, the sole relevant part is the first subrou
 
           end
 
-The first three parameters are the input x, y and z coordinates of the four atoms as separate vectors, followed by the energy and the x-,y- and z- coordinates of the resulting gradient as output. All parameters need to be in atomic units, which is also the case for Caracal.
-If your subroutine needs other units, e.g., Angstrom for the input coordinates, you can use one of the global unit conversion parameters explained in the header section of `custom_grad`
+The first three parameters are the input x-, y- and z coordinates of the four atoms as separate vectors, followed by the energy and the x-,y- and z coordinates of the resulting gradient as output. All parameters need to be in atomic units, which is also the case for Caracal.
+If your subroutine needs other units, e.g., Angstrom for the input coordinates, you can use one of the global unit conversion parameters explained in the header section of `custom_grad`.
 
-Therefore, the connection is quite straightforward: Simply submit/recieve the x-,y- and z- coordinate columns of the coordinates and gradient separately. The calls looks then like this:
+Therefore, the connection is quite straightforward: Simply submit/receive the x-,y- and z coordinate columns of the coordinates and gradient separately. The calls looks then like this:
 
     call pot(xyz2(1,:),xyz2(2,:),xyz2(3,:),e_evb,g_evb(1,:),g_evb(2,:),g_evb(3,:))
 
 _Optionally, it might be wise to rename the subroutine, since `pot` is not quite a unique name... Especially in the case that you want to add several subroutine at once._
 
-_Some subroutine require a separate initalization routine, which is executed only once after calling the program. Open the file `custom_init.f90` to add the routine to Caracal (in the section of the same `cust_number`!)_
+_Some subroutine require a separate initalization routine (e.g., for read in of external files with parameters), which is executed only once after calling the program. Open the file `custom_init.f90` to add the routine to Caracal (in the section of the same `cust_number`!)_
 
 **3: Recompile Caracal**
 
@@ -587,8 +587,8 @@ After all changes are implemented, recompiling the code and making the executabl
 
 **4: Run the calculation**
 
-Now switch back to the folder of this example. Besides the source code for the subroutine, a starting structure `start.xyz` and a keyfile `benchmark.key` are located there. `start.xyz` contains two oxygen molecules, separated by 5 Angstroms. The keyfile has the following content.
-Caracal is ordered to use a manually added PES by the general PES definition `pes custom`. In the `custom` section at the end of the file, the specific PES is chosen with the `pes_number` keyword (currently 1, since only one PES has been added in this example).
+Now switch back to the folder of this example. Besides the source code for the subroutine, a starting structure `start.xyz` and a keyfile `benchmark.key` are located there. `start.xyz` contains two oxygen molecules, separated by 4 Angstroms. The keyfile has the following content:
+
  
     pes custom
 
@@ -608,6 +608,8 @@ Caracal is ordered to use a manually added PES by the general PES definition `pe
     custom {
        pes_number 1 
     }
+
+Caracal is ordered to use a manually added PES by the general PES definition `pes custom`. In the `custom` section at the end of the file, the specific PES is chosen with the `pes_number` keyword (currently 1, since only one PES has been added in this example).
 
 Start the dynamics trajectory with 
 
