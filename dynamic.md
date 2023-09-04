@@ -465,7 +465,7 @@ The following steps need to be taken:
 **1: Add the PES source code file to the Caracal code**
 
 The file `o4_quintet.f` need to be copied into the Caracal `src` folder.
-Then, it must be added to the `Makefile`.
+Then, it must be added to the `Makefile` such that it can be compiled.
 Open it and modify the OBJS section by adding the entry `o4_quintet.o`, for example like this:
 
        ...
@@ -484,5 +484,97 @@ to
        \
        egrad_ch4oh.o util_ch4oh.o egrad_h3.o \
        ...
+
+**2: Implement an energy/gradient call to the routine**
+
+For this, stay in the Caracal `src` folder and open the file `custom_grad.f90`. 
+Since our routine calculates analytical gradients directly, we can ignore the `num_grad` section. 
+Instead, the must remove the comment before the gradient call line:
+
+!
+!     If the external routine is able to calculate the energy and analytical 
+!     (or numerical gradients), activate this call here and adapt it to your 
+!     routine!
+!
+!    call your_routine(xyz2,e_evb,g_evb)
+
+to
+
+
+!
+!     If the external routine is able to calculate the energy and analytical 
+!     (or numerical gradients), activate this call here and adapt it to your 
+!     routine!
+!
+call your_routine(xyz2,e_evb,g_evb)
+
+Next, open the subroutine file. Here, the sole relevant part is the first subroutine:
+
+    C   Input: X(4),Y(4),Z(4)               in unit of bohr
+    C   Output: E                           in unit of hartree
+    C   Output: dEdX(4),dEdY(4),dEdZ(4)     hartree/bohr
+    C
+          subroutine pot(X,Y,Z,E,dEdX,dEdY,dEdZ)
+
+          implicit double precision (a-h,o-z)
+ 
+    C
+    C Convert factors (Use conversion factors compiled on Dec. 5)
+    C Cconv: bohr to Angstrom 
+    C        1 bohr = 0.52917721092 angstrom
+    C Econv: kcal/mol to hartree 
+    C        1 kcal/mol = 0.159360144 * 10^-2 hartree
+    C Gconv: kcal/(mol*Angstrom) to hartree/bohr
+    C        1 kcal mol^-1 angstrom^-1 = 0.843297564 * 10^-3 hartree/bohr
+    C
+          double precision Cconv
+          double precision Econv
+          double precision Gconv
+          parameter(Cconv=0.52917721092d0)
+          parameter(Econv=0.159360144d-2)
+          parameter(Gconv=0.843297564d-3)
+    C
+    C Reference energy of infinitely separated O2 + O2 in hartree (taken
+    C from
+    C calculations)
+    C
+          double precision Eref
+          parameter(Eref=-299.842500d0)
+
+          integer i
+          double precision E,V
+          double precision X(4),Y(4),Z(4),dEdX(4),dEdY(4),dEdZ(4)
+          double precision Xcart(12),dVdX(12)
+
+    C Convert to local variables
+          do i=1,4
+            Xcart(3*i-2)=X(i)*Cconv
+            Xcart(3*i-1)=Y(i)*Cconv
+            Xcart(3*i)=Z(i)*Cconv
+          enddo
+
+          call o4pes(Xcart,v,dVdX,1)
+
+    C Convert local output to the ones ANT wants
+
+          E = v*Econv + Eref
+          do i=1,4
+            dEdX(i)=dVdX(3*i-2)*Gconv
+            dEdY(i)=dVdX(3*i-1)*Gconv
+            dEdZ(i)=dVdX(3*i)*Gconv
+          enddo
+
+          end
+
+The first three parameters are the input x, y and z coordinates of the four atoms as separate vectors, followed by the energy and the x-,y- and z- coordinates of the resulting gradient as output. All parameters need to be in atomic units, which is also the case for Caracal.
+
+Therefore, the connection is quite straightforward: Simply submit/recieve the x-,y- and z- coordinate columns of the coordinates and gradient separately. The calls looks then like this:
+
+    call pot(xyz2(1,:),xyz2(2,:),xyz2(3,:),e_evb,g_evb(1,:),g_evb(2,:),g_evb(3,:)
+
+_Optionally, it might be wise to rename the subroutine, since `pot` is not quite a unique name... Especially in the case that you want to add several subroutine at once._
+
+**3: Recompile Caracal**
+
 
 
