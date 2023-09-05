@@ -11,7 +11,7 @@ List of examples:
 * **4: Disulfide Mechanochemistry** (External force MD trajectory): [dynamic/mechanochemistry](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-4-disulfide-mechanochemistry)
 * **5: Ethanol Box** (Periodic system with polymerized QMDFF): [dynamic/ethanol_box](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-4-disulfide-mechanochemistry)
 * **6: O4 on custom PES** (How to couple an analytical PES with gradients to the code): [dynamic/o4_custom](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-6-o4-on-custom-pes-with-gradients)
-* **7: HOCO+Ar on custom PES** (Analytical PES without gradients and init routine): [dynamic/hoco-ar_custom](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-7-hoco-ar-on-custom-pes-without-gradients)
+* **7: PO2 on custom PES** (How to couple an analytical PES without gradients): [dynamic/po2_custom](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-7-po2-on-custom-pes-without-gradients)
 
 
 ## Example 1: Glutathione Dihedral Angle 
