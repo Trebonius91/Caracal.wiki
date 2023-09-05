@@ -618,13 +618,13 @@ Start the dynamics trajectory with
 
 and the calculation should run through in less than a minute, emitting the usual output files (see previous sections).
 
-## Example 7: PO_2 on custom PES without gradients
+## Example 7: PO2 on custom PES without gradients
 
 Folder: [dynamic/pos2_custom](https://github.com/Trebonius91/Caracal/tree/main/examples/dynamic/po2_custom)
 
-This example is essentially a continuation of the previous one, therefore, the explanations will somewhat shorter. 
+This example is essentially a continuation of the previous one, therefore, the explanations will be somewhat shorter. 
 Here, another external subroutine shall be added to Caracal, but now, the task is somewhat more challenging, since the PES does not provide an analytical gradient.
-The provided PES by Chen el al. ([see paper](https://doi.org/10.5194/egusphere-2023-1019)) describes the ground state of the PO_2 molecule and decomposition pathways (to P + O_2 and to O + PO)
+The provided PES by Chen el al. ([see paper](https://doi.org/10.5194/egusphere-2023-1019)) describes the ground state of the PO2 molecule and its decomposition pathways (to P + O2 and to O + PO)
 
 The following steps need to be taken:
 
@@ -648,7 +648,6 @@ to
        \
        egrad_ch4oh.o util_ch4oh.o egrad_h3.o \
        ...
-
 
 **2: Implement an energy/gradient call to the routine**
 
@@ -704,7 +703,7 @@ Therefore, the subroutine need to be changed somewhat into the following (one po
 First, the arguments of the subroutine were changed, `R1, R2, R3` were replaced by `xyz`. This array is then defined in the declaration section: `DOUBLE PRECISION, DIMENSION(3,3) :: xyz`. 
 The first dimension always are the x-, y- and z coordinates of the current atom, the second dimension is the index of the atom.
 Now, the needed interatomic distances must be calculated from the given structure. This is done directly after the variable declaration.
-According to the given comment describing the distances (and assuming that P is the first atom), the O-O distance is calculated by: ` R1 = sqrt(dot_product(xyz(:,2)-xyz(:,3),xyz(:,2)-xyz(:,3)))` and so on.
+According to the given comment describing the distances (with P being the first atom), the O-O distance is calculated by: ` R1 = sqrt(dot_product(xyz(:,2)-xyz(:,3),xyz(:,2)-xyz(:,3)))` and so on.
 
 Then, open the file `custom_grad.f90` and add the gradient routine. 
 There, add the subroutine to the code snippet for numerical gradients:
@@ -781,7 +780,7 @@ Again, the input for a short MD trajectory is given in the folder of this exampl
         pes_number 1
      }
 
-Again, the newly implemented PES is activated by the keyword `pes custom`, and the first implemented PES is chosen by `pes_number 1` in the `custom` section. If you already added the PES from example 6, the keyword should now be `pes_number 2`!
+Again, the newly implemented PES is activated by the keyword `pes custom`, and the first implemented PES is chosen by `pes_number 1` in the `custom` section. _If you already added the PES from example 6, the keyword should now be `pes_number 2` (if the gradient call for this subroutine has been added to the right section in `custom_grad`)!_
 
 Further, it is important to add the keyword `num_grad` if the gradient needs to be calculated numerically! Else, the trajectory would be useless since no gradient would be calculated at all.
 
@@ -789,6 +788,6 @@ Start the calculation as usual:
 
     dynamic.x benchmark.key
 
-and the usual output files are obtained. If everything worked correctly, the PO_2 molecule should stay stable and vibrating a bit, with the single RPMD beads being almost completely merged. Since the gradient is calculated numerically, the calculation takes somewhat longer, approximately 10 seconds.
+and the usual output files are obtained. If everything worked correctly, the PO2 molecule should stay stable and vibrating a bit, with the single RPMD beads being almost completely merged. Since the gradient is calculated numerically, the calculation takes somewhat longer, approximately 10 seconds.
 
 
