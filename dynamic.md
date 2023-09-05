@@ -630,7 +630,7 @@ The following steps need to be taken:
 
 **1: Add the PES source code file to the Caracal code**
 
-Copy the files `pes_po2.f` to the `src` folder of Caracal and add them to the Makefile.
+Copy the file `pes_po2.f` to the `src` folder of Caracal and add it to the Makefile.
 
        ...
        lm_qmdff.o water_init.o egrad_water.o ev_coord_init.o \
