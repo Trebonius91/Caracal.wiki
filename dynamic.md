@@ -511,7 +511,7 @@ to
     !
     call your_routine(xyz2,e_evb,g_evb)
 
-Next, open the subroutine file. Here, the sole relevant part is the first subroutine:
+Next, open the subroutine file `o4_quintet.f`. Here, the sole relevant part is the first subroutine:
 
     C   Input: X(4),Y(4),Z(4)               in unit of bohr
     C   Output: E                           in unit of hartree
