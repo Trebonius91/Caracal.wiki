@@ -618,3 +618,77 @@ Start the dynamics trajectory with
 
 and the calculation should run through in less than a minute, emitting the usual output files (see previous sections).
 
+## Example 7: HOCO-Ar on custom PES without gradients
+
+Folder: [dynamic/hoco+ar_custom](https://github.com/Trebonius91/Caracal/tree/main/examples/dynamic/hoco+ar_custom)
+
+This example is essentially a continuation of the previous one, therefore, the explanations will somewhat shorter. 
+Here, another external subroutine shall be added to Caracal, but now, the task is somewhat more challenging, since the PES does not provide an analytical gradient and needs to be initialized separately.
+The provided PES by Conte el al. ([see paper](https://pubs.aip.org/aip/jcp/article/140/15/151101/193177)), and can also be downloaded from the [POTLIB page](https://comp.chem.umn.edu/potlib/form.cgi). It describes the interaction of an Argon atom with HOCO.
+
+The following steps need to be taken:
+
+**1: Add the PES source code file to the Caracal code**
+
+Copy the files `prepot.f90` and `bemsa2111_5.f90` to the `src` folder of Caracal and add them to the Makefile:
+
+       ...
+       lm_qmdff.o water_init.o egrad_water.o ev_coord_init.o \
+       external_grad.o custom_init.o custom_grad.o \
+       \
+       egrad_ch4oh.o util_ch4oh.o egrad_h3.o \
+       ...
+
+to
+
+       ...
+       lm_qmdff.o water_init.o egrad_water.o ev_coord_init.o \
+       external_grad.o custom_init.o custom_grad.o \
+       bemsa2111_5.o prepot.o \
+       \
+       egrad_ch4oh.o util_ch4oh.o egrad_h3.o \
+       ...
+
+
+**2: Implement an energy/gradient call to the routine**
+
+This PES requires an initialization (read-in of parameters) before simulations with it can be done. 
+Open the file `prepot.f90`, having the following content (only most relevant lines written):
+
+    subroutine prepot ()
+    use bemsa
+    ...
+    a1 = 2.0_dp
+    a2 = 2.5_dp
+    ...
+    open (10,FILE='coeff_HOCO-Ar_under1.5_12432_C.dat')
+    ...
+
+It is a subroutine call to `prepot`, which has no input or output parameters. Instead, the variables read from the file `coeff_HOCO-Ar_under1.5_12432_C.dat` are stored within the Fortran module `bemsa`.
+
+Now open the file `custom_init` and add the initialization routine. First, add the module at the header of the file:
+
+    subroutine custom_init
+    use general
+    use evb_mod
+
+to
+
+    subroutine custom_init
+    use general
+    use evb_mod
+    use bemsa
+
+Then, add the call to the respective `cust_number` section. If this is the first added external routine, add it to `cust_number .eq. 1`:
+
+    if (cust_number .eq. 1) then
+    !
+    !     If an initialization is required, remove the comment for this call and 
+    !     name the routine as it is called into the provided file
+    !
+    call prepot
+
+If you already added the subroutine from example 6, simply write the call to the section of `cust_number .eq. 2`.
+
+
+
