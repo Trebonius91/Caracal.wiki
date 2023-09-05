@@ -630,29 +630,30 @@ The following steps need to be taken:
 
 **1: Add the PES source code file to the Caracal code**
 
-Copy the files `prepot.f90` and `bemsa2111_5.f90` to the `src` folder of Caracal and add them to the Makefile:
+Copy the files `prepot.f90` and `bemsa2111_5.f90` to the `src` folder of Caracal and add them to the Makefile (must be added before `custom_init.o` and `custom_grad.o` due to the module dependency!):
 
        ...
-       lm_qmdff.o water_init.o egrad_water.o ev_coord_init.o \
-       external_grad.o custom_init.o custom_grad.o \
+       fragmentation.o vadd.o vsub.o vscal.o vlen.o crprod.o warn.o \
+       warn2.o lm_good.o rdgwbo.o qmdff_corr.o \
        \
-       egrad_ch4oh.o util_ch4oh.o egrad_h3.o \
+       atommass.o build_dmat.o getkey.o freeunit.o gettext.o \
        ...
+
 
 to
 
        ...
-       lm_qmdff.o water_init.o egrad_water.o ev_coord_init.o \
-       external_grad.o custom_init.o custom_grad.o \
+       fragmentation.o vadd.o vsub.o vscal.o vlen.o crprod.o warn.o \
+       warn2.o lm_good.o rdgwbo.o qmdff_corr.o \
        bemsa2111_5.o prepot.o \
        \
-       egrad_ch4oh.o util_ch4oh.o egrad_h3.o \
+       atommass.o build_dmat.o getkey.o freeunit.o gettext.o \
        ...
 
 
 **2: Implement an energy/gradient call to the routine**
 
-This PES requires an initialization (read-in of parameters) before simulations with it can be done. 
+This PES requires an **initialization** (read-in of parameters) before simulations with it can be done. 
 Open the file `prepot.f90`, having the following content (only most relevant lines written):
 
     subroutine prepot ()
@@ -666,7 +667,7 @@ Open the file `prepot.f90`, having the following content (only most relevant lin
 
 It is a subroutine call to `prepot`, which has no input or output parameters. Instead, the variables read from the file `coeff_HOCO-Ar_under1.5_12432_C.dat` are stored within the Fortran module `bemsa`.
 
-Now open the file `custom_init` and add the initialization routine. First, add the module at the header of the file:
+Now open the file `custom_init.f90` and add the initialization routine. First, add the module at the header of the file:
 
     subroutine custom_init
     use general
@@ -686,9 +687,63 @@ Then, add the call to the respective `cust_number` section. If this is the first
     !     If an initialization is required, remove the comment for this call and 
     !     name the routine as it is called into the provided file
     !
-    call prepot
+    call prepot_hoco+ar:w
+
 
 If you already added the subroutine from example 6, simply write the call to the section of `cust_number .eq. 2`.
+
+Now, the call to the routine itself will be added. This routine is not able to calculate the gradient directly, therefore it must be done numerically.
+First, again open the file `prepot.f90`. 
+Below the initialization, the actual call is implemented beginning on line 36 (I renamed the subroutine in the case you want to implement it together with example 6, which was aso called pot):
+
+    entry pot_hoco_ar(xyz,v)
+
+Thus, the subroutine pot requires the actual structure (in Angstroms) and outputs the energy of it (in Hartrees).
+
+Then, open the file `custom_grad.f90` and add the gradient routine. 
+In the header, again add the `bemsa` module.
+
+    subroutine custom_grad (xyz2,e_evb,g_evb)
+    use general
+    use evb_mod
+to
+    subroutine custom_grad (xyz2,e_evb,g_evb)
+    use general
+    use evb_mod
+    use bemsa
+
+Then add the subroutine itself to the code snipped for numerical gradients:
+
+!   call your_routine(xyz2,e_evb)
+
+      step=num_grad_step
+      do i=1,natoms
+         do j=1,3
+            do k=1,2
+               if (k.eq.1) then
+                  xyz2(j,i)=xyz2(j,i)+step
+               else if (k.eq.2) then
+                  xyz2(j,i)=xyz2(j,i)-2*step
+               end if
+!
+!     Activate this call here and adapt it to your routine!
+!
+!               call your_routine(xyz2,e_tmp)
+
+
+               if (k.eq.1) then
+                  e_upper=e_tmp
+               else if (k.eq.2) then
+                  e_lower=e_tmp
+               end if
+            end do
+            g_evb(j,i)=(e_upper-e_lower)/(2*step)
+            g_evb(j,i)=g_evb(j,i)*hartree*bohr
+            xyz2(j,i)=xyz2(j,i)+step
+         end do
+      end do
+   end if
+
 
 
 
