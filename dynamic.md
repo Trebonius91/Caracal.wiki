@@ -453,7 +453,7 @@ Since `tdump 10` is set, an information line will be printed every 10 time steps
        10000    -0.98194       201.3728    10911.1905    -190.58679        0.875871
      The averaged measured temperature was:   199.09688 K.
 
-## Example 6: O_4 on custom PES with gradients
+## Example 6: O4 on custom PES with gradients
 
 Folder: [dynamic/o4_custom](https://github.com/Trebonius91/Caracal/tree/main/examples/dynamic/o4_custom)
 
