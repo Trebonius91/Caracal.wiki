@@ -618,132 +618,177 @@ Start the dynamics trajectory with
 
 and the calculation should run through in less than a minute, emitting the usual output files (see previous sections).
 
-## Example 7: HOCO-Ar on custom PES without gradients
+## Example 7: PO_2 on custom PES without gradients
 
-Folder: [dynamic/hoco+ar_custom](https://github.com/Trebonius91/Caracal/tree/main/examples/dynamic/hoco+ar_custom)
+Folder: [dynamic/pos2_custom](https://github.com/Trebonius91/Caracal/tree/main/examples/dynamic/po2_custom)
 
 This example is essentially a continuation of the previous one, therefore, the explanations will somewhat shorter. 
-Here, another external subroutine shall be added to Caracal, but now, the task is somewhat more challenging, since the PES does not provide an analytical gradient and needs to be initialized separately.
-The provided PES by Conte el al. ([see paper](https://pubs.aip.org/aip/jcp/article/140/15/151101/193177)), and can also be downloaded from the [POTLIB page](https://comp.chem.umn.edu/potlib/form.cgi). It describes the interaction of an Argon atom with HOCO.
+Here, another external subroutine shall be added to Caracal, but now, the task is somewhat more challenging, since the PES does not provide an analytical gradient.
+The provided PES by Chen el al. ([see paper](https://doi.org/10.5194/egusphere-2023-1019)) describes the ground state of the PO_2 molecule and decomposition pathways (to P + O_2 and to O + PO)
 
 The following steps need to be taken:
 
 **1: Add the PES source code file to the Caracal code**
 
-Copy the files `prepot.f90` and `bemsa2111_5.f90` to the `src` folder of Caracal and add them to the Makefile (must be added before `custom_init.o` and `custom_grad.o` due to the module dependency!):
+Copy the files `pes_po2.f` to the `src` folder of Caracal and add them to the Makefile.
 
        ...
-       fragmentation.o vadd.o vsub.o vscal.o vlen.o crprod.o warn.o \
-       warn2.o lm_good.o rdgwbo.o qmdff_corr.o \
+       lm_qmdff.o water_init.o egrad_water.o ev_coord_init.o \
+       external_grad.o custom_init.o custom_grad.o \
        \
-       atommass.o build_dmat.o getkey.o freeunit.o gettext.o \
+       egrad_ch4oh.o util_ch4oh.o egrad_h3.o \
        ...
-
 
 to
 
        ...
-       fragmentation.o vadd.o vsub.o vscal.o vlen.o crprod.o warn.o \
-       warn2.o lm_good.o rdgwbo.o qmdff_corr.o \
-       bemsa2111_5.o prepot.o \
+       lm_qmdff.o water_init.o egrad_water.o ev_coord_init.o \
+       external_grad.o custom_init.o custom_grad.o \
+       pes_po2.o \
        \
-       atommass.o build_dmat.o getkey.o freeunit.o gettext.o \
+       egrad_ch4oh.o util_ch4oh.o egrad_h3.o \
        ...
 
 
 **2: Implement an energy/gradient call to the routine**
 
-This PES requires an **initialization** (read-in of parameters) before simulations with it can be done. 
-Open the file `prepot.f90`, having the following content (only most relevant lines written):
+Open the `pes_po2.f` file.
+The main subroutine is placed directly at the top:
 
-    subroutine prepot ()
-    use bemsa
-    ...
-    a1 = 2.0_dp
-    a2 = 2.5_dp
-    ...
-    open (10,FILE='coeff_HOCO-Ar_under1.5_12432_C.dat')
-    ...
-
-It is a subroutine call to `prepot`, which has no input or output parameters. Instead, the variables read from the file `coeff_HOCO-Ar_under1.5_12432_C.dat` are stored within the Fortran module `bemsa`.
-
-Now open the file `custom_init.f90` and add the initialization routine. First, add the module at the header of the file:
-
-    subroutine custom_init
-    use general
-    use evb_mod
-
-to
-
-    subroutine custom_init
-    use general
-    use evb_mod
-    use bemsa
-
-Then, add the call to the respective `cust_number` section. If this is the first added external routine, add it to `cust_number .eq. 1`:
-
-    if (cust_number .eq. 1) then
-    !
-    !     If an initialization is required, remove the comment for this call and 
-    !     name the routine as it is called into the provided file
-    !
-    call prepot_hoco+ar:w
+          SUBROUTINE PES_PO2(R1,R2,R3,ENER)
+    c       R1=roo;R2=rpo;R3=rpo
+          IMPLICIT  REAL * 8 (A-H,O-Z)
+          DOUBLE PRECISION :: R1,R2,R3,V3
+          DOUBLE PRECISION, DIMENSION(3) :: R
+          DOUBLE PRECISION :: E12,E13,E23
 
 
-If you already added the subroutine from example 6, simply write the call to the section of `cust_number .eq. 2`.
+          R(1)=R1
+          R(2)=R2
+          R(3)=R3
+          CALL CHIPR_O2(R1,E12)
+          CALL CHIPR_PO(R2,E13)
+          CALL CHIPR_PO(R3,E23)
+          CALL TRIAT(R1,R2,R3,V3)
+          ENER=E12+E13+E23+V3
+          RETURN
+          END
 
-Now, the call to the routine itself will be added. This routine is not able to calculate the gradient directly, therefore it must be done numerically.
-First, again open the file `prepot.f90`. 
-Below the initialization, the actual call is implemented beginning on line 36 (I renamed the subroutine in the case you want to implement it together with example 6, which was aso called pot):
+It can be seen that the subroutine requires three interatomic distances as input (`R1`, `R2` and `R3`) and gives the current energy as output (`ENER`). Thus, there is no gradient calculated.
+Further, it does not accept a xyz structure as provided by Caracal as input!
+Therefore, the subroutine need to be changed somewhat into the following (one possibility):
 
-    entry pot_hoco_ar(xyz,v)
+          SUBROUTINE PES_PO2(xyz,ENER)
+    c       R1=roo;R2=rpo;R3=rpo
+          IMPLICIT  REAL * 8 (A-H,O-Z)
+          DOUBLE PRECISION :: R1,R2,R3,V3
+          DOUBLE PRECISION, DIMENSION(3) :: R
+          DOUBLE PRECISION, DIMENSION(3,3) :: xyz
+          DOUBLE PRECISION :: E12,E13,E23
 
-Thus, the subroutine pot requires the actual structure (in Angstroms) and outputs the energy of it (in Hartrees).
+          R1 = sqrt(dot_product(xyz(:,2)-xyz(:,3),xyz(:,2)-xyz(:,3)))
+          R2 = sqrt(dot_product(xyz(:,1)-xyz(:,2),xyz(:,1)-xyz(:,2)))
+          R3 = sqrt(dot_product(xyz(:,1)-xyz(:,3),xyz(:,1)-xyz(:,3)))
+
+          R(1)=R1
+          R(2)=R2
+          R(3)=R3
+          CALL CHIPR_O2(R1,E12)
+          CALL CHIPR_PO(R2,E13)
+          CALL CHIPR_PO(R3,E23)
+          CALL TRIAT(R1,R2,R3,V3)
+          ENER=E12+E13+E23+V3
+          RETURN
+          END
+
+First, the arguments of the subroutine were changed, `R1, R2, R3` were replaced by `xyz`. This array is then defined in the declaration section: `DOUBLE PRECISION, DIMENSION(3,3) :: xyz`. 
+The first dimension always are the x-, y- and z coordinates of the current atom, the second dimension is the index of the atom.
+Now, the needed interatomic distances must be calculated from the given structure. This is done directly after the variable declaration.
+According to the given comment describing the distances (and assuming that P is the first atom), the O-O distance is calculated by: ` R1 = sqrt(dot_product(xyz(:,2)-xyz(:,3),xyz(:,2)-xyz(:,3)))` and so on.
 
 Then, open the file `custom_grad.f90` and add the gradient routine. 
-In the header, again add the `bemsa` module.
+There, add the subroutine to the code snippet for numerical gradients:
 
-    subroutine custom_grad (xyz2,e_evb,g_evb)
-    use general
-    use evb_mod
-to
-    subroutine custom_grad (xyz2,e_evb,g_evb)
-    use general
-    use evb_mod
-    use bemsa
+    !   call your_routine(xyz2,e_evb)
 
-Then add the subroutine itself to the code snipped for numerical gradients:
-
-!   call your_routine(xyz2,e_evb)
-
-      step=num_grad_step
-      do i=1,natoms
-         do j=1,3
-            do k=1,2
-               if (k.eq.1) then
-                  xyz2(j,i)=xyz2(j,i)+step
-               else if (k.eq.2) then
-                  xyz2(j,i)=xyz2(j,i)-2*step
-               end if
-!
-!     Activate this call here and adapt it to your routine!
-!
-!               call your_routine(xyz2,e_tmp)
+       step=num_grad_step
+       do i=1,natoms
+          do j=1,3
+             do k=1,2
+                if (k.eq.1) then
+                   xyz2(j,i)=xyz2(j,i)+step
+                else if (k.eq.2) then
+                   xyz2(j,i)=xyz2(j,i)-2*step
+                end if
+    !
+    !     Activate this call here and adapt it to your routine!
+    !
+    !               call your_routine(xyz2,e_tmp)
 
 
-               if (k.eq.1) then
-                  e_upper=e_tmp
-               else if (k.eq.2) then
-                  e_lower=e_tmp
-               end if
-            end do
-            g_evb(j,i)=(e_upper-e_lower)/(2*step)
-            g_evb(j,i)=g_evb(j,i)*hartree*bohr
-            xyz2(j,i)=xyz2(j,i)+step
-         end do
-      end do
-   end if
+                if (k.eq.1) then
+                   e_upper=e_tmp
+                else if (k.eq.2) then
+                   e_lower=e_tmp
+                end if
+             end do
+             g_evb(j,i)=(e_upper-e_lower)/(2*step)
+             g_evb(j,i)=g_evb(j,i)*hartree*bohr
+             xyz2(j,i)=xyz2(j,i)+step
+          end do
+       end do
+    end if
+
+Two calls can be seen here. The first call calculates the energy of the undistorted structure (`e_evb`). It must be changed accordingly:
+
+    call pes_po2(xyz2,e_evb)
+
+The second call inside the do-loop calculates the actual energy for each geometry distortion and stores it into `e_tmp`. Those values are then postprocessed to obtain the gradient components.
+The call need to be changed to:
+
+    call pes_po2(xyz2,e_tmp)
+
+The subroutine works with atomic units, therefore, no unit conversions need to be done here.
+
+**3: Recompile Caracal**
+
+After all changes are implemented, recompiling the code and making the executables should be no problem:
+ 
+    make 
+
+**4: Run the calculation**
+
+Again, the input for a short MD trajectory is given in the folder of this example. Here, the start structure is given in `start.xyz` and the keywords for `dynamic` are given in `benchmark.key`:
 
 
+     pes custom
+     num_grad
+
+     xyzstart start.xyz
+     rpmd_beads 4
+
+     ensemble nvt
+     steps 10000
+     deltat 0.5
+     tdump 20.0
+
+     nvt {
+        temp 500
+        thermostat andersen
+     }
+
+     custom {
+        pes_number 1
+     }
+
+Again, the newly implemented PES is activated by the keyword `pes custom`, and the first implemented PES is chosen by `pes_number 1` in the `custom` section. If you already added the PES from example 6, the keyword should now be `pes_number 2`!
+
+Further, it is important to add the keyword `num_grad` if the gradient needs to be calculated numerically! Else, the trajectory would be useless since no gradient would be calculated at all.
+
+Start the calculation as usual:
+
+    dynamic.x benchmark.key
+
+and the usual output files are obtained. If everything worked correctly, the PO_2 molecule should stay stable and vibrating a bit, with the single RPMD beads being almost completely merged. Since the gradient is calculated numerically, the calculation takes somewhat longer, approximately 10 seconds.
 
 
