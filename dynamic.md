@@ -616,7 +616,7 @@ Start the dynamics trajectory with
 
     dynamic.x bechmark.key
 
-and the calculation should run through in less than a minute, emitting the usual output files (see previous sections).
+and the calculation should run through in less than a second, emitting the usual output files (see previous sections).
 
 ## Example 7: PO2 on custom PES without gradients
 
