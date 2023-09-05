@@ -623,7 +623,8 @@ and the calculation should run through in less than a second, emitting the usual
 Folder: [dynamic/pos2_custom](https://github.com/Trebonius91/Caracal/tree/main/examples/dynamic/po2_custom)
 
 This example is essentially a continuation of the previous one, therefore, the explanations will be somewhat shorter. 
-Here, another external subroutine shall be added to Caracal, but now, the task is somewhat more challenging, since the PES does not provide an analytical gradient.
+Here, another external subroutine shall be added to Caracal, but now, the task is somewhat more challenging, since the PES does not provide an analytical gradient
+(_This example can be combined with example 6, such that two custom PESs are added to Caracal. Then, everything still works as noted here, but the gradient calls must be added to the `else if (cust_number .eq. 2) then` section into `custom_grad.f90`. Simply copy and pase the numerical gradient code from the first section and modify it as described below._)
 The provided PES by Chen el al. ([see paper](https://doi.org/10.5194/egusphere-2023-1019)) describes the ground state of the PO2 molecule and its decomposition pathways (to P + O2 and to O + PO)
 
 The following steps need to be taken:
@@ -780,7 +781,7 @@ Again, the input for a short MD trajectory is given in the folder of this exampl
         pes_number 1
      }
 
-Again, the newly implemented PES is activated by the keyword `pes custom`, and the first implemented PES is chosen by `pes_number 1` in the `custom` section. _If you already added the PES from example 6, the keyword should now be `pes_number 2` (if the gradient call for this subroutine has been added to the right section in `custom_grad`)!_
+Again, the newly implemented PES is activated by the keyword `pes custom`, and the first implemented PES is chosen by `pes_number 1` in the `custom` section. (_If you already added the PES from example 6, the keyword should now be `pes_number 2`_)
 
 Further, it is important to add the keyword `num_grad` if the gradient needs to be calculated numerically! Else, the trajectory would be useless since no gradient would be calculated at all.
 
