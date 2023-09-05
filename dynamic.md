@@ -620,7 +620,7 @@ and the calculation should run through in less than a second, emitting the usual
 
 ## Example 7: PO2 on custom PES without gradients
 
-Folder: [dynamic/pos2_custom](https://github.com/Trebonius91/Caracal/tree/main/examples/dynamic/po2_custom)
+Folder: [dynamic/po2_custom](https://github.com/Trebonius91/Caracal/tree/main/examples/dynamic/po2_custom)
 
 This example is essentially a continuation of the previous one, therefore, the explanations will be somewhat shorter. 
 Here, another external subroutine shall be added to Caracal, but now, the task is somewhat more challenging, since the PES does not provide an analytical gradient
