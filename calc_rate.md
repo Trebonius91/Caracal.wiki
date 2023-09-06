@@ -719,7 +719,7 @@ Now, the actual rate constant calculation can be started. Open the `rate.key` fi
        n_paths 1
      }
 
-We use a custom PES that was built into Caracal manually (`pes_custom`). 
+We use a custom PES that was built into Caracal manually (`pes custom`). 
 Since this PES has no analytical gradient, it must be calculated numerically (`num_grad`)
 It is assumed that this PES is the first one you added to Caracal, therefore, the keyword `pes_number 1` is given into the `custom` section. If you already did [example 6](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-6-o4-on-custom-pes-with-gradients) of the dynamics program, you need to alter this to `pes_number 2` since then the O4 PES is the first one in your local list.
 
