@@ -548,7 +548,7 @@ This calculation will take orders of magnitude longer than that in example 1! Th
 
 ## Example 6: P+O2 on custom PES without gradients
 
-Folder: [calc_rate/po2_custom](https://github.com/Trebonius91/Caracal/tree/main/examples/calc_rate/pos2_custom)
+Folder: [calc_rate/po2_custom](https://github.com/Trebonius91/Caracal/tree/main/examples/calc_rate/po2_custom)
 
 In this example, the addition of a phosphorus atom to an oxygen molecule to form a PO2 molecule is studied.
 Similar to [example 5](https://github.com/Trebonius91/CARACAL/wiki/calc_rate#example-5-hh_2-with-external-program), no integrated PES of Caracal is used for that, but instead a PES from the literature ([Chen et al.](https://doi.org/10.5194/egusphere-2023-1019)). **This time, however, the PES is included directly into the Caracal code** such that the whole process of calling it is much more efficient, _especially since this PES routine only calculates the energy of a structure such that the gradient must be calculated numerically!_
