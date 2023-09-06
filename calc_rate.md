@@ -544,3 +544,187 @@ Then, the `calc_rate.x` program can be executed as usual:
 
 This calculation will take orders of magnitude longer than that in example 1! Therefore, this external call method should only be used for large systems or expensive neural network potentials, where the overhead for interaction with the external program is small compared with the actual external energy/gradient calculation.
 
+## Example 6: P+O2 on custom PES without gradients
+
+Folder: [calc_rate/po2_custom](https://github.com/Trebonius91/Caracal/tree/main/examples/calc_rate/pos2_custom)
+
+In this example, the addition of a phosphorus atom to an oxygen molecule to form a PO2 molecule is studied.
+Similar to [example 5](https://github.com/Trebonius91/CARACAL/wiki/calc_rate#example-5-hh_2-with-external-program), no integrated PES of Caracal is used for that, but instead a PES from the literature ([Chen et al.](https://doi.org/10.5194/egusphere-2023-1019)). **This time, however, the PES is included directly into the Caracal code** such that the whole process of calling it is much more efficient, _especially since this PES routine only calculates the energy of a structure such that the gradient must be calculated numerically!_
+
+This tutorial uses the same custom PES as [example 7 of the dynamic wiki page](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-7-po2-on-custom-pes-without-gradients). If you already did this and included the code into your local Caracal, you can directly jump to step 4 of this example.
+
+The following steps need to be taken:
+
+**1: Add the PES source code file to the Caracal code**
+
+Copy the file `pes_po2.f` to the `src` folder of Caracal and add it to the Makefile.
+
+       ...
+       lm_qmdff.o water_init.o egrad_water.o ev_coord_init.o \
+       external_grad.o custom_init.o custom_grad.o \
+       \
+       egrad_ch4oh.o util_ch4oh.o egrad_h3.o \
+       ...
+
+to
+
+       ...
+       lm_qmdff.o water_init.o egrad_water.o ev_coord_init.o \
+       external_grad.o custom_init.o custom_grad.o \
+       pes_po2.o \
+       \
+       egrad_ch4oh.o util_ch4oh.o egrad_h3.o \
+       ...
+
+**2: Implement an energy/gradient call to the routine**
+
+Open the `pes_po2.f` file.
+The main subroutine is placed directly at the top:
+
+          SUBROUTINE PES_PO2(R1,R2,R3,ENER)
+    c       R1=roo;R2=rpo;R3=rpo
+          IMPLICIT  REAL * 8 (A-H,O-Z)
+          DOUBLE PRECISION :: R1,R2,R3,V3
+          DOUBLE PRECISION, DIMENSION(3) :: R
+          DOUBLE PRECISION :: E12,E13,E23
+
+
+          R(1)=R1
+          R(2)=R2
+          R(3)=R3
+          CALL CHIPR_O2(R1,E12)
+          CALL CHIPR_PO(R2,E13)
+          CALL CHIPR_PO(R3,E23)
+          CALL TRIAT(R1,R2,R3,V3)
+          ENER=E12+E13+E23+V3
+          RETURN
+          END
+
+It can be seen that the subroutine requires three interatomic distances as input (`R1`, `R2` and `R3`) and gives the current energy as output (`ENER`). Thus, there is no gradient calculated.
+Further, it does not accept a xyz structure as provided by Caracal as input!
+Therefore, the subroutine need to be changed somewhat into the following (one possibility):
+
+          SUBROUTINE PES_PO2(xyz,ENER)
+    c       R1=roo;R2=rpo;R3=rpo
+          IMPLICIT  REAL * 8 (A-H,O-Z)
+          DOUBLE PRECISION :: R1,R2,R3,V3
+          DOUBLE PRECISION, DIMENSION(3) :: R
+          DOUBLE PRECISION, DIMENSION(3,3) :: xyz
+          DOUBLE PRECISION :: E12,E13,E23
+
+          R1 = sqrt(dot_product(xyz(:,2)-xyz(:,3),xyz(:,2)-xyz(:,3)))
+          R2 = sqrt(dot_product(xyz(:,1)-xyz(:,2),xyz(:,1)-xyz(:,2)))
+          R3 = sqrt(dot_product(xyz(:,1)-xyz(:,3),xyz(:,1)-xyz(:,3)))
+
+          R(1)=R1
+          R(2)=R2
+          R(3)=R3
+          CALL CHIPR_O2(R1,E12)
+          CALL CHIPR_PO(R2,E13)
+          CALL CHIPR_PO(R3,E23)
+          CALL TRIAT(R1,R2,R3,V3)
+          ENER=E12+E13+E23+V3
+          RETURN
+          END
+
+First, the arguments of the subroutine were changed, `R1, R2, R3` were replaced by `xyz`. This array is then defined in the declaration section: `DOUBLE PRECISION, DIMENSION(3,3) :: xyz`. 
+The first dimension always are the x-, y- and z coordinates of the current atom, the second dimension is the index of the atom.
+Now, the needed interatomic distances must be calculated from the given structure. This is done directly after the variable declaration.
+According to the given comment describing the distances (with P being the first atom), the O-O distance is calculated by: ` R1 = sqrt(dot_product(xyz(:,2)-xyz(:,3),xyz(:,2)-xyz(:,3)))` and so on.
+
+Then, open the file `custom_grad.f90` and add the gradient routine. 
+There, add the subroutine to the code snippet for numerical gradients:
+
+    !   call your_routine(xyz2,e_evb)
+
+       step=num_grad_step
+       do i=1,natoms
+          do j=1,3
+             do k=1,2
+                if (k.eq.1) then
+                   xyz2(j,i)=xyz2(j,i)+step
+                else if (k.eq.2) then
+                   xyz2(j,i)=xyz2(j,i)-2*step
+                end if
+    !
+    !     Activate this call here and adapt it to your routine!
+    !
+    !               call your_routine(xyz2,e_tmp)
+
+
+                if (k.eq.1) then
+                   e_upper=e_tmp
+                else if (k.eq.2) then
+                   e_lower=e_tmp
+                end if
+             end do
+             g_evb(j,i)=(e_upper-e_lower)/(2*step)
+             g_evb(j,i)=g_evb(j,i)*hartree*bohr
+             xyz2(j,i)=xyz2(j,i)+step
+          end do
+       end do
+    end if
+
+Two calls can be seen here. The first call calculates the energy of the undistorted structure (`e_evb`). It must be changed accordingly:
+
+    call pes_po2(xyz2,e_evb)
+
+The second call inside the do-loop calculates the actual energy for each geometry distortion and stores it into `e_tmp`. Those values are then postprocessed to obtain the gradient components.
+The call need to be changed to:
+
+    call pes_po2(xyz2,e_tmp)
+
+The subroutine works with atomic units, therefore, no unit conversions need to be done here.
+
+**3: Recompile Caracal**
+
+After all changes are implemented, recompiling the code and making the executables should be no problem:
+ 
+    make 
+
+**4: Run the calculation**
+
+Now, the actual rate constant calculation can be started. Open the `rate.key` file to see the settings for the calculation (only upper half shown here):
+
+     pes custom 
+
+     ts_struc ts.xyz
+     rpmd_beads 1
+     deltat 0.2
+     num_grad
+
+     print_polymer 1.0
+     tdump 1.0
+
+
+     custom {
+       pes_number 1
+     }
+
+     nvt {
+       temp 500
+       thermostat andersen
+       andersen_step 80
+     }
+
+     mecha {
+       type addition
+       reactant1 1
+       reactant2 2 3
+       dist_inf 8
+       bond_form 1-2 1-3
+       bond_break 2-3
+       n_paths 1
+     }
+
+We use a custom PES that was built into Caracal manually (`pes_custom`). 
+Since this PES has no analytical gradient, it must be calculated numerically (`num_grad`)
+It is assumed that this PES is the first one you added to Caracal, therefore, the keyword `pes_number 1` is given into the `custom` section. If you already did [example 6](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-6-o4-on-custom-pes-with-gradients) of the dynamics program, you need to alter this to `pes_number 2` since then the O4 PES is the first one in your local list.
+
+During the reaction, the P atom will insert into the O-O bond of the oxygen atom. Formally, this can be seen as an addition, thus `type addition`, with reactant as well as the forming and breaking bonds is given accordingly.
+
+Now start the calculation as usual by typing
+
+    mpirun -np [number of cores] [path to bin]/calc_rate.x rate.key 
+
+The calculation should take roughly 10 minutes on 6 cores of a local machine and gives the usual output (see other examples above).
