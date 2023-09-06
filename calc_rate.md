@@ -48,7 +48,7 @@ The `rate.key` file looks as follows:
       type bimolec
       reactant1 1 2
       reactant2 3
-      r_inf 16
+      dist_inf 16
       bond_form 2-3
       bond_break 1-2
       n_paths 2
@@ -100,14 +100,14 @@ The **MECHA section** is of central importance, since the mechanism of the react
       type bimolec
       educt1 1 2
       educt2 3
-      r_inf 16
+      dist_inf 16
       bond_form 2-3
       bond_break 1-2
       n_paths 2
     }
 
 All following settings depend on the keyword `type`, which selects one of the reaction types predefined by `calc_rate`. Please inform me if you want to calculate a reaction which is currently not covered by the list of types! In this case, a simple hydrogen exchange shall be studied, which is covered by the `bimolec` type. A bimolecular reaction starts with two separated reactants. Those must be defined here by the indices of the atoms belonging to them. In this case, the initial H2 molecule contains atoms 1 and 2 (`educt1 1 2`), and the single hydrogen atom attacking is number three (`educt2 3`).
-The asymptotic starting point of the reaction is defined as both reactants being infinitely separated. In reality, a distance should be chosen where the interaction between the reactants can be neglected (but also not too large, since the complete reaction path must be covered with neighbored umbrella samplings; building a longer path raises the needed number of samplings). Usually, 10 to 20 Angstroms are a good choice, 16 in this case: `r_inf 16`.
+The asymptotic starting point of the reaction is defined as both reactants being infinitely separated. In reality, a distance should be chosen where the interaction between the reactants can be neglected (but also not too large, since the complete reaction path must be covered with neighbored umbrella samplings; building a longer path raises the needed number of samplings). Usually, 10 to 20 Angstroms are a good choice, 16 in this case: `dist_inf 16`.
 The type `bimolec` requires one bond to form and one to break. Those are defined by the `bond_form` and `bond_break` keywords, after which each bond is described by the indices of the involved atoms, connected with a minus sign: `bond_form 2-3`.
 Finally, the symmetry of the reaction, i.e., the number of equivalent reaction paths, must be given with `n_paths`. In the case of H+H2, the hydrogen atom can attack both atoms of the hydrogen molecule, therefore leading to a twofold symmetry (`n_paths 2`). This number does not affect the cost of the overall rate constant calculation, since it is only a multiplicative constant in the final rate constant formula.
 
@@ -164,14 +164,14 @@ With 6 cores, the calculation roughly takes 4 minutes. After finishing, the foll
 
     - The rate formula is:
 
-    k(T)=n_paths*kappa*4*pi*R_inf**2*sqrt(1/(2*pi*beta*my_R))*exp(-beta*(W(xi_TS)-W(0)))
+    k(T)=n_paths*kappa*4*pi*dist_inf**2*sqrt(1/(2*pi*beta*my_R))*exp(-beta*(W(xi_TS)-W(0)))
      where my_R=m1*m2/(m1+m2)
 
     - The parameters are defined as (in atomic units):
 
       * n_paths =   2
       * kappa =   0.76669170
-      * R_inf =     30.23561799 bohr
+      * dist_inf =     30.23561799 bohr
       * beta =   1052.58224824 1/hartree
       * m1 =   3674.30529123 amu
       * m2 =   1837.15264562 amu
@@ -266,7 +266,7 @@ Most relevant differences occur in the `mecha {` section. Here, both reactants a
       type bimolec
       educt1    1   2   3   4   6
       educt2    5   7   8   9  10
-      r_inf 20.0
+      dist_inf 20.0
       bond_form  7-6
       bond_break  6-1
       n_paths 4
@@ -283,14 +283,14 @@ After the live-output during the sampling trajectories, the following informatio
 
     - The rate formula is:
 
-    k(T)=n_paths*kappa*4*pi*R_inf**2*sqrt(1/(2*pi*beta*my_R))*exp(-beta*(W(xi_TS)-W(0)))
+    k(T)=n_paths*kappa*4*pi*dist_inf**2*sqrt(1/(2*pi*beta*my_R))*exp(-beta*(W(xi_TS)-W(0)))
      where my_R=m1*m2/(m1+m2)
 
     - The parameters are defined as (in atomic units):
 
       * n_paths =   4
       * kappa =   0.77838284
-      * R_inf =     18.89726125 bohr
+      * dist_inf =     18.89726125 bohr
       * beta =    789.43668618 1/hartree
       * m1 =  29223.27239962 amu
       * m2 = 154927.50125870 amu
@@ -426,7 +426,7 @@ The reaction mechanism is a decomposition, taking place along one bond (`decom_1
       reactant1  1 2 3 4 5 6 7 8 9 10 11
       bond_form
       bond_break  1-5
-      r_inf 10
+      dist_inf 10
       n_paths 1
       reactants_struc minimum.xyz
     }
@@ -492,7 +492,7 @@ The `rate.key` file looks essentially as in example 1:
       type bimolec
       reactant1 1 2
       reactant2 3
-      r_inf 16
+      dist_inf 16
       bond_form 2-3
       bond_break 1-2
       n_paths 2  
