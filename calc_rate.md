@@ -18,6 +18,8 @@ List of examples:
 * **3: Ethane dehydrogenation** (Elimination with TREQ, rather experimental): [calc_rate/c2h6_elimination](https://github.com/Trebonius91/CARACAL/wiki/calc_rate#example-3-ethane-dehydrogenation)
 * **4: Mechanochemistry** (Rate of C-C bond breaking with different forces): [calc_rate/c-c_mechano](https://github.com/Trebonius91/CARACAL/wiki/calc_rate#example-4-mechanochemistry)
 * **5: H+H2 with external call** (The H+H2 system again, now with external program call): [calc_rate/h+h2_external](https://github.com/Trebonius91/CARACAL/wiki/calc_rate#example-5-hh_2-with-external-program)
+* **6: P+O2 on a custom PES** (The P+O2 reaction, on a PES integrated by you into Caracal): [calc_rate/p+o2_custom](https://github.com/Trebonius91/CARACAL/wiki/calc_rate#example-6-po2-on-custom-pes-without-gradients)
+
 
 ## Example 1: H+H_2 on an analytical PES
 
