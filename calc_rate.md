@@ -719,7 +719,7 @@ Now, the actual rate constant calculation can be started. Open the `rate.key` fi
      }
 
 We use a custom PES that was built into Caracal manually (`pes custom`). 
-Since this PES has no analytical gradient, it must be calculated numerically (`num_grad`)
+Since this PES has no analytical gradient, it must be calculated numerically (`num_grad`).
 It is assumed that this PES is the first one you added to Caracal, therefore, the keyword `pes_number 1` is given into the `custom` section. If you already did [example 6](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-6-o4-on-custom-pes-with-gradients) of the dynamics program, you need to alter this to `pes_number 2` since then the O4 PES is the first one in your local list.
 
 During the reaction, the P atom will insert into the O-O bond of the oxygen atom. Formally, this can be seen as an addition, thus `type addition`, with reactant as well as the forming and breaking bonds is given accordingly.
