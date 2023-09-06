@@ -698,7 +698,6 @@ Now, the actual rate constant calculation can be started. Open the `rate.key` fi
      print_polymer 1.0
      tdump 1.0
 
-
      custom {
        pes_number 1
      }
