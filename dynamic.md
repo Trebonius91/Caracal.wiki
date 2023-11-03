@@ -6,12 +6,13 @@ NVE, NVT and NpT ensembles can be simulated, both periodic and nonperiodic calcu
 
 List of examples:
 * **1: Gluatathione Dihedral Angle** (MD with a single QMDFF, coordinate analysis): [dynamic/glutathione](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-1-glutathione-dihedral-angle)
-* **2: H+H2 with external program** (How to connect an external PES routine to Caracal): [dynamic/h3_external](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-2-hh2-with-external-program)
-* **3: Hydrogen shift on Cu-surface** (Calculation of periodic systems (QMDFF)): [dynamic/hydrogen_shift](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-3-hydrogen-shift-on-cu-surface)
-* **4: Disulfide Mechanochemistry** (External force MD trajectory): [dynamic/mechanochemistry](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-4-disulfide-mechanochemistry)
-* **5: Ethanol Box** (Periodic system with polymerized QMDFF): [dynamic/ethanol_box](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-4-disulfide-mechanochemistry)
-* **6: O4 on custom PES** (How to couple an analytical PES with gradients to the code): [dynamic/o4_custom](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-6-o4-on-custom-pes-with-gradients)
-* **7: PO2 on custom PES** (How to couple an analytical PES without gradients): [dynamic/po2_custom](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-7-po2-on-custom-pes-without-gradients)
+* **2: Ionic Liquid with GFN2-xTB** (MD of a ionic liquid pair, with GFN2-xTB): [dynamic/ionic_xtb](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-2-ionic-liquid-with-gfn2-xtb)
+* **3: H+H2 with external program** (How to connect an external PES routine to Caracal): [dynamic/h3_external](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-2-hh2-with-external-program)
+* **4: Hydrogen shift on Cu-surface** (Calculation of periodic systems (QMDFF)): [dynamic/hydrogen_shift](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-3-hydrogen-shift-on-cu-surface)
+* **5: Disulfide Mechanochemistry** (External force MD trajectory): [dynamic/mechanochemistry](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-4-disulfide-mechanochemistry)
+* **6: Ethanol Box** (Periodic system with polymerized QMDFF): [dynamic/ethanol_box](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-4-disulfide-mechanochemistry)
+* **7: O4 on custom PES** (How to couple an analytical PES with gradients to the code): [dynamic/o4_custom](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-6-o4-on-custom-pes-with-gradients)
+* **8: PO2 on custom PES** (How to couple an analytical PES without gradients): [dynamic/po2_custom](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-7-po2-on-custom-pes-without-gradients)
 
 
 ## Example 1: Glutathione Dihedral Angle 
@@ -90,7 +91,50 @@ It is plotted in the figured below (in your case, the angle will probably switch
 
 <img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/peptide.png" alt="peptide_angle" width="550"/>
  
-## Example 2: H+H2 with external program
+## Example 2: Ionic Liquid with GFN2-xTB
+
+Folder: [dynamic/ionic_xtb](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/dynamic/ionic_xtb)
+
+Since version 1.1, it is possible to choose one of the GFN-xTB semiempirical methods (originating from the density functional tight binding concept) as a PES for all calculations in Caracal.
+The implementation is based on the `tblite` program ([see on github](https://github.com/tblite)), which is (with some minor changes) now included completely into Caracal. 
+Three different Hamiltonians can be used: GFN1-xTB, GFN2-xTB and IPEA1-xTB. Periodic and nonperiodic calculations can be done, and two different implicit solvation schemes (Analytically-Linearized Poisson-Boltzmann (ALPB) and Conductor-like Polarizable Continuum Model (CPCM)) are available.
+
+In this example, a simple short MD trajectory of a ionic liquid pair ([5-oxo-C6C1Im][NTf2]) soluted into ethanol shall be run.
+Main input file is `dynamic.key`:
+ 
+    pes gfn-xtb
+
+    gfn-xtb {
+       hamiltonian gfn2-xtb
+       solv_model alpb
+       solv_spec  ethanol
+      # solv_epsilon 70.0
+    }
+ 
+    xyzstart start.xyz
+
+    ensemble nvt
+    steps 1000
+    deltat 1
+    tdump 10
+
+    nvt {
+       temp 400
+       thermostat nose-hoover
+    }
+
+Besides the usual `dynamic` keywords already introduced in the first section, the `pes gfn-xtb` keyword activates the family of GFN-xTB methods as PES description. Further specifications can/need to be done in the respective `gfn-xtb{` section. Here, it must be stated, which of the three available Hamiltonians shall be used (GFN2-xTB) in thise case. All other keywords are optional. 
+In this example, the ALPB implicit solvation scheme is activated, and ethanol is chosen as solvent. Further, the explicit definition of the dielectric constant of a solvent is given as commented alternative. The value 70.0 is rather close to that of water. In order to use this explicit constant, the `solv_spec ethanol` keyword must be commented out and `solv_epsilon 70.0` be commented in. Then, the modification of the system's behavior upon change of the solvent can be studied (A complete list of all explicitly defined solvents can be seen [here](link to be added)).
+
+Since the `tblite` program part is paralellized with OpenMP, it makes sense to explicitly state the number of threads before starting the calculation (e.g., 4 threads):
+
+     export OMP_NUM_THREADS=4 
+     dynamic.x dynamic.key
+
+During the calculation, detailed information about the SCF cycles and general timing of the xTB method is written to `gfn_xtb.log`. 
+Finally, the trajectory can be inspected by opening `trajectory.xyz` with a suitable program.
+
+## Example 3: H+H2 with external program
 
 Folder: [dynamic/h3_external](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/dynamic/h3_external)
 
@@ -181,7 +225,7 @@ The calculation will take some seconds (which is some orders of magnitudes slowe
 
 
 
-## Example 3: Hydrogen shift on Cu-surface 
+## Example 4: Hydrogen shift on Cu-surface 
 
 Folder: [dynamic/hydrogen-shift](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/dynamic/hydrogen-shift)
   
@@ -262,7 +306,7 @@ We can further inspect the position of the hydrogen centroid over the whole traj
 The area in the top left has a slightly higher z coordinate, corresponding to the valley betweeen the hollow positions, where the hydrogen atom is located at the beginning (`ts.xyz`). Probably due to the smearing of its position into both valleys at a time, it remains some 100 fs in the TS region, until it finally falls into the minimum in the bottom right, described by QMDFF2.
 
 
-## Example 4: Disulfide Mechanochemistry 
+## Example 5: Disulfide Mechanochemistry 
 
 Folder: [dynamic/glutathione](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/dynamic/mechanochemistry)
 
@@ -398,7 +442,7 @@ Raising the temperature will also lead to faster rupture, since more kinetic ene
 Not that also much smaller applied forces will lead to ruptures, but those might happen after several 100s of ns or even later, since the activation barrier grows exponentially with declining force.
 
 
-## Example 5: Ethanol Box 
+## Example 6: Ethanol Box 
 
 Folder: [dynamic/ethanol_box](https://github.com/Trebonius91/Caracal/tree/main/examples/dynamic/ethanol_box)
 
@@ -453,7 +497,7 @@ Since `tdump 10` is set, an information line will be printed every 10 time steps
        10000    -0.98194       201.3728    10911.1905    -190.58679        0.875871
      The averaged measured temperature was:   199.09688 K.
 
-## Example 6: O4 on custom PES with gradients
+## Example 7: O4 on custom PES with gradients
 
 Folder: [dynamic/o4_custom](https://github.com/Trebonius91/Caracal/tree/main/examples/dynamic/o4_custom)
 
@@ -618,7 +662,7 @@ Start the dynamics trajectory with
 
 and the calculation should run through in less than a second, emitting the usual output files (see previous sections).
 
-## Example 7: PO2 on custom PES without gradients
+## Example 8: PO2 on custom PES without gradients
 
 Folder: [dynamic/po2_custom](https://github.com/Trebonius91/Caracal/tree/main/examples/dynamic/po2_custom)
 
