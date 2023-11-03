@@ -131,7 +131,7 @@ Since the `tblite` program part is paralellized with OpenMP, it makes sense to e
      export OMP_NUM_THREADS=4 
      dynamic.x dynamic.key
 
-During the calculation, detailed information about the SCF cycles and general timing of the xTB method is written to `gfn_xtb.log`. 
+During the calculation (which might take roughly 5 minutes), detailed information about the SCF cycles and general timing of the xTB method is written to `gfn_xtb.log`. 
 Finally, the trajectory can be inspected by opening `trajectory.xyz` with a suitable program.
 
 ## Example 3: H+H2 with external program
