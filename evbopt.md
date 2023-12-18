@@ -54,7 +54,7 @@ Usually this would be a one-dimensional reaction path, but higher dimensional sa
 data could be used as well.
 
 The keywords in the `qmdff` section: `ffnames` and `eshift` specifiy the properties of the 
-single QMDFFs, both their filenames and the energy shifts. These parameters are written 
+single QMDFFs, both their filenames and the energy shifts, where `shift_manual` prevents the automatic correction of QMDFF shifts to the first/last given energy point of the reaction path. These parameters are written 
 automatically if **qmdffgen** is executed first (see section [qmdffgen](https://github.com/Trebonius91/EVB-QMDFF/wiki/qmdffgen)).
 
 The optimization is invoked by typing:
