@@ -31,11 +31,14 @@ The main input file is the \texttt{evbopt\_de\_1g.key} file, where all essential
 control parameters are listed:
 
     pes de_evb
-    qmdffnames  min1.qmdff  min2.qmdff
-    eshift    -272.22659664700754     -272.16798367875066
     energies_ref ref.dat
     coords_ref struc.xyz
-    shift_manual
+
+    qmdff {
+       ffnames min1.qmdff min2.qmdff
+       eshift  -272.22659664700754  -272.16798367875066
+       shift_manual
+    }
 
     de_evb{
        coupling sp
@@ -45,14 +48,14 @@ The first keyword is always needed and specifies the used class of PES functions
 want to use the dE-EVB coupling (`de_evb`). Other options (for **evbopt**) are
 dQ-EVB (`dq_evb`) and DG-EVB (`dg_evb`), see below.
 
-The keywords `qmdffnames` and `eshift` specifiy the properties of the 
-single QMDFFs, both their filenames and the energy shifts. These parameters are written 
-automatically if **qmdffgen** is executed first (see section [qmdffgen](https://github.com/Trebonius91/EVB-QMDFF/wiki/qmdffgen)).
-
 Both the `energies_ref` and `coords_ref` keywords are needed to provide the 
 needed reference data for the reaction of interest that shall be described with EVB.
 Usually this would be a one-dimensional reaction path, but higher dimensional sampling 
 data could be used as well.
+
+The keywords in the `qmdff` section: `ffnames` and `eshift` specifiy the properties of the 
+single QMDFFs, both their filenames and the energy shifts. These parameters are written 
+automatically if **qmdffgen** is executed first (see section [qmdffgen](https://github.com/Trebonius91/EVB-QMDFF/wiki/qmdffgen)).
 
 The optimization is invoked by typing:
 
@@ -114,10 +117,13 @@ It is not required to define a full set of 3N-6 internal coordinates for this, i
 The main input file is again the `evbopt.key` file, containing all general settings:
 
     pes dq_evb
-    qmdffnames  min1.qmdff  min2.qmdff
-    eshift   -195.19018649184099       -195.19422087959535
     energies_ref energies_ref.dat
     coords_ref path.xyz
+
+    qmdff {
+       ffnames min1.qmdff  min2.qmdff
+       eshift -195.19018649184099  -195.19422087959535
+    }
 
     dq_evb {
        ts_file ts.xyz
@@ -125,7 +131,7 @@ The main input file is again the `evbopt.key` file, containing all general setti
     }
 
 Its structure is mostly identical to that for the dE optimization. The dQ coupling term is activated with the `pes dq_evb` keyword. 
-Names and energy shifts of QMDFFs are read in as well as the structures and the energies of the reaction path serving as reference for the parameter optimization (`energies_ref energies_ref.dat` and `coords_ref path.xyz`).
+Names and energy shifts of QMDFFs are read in from the `qmdff` section, as well as the structures and the energies of the reaction path serving as reference for the parameter optimization (`energies_ref energies_ref.dat` and `coords_ref path.xyz`).
 
 The `dq_evb` section provides specific settings for the dQ coupling term: the coupling function (`sd2`) and the structure of the reference point, in this case also the TS: `ts_file ts.xyz`.
 
@@ -218,11 +224,14 @@ The main input file for EVB optimizations is `evbopt.key`. It has the following
 entries:
 
     pes dg_evb
-    qmdffnames  min1.qmdff  min2.qmdff
-    eshift  -132.07243067568406       -132.09078533339240
     energies_ref ref.dat
     coords_ref struc.xyz
-    shift_manual
+
+    qmdff {
+       ffnames min1.qmdff  min2.qmdff
+       eshift  -132.2974220  -132.3079820
+       shift_manual
+    }
 
     dg_evb{
        mode 2
