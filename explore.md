@@ -32,15 +32,17 @@ The dE-EVB-QMDFF has already been parametrized, it is defined by the following f
 Besides those files, the keyfile `scan.key` is the most important one, defining what is to do:
 
     pes de_evb
-    qmdffnames  min1.qmdff  min2.qmdff
-    eshift    -272.22659664700754     -272.16798367875066
 
-    xyzstart path.xyz
+    qmdff {
+       ffnames min1.qmdff  min2.qmdff
+       eshift    -272.22659664     -272.167983678
+    }
 
     de_evb{
        coupling sp
     }
 
+    xyzstart path.xyz
     job egrad
 
 Besides the PES specific keywords (`coupling sp` defining the exact coupling function for the dE coupling term, which parameters are listed in `evb_pars.dat`), only two keywords are needed for the calculation: `xyzstart path.xyz`, where the trajectory file containing the structures is defined and `job egrad` calling the calculation of energies and gradients.
