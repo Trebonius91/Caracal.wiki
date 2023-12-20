@@ -204,6 +204,7 @@ There, two files exist: `dynamic.key` containing all commands and `ferrocene.xyz
 
     xyzstart ferrocene.xyz
 
+    rpmd_beads 8
     steps 10000
     deltat 1
     tdump 100
