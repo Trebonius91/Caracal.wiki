@@ -136,9 +136,12 @@ Both QMDFF files (`min1.qmdff` and `min2.qmdff`) as well as the EVB coupling par
 Within `optfreq.key`, the following commands are listed:
 
     pes de_evb
-    qmdffnames  min1.qmdff  min2.qmdff
-    eshift    -272.22659664700754     -272.16798367875066
-    shift_manual
+
+    qmdff {
+       ffnames  min1.qmdff  min2.qmdff
+       eshift    -272.2265966470   -272.1679836787
+       shift_manual
+    }
 
     de_evb{
        coupling sp
