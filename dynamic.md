@@ -28,8 +28,12 @@ In this calculation, a single glutathione molecule is sampled in vacuum and its 
 The main input file is `glutatione.key`, where all needed commands for the calculation are listed:
 
     pes qmdff
-    qmdffname glutathione.qmdff
-    eshift -1403.0282384116763
+
+    qmdff {
+       ffname glutathione.qmdff
+       eshift -1403.0282384116763
+    }
+
     xyzstart start.xyz
     rpmd_beads 1
     ensemble nvt 
