@@ -170,13 +170,13 @@ There, edit the following lines:
     #   The absolute or relative path to the GULP main directory
     #GULPDIR =  ../../gulp-6.2
     #   Comment in for the compiler flags 
-    GULPFF = -DGULP=def -I${GULPDIR}/Src/${OSTYPE}
+    #GULPFF = -DGULP=def -I${GULPDIR}/Src/${OSTYPE}
     #   Comment in for the linking flags
     #GULPLINK = ${GULPDIR}/Src/${OSTYPE}/libgulp.a  ${GULPDIR}/Utils/pGFNFF/Src/libpGFNFF.a 
 
-Comment in the lines starting with `OSTYPE`, `GULPDIR`, `GULPFF` and `GULPLINK`. Then, edit the `GULPDIR` line and replace the dummy path there (`../../gulp-6.2`) by the absolute or relative path to your new GULP installation (main directory).
+Comment in the lines starting with `OSTYPE`, `GULPDIR`, `GULPFF` and `GULPLINK`. Then, edit the `GULPDIR` line and replace the dummy path there (`../../gulp-6.2`) by the absolute or relative path to your new GULP installation.
 
-Then clean your current installation:
+Then clean your current Caracal installation:
  
     make clean
 
@@ -211,7 +211,7 @@ There, two files exist: `dynamic.key` containing all commands and `ferrocene.xyz
     }
 
 The pGFN-FF is invoked by the `pes pgfn-ff` main keyword, the respective `pgfn-ff` section only contains the initial structure: `struc_init ferrocene.xyz`. The structure given with this keyword is used for the pGFN-FF initialization (buildup of bonding matrix etc.). 
-The actual start file for the MD trajectory is given by `xyzstart ferrocene.xyz`. Although both files are identical here, another structure could be given here as well. Note that at least the bonding configuration should be kept the same for a useful description, since this is not updated during the dynanamics.
+The actual start file for the MD trajectory is given by `xyzstart ferrocene.xyz`. Although both files are identical here, another structure could be given as well. Note that at least the bonding configuration should be kept the same for a useful description, since this is not updated during the dynamics.
 The remaining keywords are the same as usual.
 Now start the MD trajectory with:
 
