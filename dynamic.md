@@ -169,7 +169,7 @@ Now go back to the Caracal repo directory and open the `Makefile` in the `src` s
 There, edit the following lines:
 
     #   Location of the GULP package, if compiled with Caracal
-    #   Choose either Linux (for Linux) or 
+    #   Choose either Linux (for Linux) or Darwin (for Mac)
     #OSTYPE = Linux
     #   The absolute or relative path to the GULP main directory
     #GULPDIR =  ../../gulp-6.2
