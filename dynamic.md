@@ -11,7 +11,7 @@ List of examples:
 * **4: H+H2 with external program** (How to connect an external PES routine to Caracal): [dynamic/h3_external](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-4-hh2-with-external-program)
 * **5: Hydrogen shift on Cu-surface** (Calculation of periodic systems (QMDFF)): [dynamic/hydrogen_shift](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-5-hydrogen-shift-on-cu-surface)
 * **6: Disulfide Mechanochemistry** (External force MD trajectory): [dynamic/mechanochemistry](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-6-disulfide-mechanochemistry)
-* **7: Ethanol Box** (Periodic system with polymerized QMDFF): [dynamic/ethanol_box](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-7-disulfide-mechanochemistry)
+* **7: Ethanol Box** (Periodic system with polymerized QMDFF): [dynamic/ethanol_box](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-7-ethanol-box)
 * **8: O4 on custom PES** (How to couple an analytical PES with gradients to the code): [dynamic/o4_custom](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-8-o4-on-custom-pes-with-gradients)
 * **9: PO2 on custom PES** (How to couple an analytical PES without gradients): [dynamic/po2_custom](https://github.com/Trebonius91/CARACAL/wiki/dynamic#example-9-po2-on-custom-pes-without-gradients)
 
@@ -550,12 +550,14 @@ In the `equilibration.key` has the following content:
 
      pes qmdff
 
+     qmdff {
+        ffnames box.qmdff
+        eshift 0.0
+     }
+
      xyzstart box.xyz
      rpmd_beads 1
      steps 10000
-
-     qmdffnames box.qmdff
-     eshift 0.0
      deltat 0.5
      tdump 10.0
 
