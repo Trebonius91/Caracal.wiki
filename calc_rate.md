@@ -237,8 +237,12 @@ The potential energy surface of this reaction was created in a black box manner 
 Its parameters are specified in the second section of the `rate.key` file, after the TS structure and the number of beads:
 
     pes treq
-    qmdffnames educts.qmdff products.qmdff
-    eshift -452.74250344759002       -452.76312160763899
+
+    qmdff {
+       ffnames educts.qmdff products.qmdff
+       eshift -452.74250344759     -452.7631216076
+    }
+
     treq {
       points 28
       irc_struc irc.xyz
