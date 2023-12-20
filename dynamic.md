@@ -135,6 +135,90 @@ Since the `tblite` program part is paralellized with OpenMP, it makes sense to e
 During the calculation (which might take roughly 5 minutes), detailed information about the SCF cycles and general timing of the xTB method is written to `gfn_xtb.log`. 
 Finally, the trajectory can be inspected by opening `trajectory.xyz` with a suitable program.
 
+## Example 3: Ferrocene with pGFN-FF
+
+Folder: [dynamic/ionic_xtb](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/dynamic/ferrocene_pgfnff)
+
+Since version 1.1, it is possible to couple Caracal to an existing installation of the General Utility Lattice Program (GULP) by Julian Gale ([weblink](https://gulp.curtin.edu.au/news.html)). With this coupling, several other PES methods implemented in GULP can be used by Caracal. 
+The present simple example uses the pGFN-FF force field to setup a PES for a ferrocene molecule and run a short MD trajectory with 8 RPMD beads.
+Since pGFN-FF has its main advantage in simulating periodic systems, this example serves mainly as description how to connect GULP to Caracal. The actual calculation setup is simple.
+
+**1: Download GULP**
+
+Go to [https://gulp.curtin.edu.au/download.html](https://gulp.curtin.edu.au/download.html) and choose the latest version (tgz file).
+Enter your mailadress and proceed. Some seconds later, you should recieve a mail with the download link. The download starts directly after clicking on it.
+
+**2: Install GULP**
+
+Extract and go into the gulp folder. Look into the `README` file if something has changed or should be adapted to your operating system.
+Then go into the `Src` subfolder and execute:
+
+    ./mkgulp -t lib
+
+After finishing this compilation, the pGFN-FF library needed for external calls must be built as well. For this, go back into the GULP main folder and then into the subfolder `Utils/pGFNFF/Src` and execute:
+     
+    make
+
+**3: Modify Caracal Makefile**
+
+Now go back to the Caracal repo directory and open the `Makefile` in the `src` subfolder.
+There, edit the following lines:
+
+    #   Location of the GULP package, if compiled with Caracal
+    #   Choose either Linux (for Linux) or 
+    #OSTYPE = Linux
+    #   The absolute or relative path to the GULP main directory
+    #GULPDIR =  ../../gulp-6.2
+    #   Comment in for the compiler flags 
+    GULPFF = -DGULP=def -I${GULPDIR}/Src/${OSTYPE}
+    #   Comment in for the linking flags
+    #GULPLINK = ${GULPDIR}/Src/${OSTYPE}/libgulp.a  ${GULPDIR}/Utils/pGFNFF/Src/libpGFNFF.a 
+
+Comment in the lines starting with `OSTYPE`, `GULPDIR`, `GULPFF` and `GULPLINK`. Then, edit the `GULPDIR` line and replace the dummy path there (`../../gulp-6.2`) by the absolute or relative path to your new GULP installation (main directory).
+
+Then clean your current installation:
+ 
+    make clean
+
+and remake everything:
+
+    make
+
+Now, Caracal should have been patched with GULP!
+
+**4: Run the calculation**
+
+Go back into the directory of this example.
+There, two files exist: `dynamic.key` containing all commands and `ferrocene.xyz` containing the initial structure of the molecule.
+`dynamic.key` has the usual content:
+
+    pes pgfn-ff
+
+    pgfn-ff {
+       struc_init ferrocene.xyz
+    }
+
+    xyzstart ferrocene.xyz
+
+    steps 10000
+    deltat 1
+    tdump 100
+    ensemble nvt
+
+    nvt {
+       temp 298
+       thermostat nose-hoover
+    }
+
+The pGFN-FF is invoked by the `pes pgfn-ff` main keyword, the respective `pgfn-ff` section only contains the initial structure: `struc_init ferrocene.xyz`. The structure given with this keyword is used for the pGFN-FF initialization (buildup of bonding matrix etc.). 
+The actual start file for the MD trajectory is given by `xyzstart ferrocene.xyz`. Although both files are identical here, another structure could be given here as well. Note that at least the bonding configuration should be kept the same for a useful description, since this is not updated during the dynanamics.
+The remaining keywords are the same as usual.
+Now start the MD trajectory with:
+
+    dynamic.x dynamic.key
+
+The positions of all beads in each frame are written to `trajectory.xyz`, those of the centroids to `traj_centroid.xyz`.
+
 ## Example 4: H+H2 with external program
 
 Folder: [dynamic/h3_external](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/dynamic/h3_external)
