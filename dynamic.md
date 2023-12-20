@@ -410,8 +410,11 @@ By pulling on the red atom on the right, the strain will first be focused on the
 In order to carry out such a simulation, the following commands as listed in the `mechano.key` file are needed:
 
      pes qmdff
-     QMDFFNAMES  freq.qmdff
-     eshift -2377.3292550041192
+
+     qmdff {
+        ffnames  freq.qmdff
+        eshift -2377.3292550041192
+     }
 
      xyzstart min.xyz
      rpmd_beads 1
@@ -475,8 +478,11 @@ Besides the AFM mode, `dynamic` is also able to apply force vectors in two atoms
 A input file for such a calculation is placed in the folder as well. It is named `forcevec.key` and has the following entries:
 
     pes qmdff
-    QMDFFNAMES  freq.qmdff
-    eshift -2377.3292550041192
+
+    qmdff {
+       ffnames  freq.qmdff
+       eshift -2377.3292550041192
+    }
 
     xyzstart min.xyz
     rpmd_beads 1
