@@ -149,8 +149,8 @@ Since pGFN-FF has its main advantage in simulating periodic systems, this exampl
 
 **1: Download GULP**
 
-Go to [https://gulp.curtin.edu.au/download.html](https://gulp.curtin.edu.au/download.html) and choose the latest version (tgz file).
-Enter your mailadress and proceed. Some seconds later, you should recieve a mail with the download link. The download starts directly after clicking on it.
+Go to [https://gulp.curtin.edu.au/download.html](https://gulp.curtin.edu.au/download.html) and choose the latest version, 6.2 onwards (tgz file).
+Enter your email adress (only free for academic use, use your university domain!) and proceed. Some seconds later, you should recieve a mail with the download link. The download starts directly after clicking on it.
 
 **2: Install GULP**
 
