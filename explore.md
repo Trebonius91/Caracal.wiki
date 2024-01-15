@@ -15,6 +15,7 @@ List of examples:
 * **2: Egrad with Orca** (external call to Orca QM program): [explore/egrad_orca](https://github.com/Trebonius91/CARACAL/wiki/explore#example-2-egrad-with-orca)
 * **3: Optfreq - Norbornene** (geometry optimization and frequency calculation): [explore/optfreq_norbornene](https://github.com/Trebonius91/CARACAL/wiki/explore#example-3-optfreq---norbornene)
 * **4: TS + IRC - CH3+H2O** (TS and IRC optimization): [explore/ts_irc_ch4oh](https://github.com/Trebonius91/CARACAL/wiki/explore#example-4-ts--irc---ch3h2o)
+* **5: Egrad - PES topoplogy** (only determination of internal coordinates): [explore/egrad_pes_topol](https://github.com/Trebonius91/CARACAL/wiki/explore#example-5-egrad---pes_topol)
 
 ## Example 1: Egrad - Norbornene
 
@@ -269,3 +270,38 @@ The energies within `irc_ens` (given in Hartrees, vs the reaction coordinate) ca
 
 <img src="https://github.com/Trebonius91/EVB-QMDFF/blob/main/manual/figures/irc_ch4oh.png" alt="irc_ch4oh" width="550"/>
 
+## Example 5: Egrad - PES topology
+
+Folder: [evbopt/egrad_pes_topol](https://github.com/Trebonius91/EVB-QMDFF/tree/main/examples/explore/egrad_pes_topol)
+
+A special case for the application of `explore.x` is its usage with the `pes topol` setting.
+With this, no actual potential energy surface (PES) is set up but instead a pure topological analysis of the internal coordinates 
+of the system, based on the atomic distances in comparison to the DFT D3 element-pair van-der-waals radii.
+
+All covalent bonds, angles, dihedral angles and out-of-plane coordinates are determined. If desired, also the corresponding Wilson matrix elements and Wilson matrix derivatives can be calculated.
+
+In the example, the reaction path for a H_2 elimination from ethane is given in the file `path.xyz`.
+The keyfile `topol.key` contains the following lines:
+
+   pes topol
+
+   xyzstart path.xyz
+   job egrad
+
+   egrad {
+      print_wilson 1
+   }
+
+The pure coordinate evaluation mode is activated with `pes topol`. Note that this mode can only be used in combination with a `job egrad` calculation with `explore.x`!
+In this case, the Wilson matrix elements are also calculated: `print_wilson 1`.
+
+Perform the calculation with:
+
+    explore.x topol.key
+
+The calculation should take no longer than a fraction of a second. 
+Now, two output files were written:
+`pes_topol.dat` contains a list of all internal coordinates for each trajectory frame. The definitions of the coordinates (which types and which atoms are involved) as well as their actual values are given there. 
+`wilson_mat.dat` contains the elements of the wilson matrix for the set of internal coordinates defined in `pes_topol.dat`.
+All those values are given in bohr and radians. 
+If the derivatives of the Wilson matrix elements shall also be calculated, change the respective keyword to `print_wilson 2`. The calculation will then take approximately one second and an additional file `wilson_deriv.dat` containing the derivatives is written.
