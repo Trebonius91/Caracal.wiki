@@ -15,7 +15,7 @@ List of examples:
 * **2: Egrad with Orca** (external call to Orca QM program): [explore/egrad_orca](https://github.com/Trebonius91/CARACAL/wiki/explore#example-2-egrad-with-orca)
 * **3: Optfreq - Norbornene** (geometry optimization and frequency calculation): [explore/optfreq_norbornene](https://github.com/Trebonius91/CARACAL/wiki/explore#example-3-optfreq---norbornene)
 * **4: TS + IRC - CH3+H2O** (TS and IRC optimization): [explore/ts_irc_ch4oh](https://github.com/Trebonius91/CARACAL/wiki/explore#example-4-ts--irc---ch3h2o)
-* **5: Egrad - PES topoplogy** (only determination of internal coordinates): [explore/egrad_pes_topol](https://github.com/Trebonius91/CARACAL/wiki/explore#example-5-egrad---pes_topol)
+* **5: Egrad - PES topoplogy** (only determination of internal coordinates): [explore/egrad_pes_topol](https://github.com/Trebonius91/CARACAL/wiki/explore#example-5-egrad---pes-topology)
 
 ## Example 1: Egrad - Norbornene
 
@@ -283,14 +283,14 @@ All covalent bonds, angles, dihedral angles and out-of-plane coordinates are det
 In the example, the reaction path for a H_2 elimination from ethane is given in the file `path.xyz`.
 The keyfile `topol.key` contains the following lines:
 
-   pes topol
+    pes topol
 
-   xyzstart path.xyz
-   job egrad
+    xyzstart path.xyz
+    job egrad
 
-   egrad {
-      print_wilson 1
-   }
+    egrad {
+       print_wilson 1
+    }
 
 The pure coordinate evaluation mode is activated with `pes topol`. Note that this mode can only be used in combination with a `job egrad` calculation with `explore.x`!
 In this case, the Wilson matrix elements are also calculated: `print_wilson 1`.
