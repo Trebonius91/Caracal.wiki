@@ -303,6 +303,8 @@ Further, the `topol` section is given, in which the extended Hückel theory (`eh
 This section is fully optional and redundant in this case, since the default settings for `topol` are the same.
 You can, however, change the method to the van-der-Waals radii comparison (`bonds vdw`) and set a multiplicator for those radii (`vdw_scale`). The larger this radii multiplicator, the more bonds will be detected.
 
+The EHT method with default cutoff seems to work well in most cases. For very large systems, however, the EHT calculation might become expensive. There, the VDW method might be an alternative.
+
 In this case, the Wilson matrix elements are also calculated: `print_wilson 1`.
 
 Perform the calculation with:
