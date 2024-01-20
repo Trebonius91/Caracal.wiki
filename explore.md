@@ -276,7 +276,7 @@ Folder: [evbopt/egrad_pes_topol](https://github.com/Trebonius91/EVB-QMDFF/tree/m
 
 A special case for the application of `explore.x` is its usage with the `pes topol` setting.
 With this, no actual potential energy surface (PES) is set up but instead a pure topological analysis of the internal coordinates 
-of the system, based on an extended Hückel theory-based Wiberg-Mayer bond order calculation or the comparison of the actual 
+of the system is done, based on an extended Hückel theory-based Wiberg-Mayer bond order calculation or the comparison of the actual 
 atomic distances to precomputed pairwise van-der-Waals radii.
 
 All covalent bonds, angles, dihedral angles and out-of-plane coordinates are determined. If desired, also the corresponding Wilson matrix elements and Wilson matrix derivatives can be calculated.
