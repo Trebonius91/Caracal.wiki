@@ -305,7 +305,7 @@ You can, however, change the method to the van-der-Waals radii comparison (`bond
 
 The EHT method with default cutoff seems to work well in most cases. For very large systems, however, the EHT calculation might become expensive. There, the VDW method might be an alternative.
 
-In this case, the Wilson matrix elements are also calculated: `print_wilson 1`.
+In the given example, the Wilson matrix elements are also calculated: `print_wilson 1`.
 
 Perform the calculation with:
 
@@ -313,7 +313,7 @@ Perform the calculation with:
 
 The calculation should take no longer than a fraction of a second. 
 Now, two output files were written:
-`pes_topol.dat` contains a list of all internal coordinates for each trajectory frame. The definitions of the coordinates (which types and which atoms are involved) as well as their actual values are given there, and for EHT calculation, the Wiberg-Mayer bond orders of all bonds are given as well.
+`pes_topol.dat` contains a list of all internal coordinates for each trajectory frame. The definitions of the coordinates (which types and which atoms are involved) as well as their actual values are given there, and for EHT calculations, the Wiberg-Mayer bond orders of all bonds are given as well.
 `wilson_mat.dat` contains the elements of the wilson matrix for the set of internal coordinates defined in `pes_topol.dat`.
 All those values are given in bohr and radians. 
 If the derivatives of the Wilson matrix elements shall also be calculated, change the respective keyword to `print_wilson 2`. The calculation will then take approximately one second and an additional file `wilson_deriv.dat` containing the derivatives is written.
