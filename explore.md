@@ -276,7 +276,8 @@ Folder: [evbopt/egrad_pes_topol](https://github.com/Trebonius91/EVB-QMDFF/tree/m
 
 A special case for the application of `explore.x` is its usage with the `pes topol` setting.
 With this, no actual potential energy surface (PES) is set up but instead a pure topological analysis of the internal coordinates 
-of the system, based on the atomic distances in comparison to the DFT D3 element-pair van-der-waals radii.
+of the system, based on an extended Hückel theory-based Wiberg-Mayer bond order calculation or the comparison of the actual 
+atomic distances to precomputed pairwise van-der-Waals radii.
 
 All covalent bonds, angles, dihedral angles and out-of-plane coordinates are determined. If desired, also the corresponding Wilson matrix elements and Wilson matrix derivatives can be calculated.
 
@@ -284,6 +285,11 @@ In the example, the reaction path for a H_2 elimination from ethane is given in 
 The keyfile `topol.key` contains the following lines:
 
     pes topol
+ 
+    topol {
+       bonds eht
+       eht_scale 1.0
+    }
 
     xyzstart path.xyz
     job egrad
@@ -293,6 +299,10 @@ The keyfile `topol.key` contains the following lines:
     }
 
 The pure coordinate evaluation mode is activated with `pes topol`. Note that this mode can only be used in combination with a `job egrad` calculation with `explore.x`!
+Further, the `topol` section is given, in which the extended Hückel theory (`eht`) based calculation of Wiberg-Mayer bond orders is called and the default cutoff for bond orders to define a bond is kept (`eht_scale 1.0`). The larger this value, less bonds will be detected since a larger bond order is needed (internal, a bond order of 0.5 is set to be sufficient, if the `eht_scale` is set to 1.0).
+This section is fully optional and redundant in this case, since the default settings for `topol` are the same.
+You can, however, change the method to the van-der-Waals radii comparison (`bonds vdw`) and set a multiplicator for those radii (`vdw_scale`). The larger this radii multiplicator, the more bonds will be detected.
+
 In this case, the Wilson matrix elements are also calculated: `print_wilson 1`.
 
 Perform the calculation with:
@@ -301,7 +311,7 @@ Perform the calculation with:
 
 The calculation should take no longer than a fraction of a second. 
 Now, two output files were written:
-`pes_topol.dat` contains a list of all internal coordinates for each trajectory frame. The definitions of the coordinates (which types and which atoms are involved) as well as their actual values are given there. 
+`pes_topol.dat` contains a list of all internal coordinates for each trajectory frame. The definitions of the coordinates (which types and which atoms are involved) as well as their actual values are given there, and for EHT calculation, the Wiberg-Mayer bond orders of all bonds are given as well.
 `wilson_mat.dat` contains the elements of the wilson matrix for the set of internal coordinates defined in `pes_topol.dat`.
 All those values are given in bohr and radians. 
 If the derivatives of the Wilson matrix elements shall also be calculated, change the respective keyword to `print_wilson 2`. The calculation will then take approximately one second and an additional file `wilson_deriv.dat` containing the derivatives is written.
