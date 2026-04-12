@@ -21,6 +21,8 @@ For a short overview and the installation instructions, go to:
 
 For detailed tutorials for all included programs and calculation types, visit one of the following pages:
 
+
+* [self-consistent biased fine-tunings](https://github.com/Trebonius91/CARACAL/wiki/Self-consistent-biased-fine-tunings)
 * [qmdffgen](https://github.com/Trebonius91/CARACAL/wiki/qmdffgen)
 * [evbopt](https://github.com/Trebonius91/CARACAL/wiki/evbopt)
 * [poly_qmdff](https://github.com/Trebonius91/CARACAL/wiki/poly_qmdff)
