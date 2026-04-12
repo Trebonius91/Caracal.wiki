@@ -11,6 +11,7 @@
 **Program Tutorials**
 
 * [qmdffgen](https://github.com/Trebonius91/CARACAL/wiki/qmdffgen)
+* [qmdffgen](https://github.com/Trebonius91/CARACAL/wiki/qmdffgen)
 * [evbopt](https://github.com/Trebonius91/CARACAL/wiki/evbopt)
 * [poly_qmdff](https://github.com/Trebonius91/CARACAL/wiki/poly_qmdff)
 * [explore](https://github.com/Trebonius91/CARACAL/wiki/explore)
