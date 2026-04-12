@@ -10,7 +10,7 @@
 
 **Program Tutorials**
 
-* [self-consistent biased fine-tunings](https://github.com/Trebonius91/Caracal/wiki/Self%E2%80%90consistent-biased-fine%E2%80%90tunings)
+* [MLIP fine-tunings](https://github.com/Trebonius91/Caracal/wiki/MLIP-fine-tunings)
 * [qmdffgen](https://github.com/Trebonius91/CARACAL/wiki/qmdffgen)
 * [evbopt](https://github.com/Trebonius91/CARACAL/wiki/evbopt)
 * [poly_qmdff](https://github.com/Trebonius91/CARACAL/wiki/poly_qmdff)
