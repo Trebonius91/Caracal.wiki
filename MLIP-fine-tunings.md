@@ -3,9 +3,9 @@ In this example, a MACE MLIP will be fine-tuned on the fly for the intermolecula
 
 All relevant input files for the treated example system can also be found on a [Zenodo archive](https://zenodo.org/records/19541386).
 
-## A. Perform MACE foundation model calculations
+## A. Perform biased MACE MD calculations
 
-First, the umbrella structure generation phase needs to be sampled by the selected MACE foundation model to obtain a representative set of structures along the reaction path.
+First, the umbrella structure generation phase needs to be sampled **by the selected MACE foundation model or the fine-tuned MLIP from the last cycle** to obtain a representative set of structures along the reaction path.
 For this, a usual calc_rate.x keyfile can be used:
 
     pes mace
@@ -67,6 +67,8 @@ For this, a usual calc_rate.x keyfile can be used:
     print_gen 625
     print_train mace
 
+**This input file assumes a foundation model calculation in the first fine-tuning cycle. Replace `mlip_file mace-mp-0b3-medium.model` with the fine-tuned MACE MLIP if it is the second or later cycle.**
+
 With the keyword `print_gen 625` it is ordered that only the umbrella structure equilibration along the reaction path with one RPMD bead is done and each 625th structure is printed out. This counter starts again for each single umbrella trajectory. In this case, 100000 MD steps are done per umbrella structure generation trajectory (`gen_steps 10000`) and thus 16 frames are written per trajectory, which equals to 1136 structures in total (71 umbrella windows between -0.10 and 1.30). The keyword `print_train mace` ordered the print to be done in the MACE training set format, which is a usual xyz trajectory with more information at the right side. The shown input file does the MD samplings at 500 K. If a MLIP with the ability to describe the system at various different temperatures shall be optimized, the calculation should be redone at a couple of different temperatures.
 The selected MD frames are then written to `traj_gen.xyz`.
 
@@ -91,7 +93,7 @@ With these keywords, only the umbrella structure generation phase and the recros
 The number of written structures is determined with the `print_cross` keyword, here is each 50th frame of the recrossing trajectories written out, which corresponds to 1000 structures (20 frames per trajectory, 50 trajectories in total). For the 50 trajectories, I set `child_total 50` and `child_perpoint 10` such that 10 trajectories are started from another parent trajectory frame with 1000 MD steps distance to each other, respectively.
 The selected MD frames are then written to `traj_cross.xyz`.
 
-## B Recalculate energies and forces with reference method
+## B. Recalculate energies and forces with reference method
 
 For an efficient MACE fine-tuning, the energies of the isolated atoms should be given. For the analytical reference potential, this is not possible, I therefore just took the energies of the foundation model, calculated with the following python file:
  
@@ -142,5 +144,65 @@ Just execute
 
 and the energies and forces of the structures are written to files `energies.dat` and `gradients.dat`, respectively. 
 
-To convert the results back into the MACE training set format, compile the Fortran program
+To convert the results back into the MACE training set format, compile the Fortran program `egrad2mace.f90` from the [`scripts` folder](https://github.com/Trebonius91/Caracal/tree/main/scripts) of the Caracal repository and execute it:
+
+     egrad2mace
+
+Then, a file `xyz_grads.xyz` is written, which has the format of a MACE training set file.
+
+Now, cat this file together with the atomic energies to the overall `trainset.xyz` file.
+
+## C. MACE fine-tuning
+
+Copy the `trainset.xyz` file into a new directory and execute the following command on a GPU node, ideally with a local Python environment that supports cueq for GPU speedup:
+
+     source /home/hpc/b146dc/b146dc10/work_vault/python_envs/mace_cueq/bin/activate
+
+     python3.12 /home/hpc/b146dc/b146dc10/work_vault/python_envs/mace_cueq/lib/python3.12/site-packages/mace/cli/run_train.py \
+           --name="mace_fine_tuning" \
+           --train_file="trainset.xyz" \
+           --foundation_model="mace-mp-0b3-medium.model" \
+           --valid_fraction=0.2 \
+           --energy_weight=1 \
+           --forces_weight=10 \
+           --eval_interval=1 \
+           --error_table='PerAtomMAE' \
+           --energy_key="REF_energy" \
+           --forces_key="REF_forces" \
+           --interaction_first="RealAgnosticResidualInteractionBlock" \
+           --interaction="RealAgnosticResidualInteractionBlock" \
+           --scaling='rms_forces_scaling' \
+           --lr=0.001 \
+           --enable_cueq=True \
+           --E0s="isolated" \
+           --weight_decay=1e-8 \
+           --ema \
+           --ema_decay=0.995 \
+           --scheduler_patience=5 \
+           --batch_size=10 \
+           --valid_batch_size=20 \
+           --max_num_epochs=100 \
+           --patience=20 \
+           --amsgrad \
+           --device="cuda" \
+           --seed=1 \
+           --clip_grad=100 \
+           --keep_checkpoints \
+           --restart_latest \
+           --save_cpu > logfile
+
+If the optimization appears to be unstable (spiking loss function), lower `--lr` and increase `--batch_size` as well as `--valid_batch_size`.
+If there are memory issues, on the other hand, lower `--batch_size` and `--valid_batch_size`.
+Further, the total number of optimization steps might be increased or decreased (`--max_num_epochs`).
+
+**If this is the second or later fine-tuning cycle, copy the MLIP file from the last cycle into the folder and replace `--foundation_model="mace-mp-0b3-medium.model"` by the name of the MLIP from the last cycle!**
+
+After the fine-tuning has been finished, copy the `mace_fine_tuning_run-1.model` (or whatever the name of your calculation was) from the `checkpoints´ folder. 
+
+**If you want to verify the quality of the MLIP in this cycle, continue with step D, else, go back to step A for the next cycle.**
+
+## D. Investigation of MLIP quality (optional)
+
+
+
 
