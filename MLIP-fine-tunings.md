@@ -120,3 +120,27 @@ together with the structure file `atoms.xyz`:
      O atom
      O 0 0 0
 
+For _ab initio_ calculations, you can just calculate the atomic energies with the reference method.
+The energies then need to be placed of the header of the actual training set file, like:
+
+     1
+     Properties=species:S:1:pos:R:3:REF_forces:R:3 config_type=IsolatedAtom REF_energy=      -1.117340  pbc="F F F"
+     H 0.0 0.0 0.0 0.0 0.0 0.0
+
+
+Next, the training set itself needs to be calculated with the reference method. For this, combine all `traj_gen.xyz` and `traj_cross.xyz` files frames into a file named `trajectory.xyz` and write the following `egrad.key` file:
+
+     pes ana_malon
+
+     xyzstart trajectory.xyz
+
+     job egrad
+
+Just execute 
+
+     explore.x egrad.key
+
+and the energies and forces of the structures are written to files `energies.dat` and `gradients.dat`, respectively. 
+
+To convert the results back into the MACE training set format, compile the Fortran program
+
