@@ -73,9 +73,9 @@ For this, a usual calc_rate.x keyfile (`calc_rate.key`) can be used:
 
 **This input file assumes a foundation model calculation in the first fine-tuning cycle (MP-0-b3 in the example). Replace `mlip_file mace-mp-0b3-medium.model` with the fine-tuned MACE MLIP if it is the second or later cycle.**
 
-With the keyword `print_gen 625` it is ordered that only the umbrella structure equilibration along the reaction path with one RPMD bead is done and each 625th structure is printed out. This counter starts again for each single umbrella trajectory. In this case, 100000 MD steps are done per umbrella structure generation trajectory (`gen_steps 10000`) and thus 16 frames are written per trajectory, which equals to 1136 structures in total (71 umbrella windows between -0.10 and 1.30). The keyword `print_train mace` ordered the print to be done in the MACE training set format, which is a usual xyz trajectory with more information at the right side. The shown input file does the MD samplings at 500 K. If a MLIP with the ability to describe the system at various different temperatures shall be optimized, the calculation should be redone at a couple of different temperatures.
+With the keyword `print_gen 625` it is ordered that only the umbrella structure equilibration along the reaction path with one RPMD bead is done and each 625th structure is printed out. This counter starts again for each single umbrella trajectory. In this case, 100000 MD steps are done per umbrella structure generation trajectory (`gen_steps 10000`) and thus 16 frames are written per trajectory, which equals to 1136 structures in total (71 umbrella windows between -0.10 and 1.30). The keyword `print_train mace` orders the print to be done in the MACE training set format, which is a usual xyz trajectory with more information at the right side (energies and forces). The shown input file does the MD samplings at 500 K. If a MLIP with the ability to describe the system at various different temperatures shall be optimized, the calculation should be redone at a couple of different temperatures.
 
-Then execute the calculation on a GPU cluster:
+Then, execute the calculation on a GPU cluster:
 
      calc_rate.x calc_rate.key
 
@@ -98,7 +98,7 @@ For unimolecular reactions like the H exchange in malonaldehyde, it is important
      print_cross 50
      print_train mace
 
-With these keywords, only the umbrella structure generation phase and the recrossing calculation is done, skipping the actual umbrella samplings. The location of the TS dividing surface, usually determined by the umbrella samplings, must therefore be set manually (`manual_pos 1.0`), usually 1.0, i.e., the potential energy TS, should be good enough, since we are not interested in the exact transmission coefficient but only in sufficient samplings on both side of the TS well.
+With these keywords, only the umbrella structure generation phase and the recrossing calculation is done, skipping the actual umbrella samplings. The location of the TS dividing surface, usually determined by the umbrella samplings, must therefore be set manually (`manual_pos 1.0`), usually 1.0, i.e., the potential energy TS, should be good enough, since we are not interested in the exact transmission coefficient but only in sufficient samplings on both sides of the TS region.
 The number of written structures is determined with the `print_cross` keyword, here is each 50th frame of the recrossing trajectories written out, which corresponds to 1000 structures (20 frames per trajectory, 50 trajectories in total). For the 50 trajectories, I set `child_total 50` and `child_perpoint 10` such that 10 trajectories are started from another parent trajectory frame with 1000 MD steps distance to each other, respectively.
 The selected MD frames are then written to `traj_cross.xyz`.
 
@@ -159,11 +159,14 @@ To convert the results back into the MACE training set format, compile the Fortr
 
 Then, a file `xyz_grads.xyz` is written, which has the format of a MACE training set file.
 
+If you do _ab initio_ calculations, write your own script to translate the results into the MACE training set format. If you do VASP calculations, you can use the `vasp2trainset` program of our [utils4VASP repository](https://github.com/Trebonius91/utils4VASP).
+Ensure that energies are given in eV and forces in eV/Angstrom!
+
 Now, cat this file together with the atomic energies to the overall `trainset.xyz` file.
 
 ## C. MACE fine-tuning
 
-Copy the `trainset.xyz` file into a new directory and execute the following command on a GPU node, ideally with a local Python environment that supports cueq for GPU speedup:
+Copy the `trainset.xyz` file into a new directory and execute the following command on a GPU node, ideally with a local Python environment that supports cueq for GPU speedup (look into the [MACE Wiki](https://mace-docs.readthedocs.io/en/latest/guide/cuda_acceleration.html) for details):
 
      source /home/hpc/b146dc/b146dc10/work_vault/python_envs/mace_cueq/bin/activate
 
@@ -243,6 +246,6 @@ the [`scripts` folder](https://github.com/Trebonius91/Caracal/tree/main/scripts)
 
 In the `quality.log` file, the MAE of energies and forces is given.
 Further, two plots were done and written to files: `2d_gradient_histo.png` with the deviations of force directions and `plot_xi_ener.png` with the energy error of each calculations, along the reaction path (for this, the `traj_gen_xi.dat` file is needed).
-If the style of these files shall be changed, vary the respective `plot_2d_grad_histo.gnu` and `plot_xi_ener.gnu` files.
+If the style of these plots shall be changed, vary the respective `plot_2d_grad_histo.gnu` and `plot_xi_ener.gnu` files.
 
-If you train against _ab initio_ just write a helper script that translates the ab initio results into the files `energies.dat` and ´gradients.dat` to use the `caracal_quality` program there as well.
+If you train against _ab initio_ just write a helper script that translates the _ab initio_ results into the files `energies.dat` and ´gradients.dat` to use the `caracal_quality` program there as well.
