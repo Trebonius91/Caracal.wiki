@@ -3,7 +3,7 @@ In this example, a MACE MLIP will be fine-tuned on the fly for the intermolecula
 
 All relevant input files for the treated example system can also be found on a [Zenodo archive](https://zenodo.org/records/19541386).
 
-Before starting the calculations, ensure that you have installed the ASE and MACE Python modules (see, e.g., [here](https://mace-docs.readthedocs.io/en/latest/guide/installation.html)).
+Before starting the calculations, ensure that you have **installed the ASE and MACE Python modules (see, e.g., [here](https://mace-docs.readthedocs.io/en/latest/guide/installation.html))**.
 
 In general, it is advisable to make a subfolder for each planned fine-tuning cycle (e.g., `cycle1`, `cycle2` etc.), and within these folders, generate another subfolder for the steps A to C (optionally D) described in the following:
 
@@ -221,6 +221,7 @@ Then, execute again on a GPU:
     calc_rate.x caracal.key
 
 Now, cat all `traj_gen.xyz` files together and copy them into a new folder.
+Also cat the `traj_gen_xi.dat` files together and copy them into the same folder (for `caracal_quality`, see below). 
 
 There, do the same as in B for the recalculation with the reference method, in this case, just take the `egrad.key` file:
 
@@ -234,10 +235,14 @@ and start the calculation with
 
      explore.x egrad.key
 
-After the calculations have been done, compile the program caracal_quality.f90 from the [`scripts` folder](https://github.com/Trebonius91/Caracal/tree/main/scripts) of the Caracal repository and execute it:
+The files `energies.dat` and `gradients.dat` are then written.
+After the calculations have been done, compile the program caracal_quality.f90 from 
+the [`scripts` folder](https://github.com/Trebonius91/Caracal/tree/main/scripts) of the Caracal repository and execute it:
 
      caracal_quality > quality.log
 
 In the `quality.log` file, the MAE of energies and forces is given.
-Further, two plots were done and written to files: `2d_gradient_histo.png` with the deviations of force directions and `plot_xi_ener.png` with the energy error of each calculations, along the reaction path.
+Further, two plots were done and written to files: `2d_gradient_histo.png` with the deviations of force directions and `plot_xi_ener.png` with the energy error of each calculations, along the reaction path (for this, the `traj_gen_xi.dat` file is needed).
 If the style of these files shall be changed, vary the respective `plot_2d_grad_histo.gnu` and `plot_xi_ener.gnu` files.
+
+If you train against _ab initio_ just write a helper script that translates the ab initio results into the files `energies.dat` and ´gradients.dat` to use the `caracal_quality` program there as well.
