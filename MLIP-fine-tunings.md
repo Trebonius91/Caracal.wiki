@@ -1,5 +1,5 @@
 This page contains a tutorial on how to perform a self-consistent biased fine-tuning with MACE for a reference potential energy surface with Caracal.
-In this example, a MACE MLIP will be fine-tuned on the fly for the intermolecular proton transfer in malonaldehyde. It is a benchmark example, where not an _ab initio_ method is learned, but the analytical PES for the system by 
+In this example, a MACE MLIP will be fine-tuned on the fly for the intermolecular proton transfer in malonaldehyde. It is a benchmark example, where not an _ab initio_ method is learned, but the analytical PES for the system by [Mizukami et al.](https://doi.org/10.1063/1.4897486), which is included into Caracal.
 
 All relevant input files for the treated example system can also be found on a [Zenodo archive](https://zenodo.org/records/19541386).
 
