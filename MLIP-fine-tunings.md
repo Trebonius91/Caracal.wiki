@@ -91,5 +91,32 @@ With these keywords, only the umbrella structure generation phase and the recros
 The number of written structures is determined with the `print_cross` keyword, here is each 50th frame of the recrossing trajectories written out, which corresponds to 1000 structures (20 frames per trajectory, 50 trajectories in total). For the 50 trajectories, I set `child_total 50` and `child_perpoint 10` such that 10 trajectories are started from another parent trajectory frame with 1000 MD steps distance to each other, respectively.
 The selected MD frames are then written to `traj_cross.xyz`.
 
-## Recalculate energies and forces with reference method
+## B Recalculate energies and forces with reference method
+
+For an efficient MACE fine-tuning, the energies of the isolated atoms should be given. For the analytical reference potential, this is not possible, I therefore just took the energies of the foundation model, calculated with the following python file:
+ 
+     from ase.io import read
+     from mace.calculators import MACECalculator
+
+     model_file = "mace-mp-0b3-medium.model"
+
+     calc = MACECalculator(model_path=model_file)
+
+     atoms_list = read("atoms.xyz", index=":")  # read all frames
+
+     for atom in atoms_list:
+         energy = calc.get_potential_energy(atom)
+         print(f"{energy:.6f} eV")
+
+together with the structure file `atoms.xyz`:
+
+     1
+     H atom  
+     H 0 0 0
+     1
+     C atom
+     C 0 0 0
+     1
+     O atom
+     O 0 0 0
 
