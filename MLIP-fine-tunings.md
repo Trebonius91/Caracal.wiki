@@ -64,7 +64,32 @@ For this, a usual calc_rate.x keyfile can be used:
       recross_mpi
     }
 
-    max_error    1000
-    rpmd_en_tol  4000.0000000
     print_gen 625
     print_train mace
+
+With the keyword `print_gen 625` it is ordered that only the umbrella structure equilibration along the reaction path with one RPMD bead is done and each 625th structure is printed out. This counter starts again for each single umbrella trajectory. In this case, 100000 MD steps are done per umbrella structure generation trajectory (`gen_steps 10000`) and thus 16 frames are written per trajectory, which equals to 1136 structures in total (71 umbrella windows between -0.10 and 1.30). The keyword `print_train mace` ordered the print to be done in the MACE training set format, which is a usual xyz trajectory with more information at the right side. The shown input file does the MD samplings at 500 K. If a MLIP with the ability to describe the system at various different temperatures shall be optimized, the calculation should be redone at a couple of different temperatures.
+The selected MD frames are then written to `traj_gen.xyz`.
+
+For unimolecular reactions like the H exchange in malonaldehyde, it is important to also include information about recrossing trajectories to the training set. For this, the same input file as above can be used, now only with a different `recross` section:
+
+     ...
+     recross {
+       equi_steps 4000
+       child_total 50
+       child_interval 1000
+       child_perpoint 10
+       child_steps 1000
+       manual_pos 1.0
+       recross_nocheck
+       recross_mpi
+     }
+
+     print_cross 50
+     print_train mace
+
+With these keywords, only the umbrella structure generation phase and the recrossing calculation is done, skipping the actual umbrella samplings. The location of the TS dividing surface, usually determined by the umbrella samplings, must therefore be set manually (`manual_pos 1.0`), usually 1.0, i.e., the potential energy TS, should be good enough, since we are not interested in the exact transmission coefficient but only in sufficient samplings on both side of the TS well.
+The number of written structures is determined with the `print_cross` keyword, here is each 50th frame of the recrossing trajectories written out, which corresponds to 1000 structures (20 frames per trajectory, 50 trajectories in total). For the 50 trajectories, I set `child_total 50` and `child_perpoint 10` such that 10 trajectories are started from another parent trajectory frame with 1000 MD steps distance to each other, respectively.
+The selected MD frames are then written to `traj_cross.xyz`.
+
+## Recalculate energies and forces with reference method
+
