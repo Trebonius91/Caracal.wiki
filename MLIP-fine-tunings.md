@@ -5,7 +5,7 @@ All relevant input files for the treated example system can also be found on a [
 
 Before starting the calculations, ensure that you have **installed the ASE and MACE Python modules (see, e.g., [here](https://mace-docs.readthedocs.io/en/latest/guide/installation.html))**.
 
-In general, it is advisable to make a subfolder for each planned fine-tuning cycle (e.g., `cycle1`, `cycle2` etc.), and within these folders, generate another subfolder for the steps A to C (optionally D) described in the following:
+In general, it is advisable to make a subfolder for each planned fine-tuning cycle (e.g., `cycle1`, `cycle2` etc.), and within these folders, generate another subfolder for the steps **A** to **C** (optionally **D**) described in the following:
 
 ## A. Perform biased MACE MD calculations
 
@@ -217,7 +217,7 @@ After the fine-tuning has been finished, copy the `mace_fine_tuning_run-1.model`
 
 In order to investigate how well the fine-tuned MLIP of this cycle is able to reproduce the energies and forces of the true PES, another set of umbrella structure generation calculations should be done to generate an independent verification set.
 
-For this, take the shown keyfile from part A and redo the calculations for the investigated temperatures with the fine-tuned MACE MLIP. You might want to change the `print_gen 100` and `equi_steps` keywords for a higher printout frequency, e.g., to `print_gen 100` and equi_steps 4000`.
+For this, take the shown keyfile from part **A** and redo the calculations for the investigated temperatures with the fine-tuned MACE MLIP from part **C**. You might want to change the `print_gen 100` and `equi_steps` keywords for a higher printout frequency, e.g., to `print_gen 100` and equi_steps 4000`, or take less structures if the _ab initio_ method is very expensive.
 
 Then, execute again on a GPU: 
 
@@ -226,7 +226,7 @@ Then, execute again on a GPU:
 Now, cat all `traj_gen.xyz` files together and copy them into a new folder.
 Also cat the `traj_gen_xi.dat` files together and copy them into the same folder (for `caracal_quality`, see below). 
 
-There, do the same as in B for the recalculation with the reference method, in this case, just take the `egrad.key` file:
+There, do the same as in **B** for the recalculation with the reference method, in this case, just take the `egrad.key` file:
 
      pes ana_malon
 
