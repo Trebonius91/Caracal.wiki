@@ -3,10 +3,14 @@ In this example, a MACE MLIP will be fine-tuned on the fly for the intermolecula
 
 All relevant input files for the treated example system can also be found on a [Zenodo archive](https://zenodo.org/records/19541386).
 
+Before starting the calculations, ensure that you have installed the ASE and MACE Python modules (see, e.g., [here](https://mace-docs.readthedocs.io/en/latest/guide/installation.html)).
+
+In general, it is advisable to make a subfolder for each planned fine-tuning cycle (e.g., `cycle1`, `cycle2` etc.), and within these folders, generate another subfolder for the steps A to C (optionally D) described in the following:
+
 ## A. Perform biased MACE MD calculations
 
 First, the umbrella structure generation phase needs to be sampled **by the selected MACE foundation model or the fine-tuned MLIP from the last cycle** to obtain a representative set of structures along the reaction path.
-For this, a usual calc_rate.x keyfile can be used:
+For this, a usual calc_rate.x keyfile (`calc_rate.key`) can be used:
 
     pes mace
 
@@ -67,9 +71,14 @@ For this, a usual calc_rate.x keyfile can be used:
     print_gen 625
     print_train mace
 
-**This input file assumes a foundation model calculation in the first fine-tuning cycle. Replace `mlip_file mace-mp-0b3-medium.model` with the fine-tuned MACE MLIP if it is the second or later cycle.**
+**This input file assumes a foundation model calculation in the first fine-tuning cycle (MP-0-b3 in the example). Replace `mlip_file mace-mp-0b3-medium.model` with the fine-tuned MACE MLIP if it is the second or later cycle.**
 
 With the keyword `print_gen 625` it is ordered that only the umbrella structure equilibration along the reaction path with one RPMD bead is done and each 625th structure is printed out. This counter starts again for each single umbrella trajectory. In this case, 100000 MD steps are done per umbrella structure generation trajectory (`gen_steps 10000`) and thus 16 frames are written per trajectory, which equals to 1136 structures in total (71 umbrella windows between -0.10 and 1.30). The keyword `print_train mace` ordered the print to be done in the MACE training set format, which is a usual xyz trajectory with more information at the right side. The shown input file does the MD samplings at 500 K. If a MLIP with the ability to describe the system at various different temperatures shall be optimized, the calculation should be redone at a couple of different temperatures.
+
+Then execute the calculation on a GPU cluster:
+
+     calc_rate.x calc_rate.key
+
 The selected MD frames are then written to `traj_gen.xyz`.
 
 For unimolecular reactions like the H exchange in malonaldehyde, it is important to also include information about recrossing trajectories to the training set. For this, the same input file as above can be used, now only with a different `recross` section:
@@ -203,6 +212,32 @@ After the fine-tuning has been finished, copy the `mace_fine_tuning_run-1.model`
 
 ## D. Investigation of MLIP quality (optional)
 
+In order to investigate how well the fine-tuned MLIP of this cycle is able to reproduce the energies and forces of the true PES, another set of umbrella structure generation calculations should be done to generate an independent verification set.
 
+For this, take the shown keyfile from part A and redo the calculations for the investigated temperatures with the fine-tuned MACE MLIP. You might want to change the `print_gen 100` and `equi_steps` keywords for a higher printout frequency, e.g., to `print_gen 100` and equi_steps 4000`.
 
+Then, execute again on a GPU: 
 
+    calc_rate.x caracal.key
+
+Now, cat all `traj_gen.xyz` files together and copy them into a new folder.
+
+There, do the same as in B for the recalculation with the reference method, in this case, just take the `egrad.key` file:
+
+     pes ana_malon
+
+     xyzstart traj_gen.xyz
+
+     job egrad
+
+and start the calculation with
+
+     explore.x egrad.key
+
+After the calculations have been done, compile the program caracal_quality.f90 from the [`scripts` folder](https://github.com/Trebonius91/Caracal/tree/main/scripts) of the Caracal repository and execute it:
+
+     caracal_quality > quality.log
+
+In the `quality.log` file, the MAE of energies and forces is given.
+Further, two plots were done and written to files: `2d_gradient_histo.png` with the deviations of force directions and `plot_xi_ener.png` with the energy error of each calculations, along the reaction path.
+If the style of these files shall be changed, vary the respective `plot_2d_grad_histo.gnu` and `plot_xi_ener.gnu` files.
