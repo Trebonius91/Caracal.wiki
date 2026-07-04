@@ -112,6 +112,25 @@ Instead of `print_gen` and `print_cross`, use `print_samp` and `print_cross`:
 The umbrella sampling trajectories can be done in parallel as for a real k(T) calculation, the training structures are first written into temporary files, one per core, and then merged to a global file afterwards.
 Therefore, especially for small systems, it is advisable to do the calculation on a CPU instead of GPU, to use the parallelization.
 
+### A-3. Usage of MACE-Polar foundation models
+
+Recently, the MACE-Polar-1 foundation model has been released ([see on github](https://mace-docs.readthedocs.io/en/latest/guide/polar_mace.html)). There, electrostatic interactions are calculated explicitly, and spin and charge of the system is considered, such that open shell or charged systems can be treated better.
+
+For them, the whole fine-tunin procedure is essentially identical, only the mace section needs to be changed:
+
+    mace {
+      mlip_file MACE-POLAR-1-M.model
+      coord_file ts.xyz
+      polar 
+      charge 0
+      spin 2
+      device gpu
+    }
+
+The keyword `polar` activates the Polar type of MACE potential function, the `spin` keyword takes the spin multiplicity, i.e., `spin 2` corresponds to an open shell system with one unpaired electron.
+
+Since MACE-Polar is significantly slower than, e.g., MP-0, it is advisable to only run the structure generation in the first fine-tuning cycle with it to obtain a good initial sampling. Then, unless large and charged systems shall be calculated where the explicit treatment of (long-range) electrostatic interactions is important, it is better for performance to do the fine-tuning in the traditional MP-0 architecture and also continue with it in the next cycles. There, MACE-MP-0 can then also be used as foundation model for the fine-tuning, unless a cheaper architecture shall be learned from scratch (see below).
+
 ## B. Recalculate energies and forces with reference method
 
 For an efficient MACE fine-tuning, the energies of the isolated atoms should be given. For the analytical reference potential, this is not possible, I therefore just took the energies of the foundation model, calculated with the following python file:
@@ -218,6 +237,8 @@ If there are memory issues, on the other hand, lower `--batch_size` and `--valid
 Further, the total number of optimization steps might be increased or decreased (`--max_num_epochs`).
 
 **If this is the second or later fine-tuning cycle, copy the MLIP file from the last cycle into the folder and replace `--foundation_model="mace-mp-0b3-medium.model"` by the name of the MLIP from the last cycle!**
+
+**If a faster MLIP shall be obtained**, it can be useful to lower the MACE architecture complexity a bit. For this, reasonable changes are: `--max_elll=2`, `--num_interactions=2`, and `--num_channels=64`, eventually also lower the cutoff radius (`--r_max=6`). In this case, no foundation model can be used in the first cycle, since the architectural changes would be overridden! Instead, start from scratch in the first round, and use the resulting MLIP of the first round as foundation model for the second round, and so on.
 
 After the fine-tuning has been finished, copy the `mace_fine_tuning_run-1.model` (or whatever the name of your calculation was) from the `checkpoints´ folder. 
 
