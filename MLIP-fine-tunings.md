@@ -238,7 +238,7 @@ Further, the total number of optimization steps might be increased or decreased 
 
 **If this is the second or later fine-tuning cycle, copy the MLIP file from the last cycle into the folder and replace `--foundation_model="mace-mp-0b3-medium.model"` by the name of the MLIP from the last cycle!**
 
-**If a faster MLIP shall be obtained**, it can be useful to lower the MACE architecture complexity a bit. For this, reasonable changes are: `--max_elll=2`, `--num_interactions=2`, and `--num_channels=64`, eventually also lower the cutoff radius (`--r_max=6`). In this case, no foundation model can be used in the first cycle, since the architectural changes would be overridden! Instead, start from scratch in the first round, and use the resulting MLIP of the first round as foundation model for the second round, and so on.
+**If a faster MLIP shall be obtained**, it can be useful to lower the MACE architecture complexity a bit. For this, reasonable changes are: `--max_ell=2`, `--num_interactions=2`, and `--num_channels=64`, eventually also lower the cutoff radius (`--r_max=6`). In this case, no foundation model can be used in the first cycle, since the architectural changes would be overridden! Instead, start from scratch in the first round, and use the resulting MLIP of the first round as foundation model for the second round, and so on.
 
 After the fine-tuning has been finished, copy the `mace_fine_tuning_run-1.model` (or whatever the name of your calculation was) from the `checkpoints´ folder. 
 
